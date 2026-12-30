@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>动起来 · 健身图鉴 | 分场景 · 分部位 · 肌肉详解</title>
+<title>动起来 · 健身图鉴 | 按目标 · 分场景 · 分部位 · 肌肉详解</title>
 <meta name="description" content="免部署静态健身 Web：按场景（家里/健身房/办公室/户外/宿舍/旅行）与部位（胸背肩手臂腿臀核心）筛选动作，每个动作有动画示范、目标肌肉、关节动态与呼吸要点，并附人体肌肉详细介绍。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ff5a3c'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E动%3C/text%3E%3C/svg%3E">
 <style>
@@ -203,12 +203,51 @@ select{font:inherit;color:var(--text);background:var(--surface);border:1px solid
 .modal-frames{height:380px;border-radius:10px}
 @media (prefers-reduced-motion:reduce){.frame-stack .frame{animation:none!important}}
 
+/* 目标课程 */
+.goal-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.goal-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;
+  background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;color:var(--text)}
+.goal-card:hover{border-color:var(--accent)}
+.goal-card.active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,90,60,.18)}
+.goal-icon{font-size:26px;color:var(--accent);line-height:1}
+.goal-name{font-size:19px;font-weight:800}
+.goal-tag{font-size:13px;color:var(--muted)}
+.goal-count{font-size:12px;color:var(--accent2);font-weight:700;margin-top:4px}
+.goal-detail{padding:22px}
+.goal-head h3{font-size:26px;margin-bottom:6px}
+.goal-head p{color:var(--muted)}
+.goal-cols{display:grid;grid-template-columns:1.2fr .8fr;gap:8px 28px;margin:14px 0}
+.goal-cols h4{margin-bottom:8px}
+.principle-list{padding-left:20px;display:grid;gap:5px}
+.goal-caution{margin-top:12px;background:rgba(255,170,0,.12);border:1px solid rgba(255,170,0,.4);
+  border-radius:10px;padding:10px 12px;font-size:14px}
+.goal-params{margin:0}
+.course-custom{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 14px;
+  padding:12px;background:var(--surface2);border-radius:12px}
+.seg-label{font-weight:700;color:var(--muted);margin-left:8px}
+.seg{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:999px;
+  padding:5px 16px;font-weight:700;cursor:pointer}
+.seg.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.course-note{font-size:13px;color:var(--muted)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:16px}
+.course-day{border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--surface)}
+.course-day-head{display:flex;gap:10px;align-items:baseline}
+.course-day-head .day{color:var(--accent);font-weight:800}
+.course-focus{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.course-exercises{padding-left:20px;display:grid;gap:6px;margin-bottom:12px}
+.course-exercises a{color:var(--text);font-weight:600;text-decoration:none}
+.course-exercises a:hover{color:var(--accent)}
+.course-exercises .sets{display:block;font-size:12px;color:var(--muted)}
+.btn.small{padding:7px 14px;font-size:14px}
+@media (max-width:760px){.goal-cols{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#top"><span class="brand-mark">动</span><span>动起来 · 健身图鉴</span></a>
   <nav class="topnav">
+    <a href="#goals">目标课程</a>
     <a href="#exercises">动作库</a>
     <a href="#muscles">肌肉详解</a>
     <a href="#bodymap">人体图</a>
@@ -222,11 +261,12 @@ select{font:inherit;color:var(--text);background:var(--surface);border:1px solid
   <section class="hero">
     <div class="hero-text">
       <p class="eyebrow">免部署 · 纯静态 · 打开就能练</p>
-      <h1>在哪里，就练哪里的动作；<br>练哪里，就看懂哪块肌肉。</h1>
-      <p class="hero-sub">按<strong>场景</strong>（家里 / 健身房 / 办公室 / 户外 / 宿舍 / 旅行）和<strong>部位</strong>（胸 / 背 / 肩 / 手臂 / 腿臀 / 核心 / 全身心肺）双重筛选。每个动作都有真人形体双帧动图、目标肌肉、关节动态、呼吸与常见错误；每块肌肉都有位置、起止点、功能与训练讲解。</p>
+      <h1>先定目标，再挑动作；<br>练哪里，就看懂哪块肌肉。</h1>
+      <p class="hero-sub">按<strong>目标</strong>（减脂 / 增肌 / 缓解疼痛 / 拉伸 / 体态 / 心肺）定制课程，再按<strong>场景</strong>（家里 / 健身房 / 办公室 / 户外 / 宿舍 / 旅行）和<strong>部位</strong>筛选动作。每个动作都有真人形体双帧动图、目标肌肉、关节动态、呼吸与常见错误；每块肌肉都有位置、起止点、功能与训练讲解。</p>
       <div class="hero-stats" id="heroStats"></div>
       <div class="hero-cta">
-        <a class="btn primary" href="#exercises">开始挑动作</a>
+        <a class="btn primary" href="#goals">按目标选课</a>
+        <a class="btn" href="#exercises">开始挑动作</a>
         <a class="btn" href="#planner">生成今日计划</a>
       </div>
     </div>
@@ -239,6 +279,15 @@ select{font:inherit;color:var(--text);background:var(--surface);border:1px solid
     </div>
   </section>
 
+  <section id="goals" class="section">
+    <div class="section-head">
+      <h2>按目标选课</h2>
+      <p>先选你的目标：减脂、增肌、缓解疼痛、拉伸灵活、体态改善还是心肺体能。每个目标有训练原则、参数和可定制的周课程表（每周天数 × 单次时长），点任意一课即可加入今日计划。</p>
+    </div>
+    <div class="goal-cards" id="goalCards"></div>
+    <div class="card goal-detail" id="goalDetail"></div>
+  </section>
+
   <section id="exercises" class="section">
     <div class="section-head">
       <h2>动作库</h2>
@@ -248,6 +297,10 @@ select{font:inherit;color:var(--text);background:var(--surface);border:1px solid
     <div class="filter-block">
       <span class="filter-label">场景</span>
       <div class="chip-row" id="sceneChips"></div>
+    </div>
+    <div class="filter-block">
+      <span class="filter-label">目标</span>
+      <div class="chip-row" id="goalChips"></div>
     </div>
     <div class="filter-block">
       <span class="filter-label">部位</span>
@@ -403,7 +456,8 @@ window.FITNESS_DATA = {
     { id: "arms", name: "手臂" },
     { id: "legs", name: "腿臀" },
     { id: "core", name: "核心" },
-    { id: "full", name: "全身 · 心肺" }
+    { id: "full", name: "全身 · 心肺" },
+    { id: "stretch", name: "拉伸 · 灵活" }
   ],
   levels: { 1: "入门", 2: "进阶", 3: "挑战" },
 
@@ -539,38 +593,110 @@ window.FITNESS_DATA = {
   ],
 
   exercises: [
+    { id:"cat-cow", name:"猫牛式", en:"Cat-Cow", scenes:["home","dorm","travel","office"], part:"stretch", level:1, equip:"无器械", pattern:"mobility", img:"cat-cow", goals:["pain", "stretch", "posture"],
+      primary:["erector","rectus"], secondary:["latissimus","trapezius"], sets:"2 组 × 8–10 次慢速",
+      steps:["四点跪姿，手在肩下、膝在髋下。","吸气塌腰抬头挺胸（牛式），呼气弓背低头收腹（猫式）。","动作跟着呼吸走，幅度以舒服为准。"],
+      dynamics:"脊柱逐节屈伸，唤醒椎旁肌与腹肌的交替工作，是久坐后给腰背“上油”的动作。",
+      breath:"吸气伸展，呼气屈曲。", mistakes:"动作太快、用脖子甩头、塌腰过度挤压腰椎。",
+      easier:"站姿扶椅背做小幅度弓背挺胸。", harder:"配合胸椎旋转做全脊柱活动。" },
+    { id:"childs-pose", name:"婴儿式", en:"Child's Pose", scenes:["home","dorm","travel"], part:"stretch", level:1, equip:"无器械", pattern:"stretch", img:"childs-pose", goals:["pain", "stretch"],
+      primary:["latissimus","glutes"], secondary:["erector","deltoid"], sets:"保持 30–60 秒 × 2",
+      steps:["跪坐，臀部向脚跟坐下。","双手向前爬，额头轻触地面，背部放松下沉。","深呼吸，感受背阔肌与腰背被轻轻拉长。"],
+      dynamics:"肩屈曲+髋屈曲的被动拉伸，背阔肌与竖脊肌在放松状态下延长。",
+      breath:"缓慢深呼吸，每次呼气多沉一点。", mistakes:"臀部悬空硬压、膝盖疼痛还强撑。",
+      easier:"臀下垫枕头、双手不伸太远。", harder:"双手向一侧爬，拉伸单侧背阔肌。" },
+    { id:"cobra-stretch", name:"眼镜蛇式", en:"Cobra Stretch", scenes:["home","dorm","travel"], part:"stretch", level:1, equip:"无器械", pattern:"stretch", img:"cobra-stretch", goals:["stretch"],
+      primary:["rectus"], secondary:["obliques","hipflexors"], sets:"保持 20–30 秒 × 3",
+      steps:["俯卧，双手撑在胸侧，肘微屈。","吸气推起上半身，髋部贴地，肩膀远离耳朵。","到腹部有拉伸感即可停住，不要硬撑到腰痛。"],
+      dynamics:"脊柱伸展拉伸腹直肌与髋屈肌，对抗久坐的屈曲姿势；腰椎有挤压感就降低高度。",
+      breath:"保持均匀呼吸，不憋气。", mistakes:"手臂完全伸直硬撑、耸肩、臀部离地。",
+      easier:"前臂撑地（斯芬克斯式）。", harder:"手掌后移、幅度加大（腰无不适才做）。" },
+    { id:"doorway-chest-stretch", name:"门框开胸拉伸", en:"Doorway Chest Stretch", scenes:["home","office","travel","dorm"], part:"stretch", level:1, equip:"门框/墙面", pattern:"stretch", img:"doorway-chest-stretch", goals:["pain", "stretch", "posture"],
+      primary:["pectoralis"], secondary:["deltoid","biceps"], sets:"每侧保持 30 秒 × 2",
+      steps:["前臂贴门框，肘与肩同高，身体呈弓步。","重心缓慢前移，胸前有拉伸感即停。","保持躯干直立，不要塌腰前探。"],
+      dynamics:"肩水平外展拉伸胸大肌与肩前侧，改善圆肩与含胸。",
+      breath:"呼气时多前移一点点。", mistakes:"耸肩、腰过度后仰代偿、拉到肩前刺痛。",
+      easier:"肘放低、步子小一点。", harder:"双侧同时拉伸、肘抬高到头顶高度。" },
+    { id:"kneeling-hip-flexor-stretch", name:"跪姿髋屈肌拉伸", en:"Kneeling Hip Flexor Stretch", scenes:["home","dorm","travel","office"], part:"stretch", level:1, equip:"无器械", pattern:"stretch", img:"kneeling-hip-flexor-stretch", goals:["pain", "stretch", "posture"],
+      primary:["hipflexors"], secondary:["quads","glutes"], sets:"每侧保持 30–45 秒 × 2",
+      steps:["单膝跪地呈弓步，骨盆微微后倾、收紧后侧臀肌。","重心前移，后侧大腿前侧与腹股沟有拉伸感。","躯干直立，不要塌腰。"],
+      dynamics:"髋伸展拉伸髂腰肌与股直肌；久坐髋屈肌短缩是骨盆前倾、腰酸的常见原因。",
+      breath:"呼气收紧臀肌，拉伸感会更明确。", mistakes:"塌腰冒充髋伸展、膝盖下不垫东西硌得疼。",
+      easier:"站姿弓步扶墙。", harder:"同侧手上举并向对侧弯，拉伸更全面。" },
+    { id:"pigeon-stretch", name:"鸽子式", en:"Pigeon Stretch", scenes:["home","dorm","travel"], part:"stretch", level:2, equip:"无器械", pattern:"stretch", img:"pigeon-stretch", goals:["stretch"],
+      primary:["glutes"], secondary:["hipflexors","hamstrings"], sets:"每侧保持 45–60 秒",
+      steps:["前腿屈膝横放在身前，小腿尽量与身体前沿平行。","后腿向后伸直，骨盆摆正朝前。","上身缓慢前俯，臀部外侧有深层拉伸感。"],
+      dynamics:"髋外旋+屈曲拉伸臀大肌与深层外旋肌群，久坐臀部僵硬的针对性拉伸。",
+      breath:"深呼吸，呼气时多沉一点。", mistakes:"骨盆歪向一侧、膝盖内侧疼痛还硬压。",
+      easier:"仰卧4字拉伸（脚踝搭对侧膝）。", harder:"前腿小腿更平行、上身完全俯下。" },
+    { id:"seated-hamstring-stretch", name:"坐姿腘绳肌拉伸", en:"Seated Hamstring Stretch", scenes:["home","dorm","travel","office"], part:"stretch", level:1, equip:"无器械", pattern:"stretch", img:"seated-hamstring-stretch", goals:["stretch"],
+      primary:["hamstrings"], secondary:["calves","erector"], sets:"每侧保持 30–45 秒 × 2",
+      steps:["坐地一腿伸直、脚尖回勾，另一腿屈膝脚掌贴大腿内侧。","从髋部折叠上身向伸直腿靠近，背保持平直。","大腿后侧有拉伸感即停，不要弓背够脚尖。"],
+      dynamics:"髋屈曲+膝伸展拉伸腘绳肌；背平直时拉伸更集中在腿后侧而非腰。",
+      breath:"呼气时多折叠一点。", mistakes:"弓背低头够脚、弹震式下压。",
+      easier:"膝盖微屈、手扶小腿。", harder:"脚尖回勾更强、双腿同时伸直。" },
+    { id:"standing-quad-stretch", name:"站姿股四头肌拉伸", en:"Standing Quad Stretch", scenes:["home","office","outdoor","travel","dorm"], part:"stretch", level:1, equip:"无器械", pattern:"stretch", img:"standing-quad-stretch", goals:["pain", "stretch"],
+      primary:["quads"], secondary:["hipflexors"], sets:"每侧保持 30 秒 × 2",
+      steps:["扶墙站稳，一手抓同侧脚踝向臀部拉。","双膝靠拢，骨盆微后倾、收紧臀肌。","大腿前侧有拉伸感，身体不前倾。"],
+      dynamics:"膝屈曲+髋伸展拉伸股四头肌（尤其跨双关节的股直肌）。",
+      breath:"均匀呼吸。", mistakes:"膝盖外撇、塌腰、身体晃动硬撑。",
+      easier:"侧卧拉伸。", harder:"不扶墙练平衡、脚跟贴臀更紧。" },
+    { id:"cross-body-shoulder-stretch", name:"横臂肩部拉伸", en:"Cross-Body Shoulder Stretch", scenes:["home","office","dorm","travel"], part:"stretch", level:1, equip:"无器械", pattern:"stretch", img:"cross-body-shoulder-stretch", goals:["pain", "stretch"],
+      primary:["deltoid"], secondary:["trapezius","latissimus"], sets:"每侧保持 30 秒 × 2",
+      steps:["一臂横过胸前，另一手托住肘部向身体拉。","肩膀下沉，不要耸肩。","肩后侧有拉伸感即停。"],
+      dynamics:"肩水平内收拉伸三角肌后束与肩后侧组织，缓解久用鼠标的肩紧。",
+      breath:"呼气时多拉一点。", mistakes:"耸肩、身体跟着旋转卸力。",
+      easier:"幅度减小。", harder:"配合手臂内旋角度微调。" },
+    { id:"wall-calf-stretch", name:"靠墙小腿拉伸", en:"Wall Calf Stretch", scenes:["home","office","outdoor","travel","dorm"], part:"stretch", level:1, equip:"墙面", pattern:"stretch", img:"wall-calf-stretch", goals:["pain", "stretch"],
+      primary:["calves"], secondary:["hamstrings"], sets:"每侧保持 30–45 秒 × 2",
+      steps:["双手扶墙呈弓步，后腿伸直、脚跟踩实地面。","重心前移，后侧小腿有拉伸感。","脚尖朝前，不要外撇。"],
+      dynamics:"踝背屈拉伸腓肠肌（膝伸直时）与比目鱼肌，改善深蹲踝活动度。",
+      breath:"均匀呼吸。", mistakes:"后脚跟离地、脚外撇、弹震下压。",
+      easier:"步子小一点。", harder:"后脚踩台阶边缘下沉拉伸。" },
+    { id:"thoracic-rotations", name:"胸椎旋转", en:"Thoracic Rotations", scenes:["home","dorm","travel","office"], part:"stretch", level:1, equip:"无器械", pattern:"mobility", img:"thoracic-rotations", goals:["pain", "stretch", "posture"],
+      primary:["obliques"], secondary:["latissimus","trapezius"], sets:"每侧 8 次 × 2 组",
+      steps:["四点跪姿，一手扶头后。","肘先向对侧手臂方向内收，再打开指向天花板。","骨盆保持不动，旋转只发生在胸椎。"],
+      dynamics:"胸椎旋转活动度训练，久坐胸椎僵硬会把旋转压力转嫁给腰椎与肩。",
+      breath:"打开时吸气，内收时呼气。", mistakes:"骨盆跟着翻转、动作太快。",
+      easier:"侧卧开书式旋转。", harder:"半跪姿旋转加停顿。" },
+    { id:"neck-side-stretch", name:"颈部侧拉伸", en:"Neck Side Stretch", scenes:["home","office","dorm","travel"], part:"stretch", level:1, equip:"无器械", pattern:"stretch", img:"neck-side-stretch", goals:["pain", "stretch", "posture"],
+      primary:["trapezius"], secondary:["deltoid"], sets:"每侧保持 20–30 秒 × 2",
+      steps:["坐直，一手轻扶头侧，头向同侧肩缓慢倾斜。","对侧肩膀下沉，颈侧有温和拉伸感。","不要用力掰头，力度以舒服为准。"],
+      dynamics:"颈侧屈拉伸斜方肌上束与颈侧肌群，缓解久坐低头的颈肩紧张。",
+      breath:"深呼吸，呼气时多沉一点。", mistakes:"用力拉头、耸肩、拉到手麻还继续。",
+      easier:"不用手辅助、只靠头自重。", harder:"对侧手抓椅面固定肩膀。" },
     /* —— 胸 —— */
-    { id:"pushup", name:"标准俯卧撑", en:"Push-Up", scenes:["home","dorm","outdoor","travel"], part:"chest", level:1, equip:"无器械", pattern:"pushup", img:"push-up",
+    { id:"pushup", name:"标准俯卧撑", en:"Push-Up", scenes:["home","dorm","outdoor","travel"], part:"chest", level:1, equip:"无器械", pattern:"pushup", img:"push-up", goals:["fatloss", "muscle", "cardio"],
       primary:["pectoralis"], secondary:["triceps","deltoid","serratus","rectus"], sets:"3–4 组 × 8–15 次",
       steps:["双手略宽于肩撑地，身体从头到脚跟成一条直线，臀腹收紧。","屈肘下放，肘与躯干约 45°，胸口接近地面但不塌腰。","掌根推地站起，顶端肩胛骨向两侧打开、多推一下。"],
       dynamics:"肩水平内收 + 肘伸展；下放时胸大肌离心拉长，推起向心收缩，前锯肌在顶端完成肩胛前伸。",
       breath:"下放吸气，推起呼气。", mistakes:"塌腰撅臀、肘外展 90°、只点头不降胸。",
       easier:"跪姿或手撑高处（上斜俯卧撑）。", harder:"脚抬高、慢速离心 3 秒、背包负重。" },
-    { id:"incline-pushup", name:"上斜俯卧撑（桌面/墙面）", en:"Incline Push-Up", scenes:["home","office","dorm","travel"], part:"chest", level:1, equip:"桌子/墙面", pattern:"pushup", img:"incline-push-up",
+    { id:"incline-pushup", name:"上斜俯卧撑（桌面/墙面）", en:"Incline Push-Up", scenes:["home","office","dorm","travel"], part:"chest", level:1, equip:"桌子/墙面", pattern:"pushup", img:"incline-push-up", goals:["fatloss", "muscle", "pain", "cardio"],
       primary:["pectoralis"], secondary:["triceps","deltoid"], sets:"3 组 × 12–20 次",
       steps:["双手撑在桌沿或墙面，身体斜直，脚后退到有挑战的角度。","屈肘让胸口靠近支撑面，肘约 45°。","推起回到起始位，全程身体成直线。"],
       dynamics:"与标准俯卧撑相同关节动作，支撑面越高、自重负荷越小，是俯卧撑的入门台阶。",
       breath:"下放吸气，推起呼气。", mistakes:"只弯腰不屈肘、耸肩。",
       easier:"撑墙、角度更直立。", harder:"降低支撑高度，逐步过渡到地面。" },
-    { id:"db-bench", name:"哑铃卧推", en:"Dumbbell Bench Press", scenes:["gym","home"], part:"chest", level:2, equip:"哑铃 + 卧推凳", pattern:"bench", img:"dumbbell-chest-press",
+    { id:"db-bench", name:"哑铃卧推", en:"Dumbbell Bench Press", scenes:["gym","home"], part:"chest", level:2, equip:"哑铃 + 卧推凳", pattern:"bench", img:"dumbbell-chest-press", goals:["muscle"],
       primary:["pectoralis"], secondary:["triceps","deltoid"], sets:"4 组 × 8–12 次",
       steps:["仰卧凳上，肩胛骨后缩下沉贴紧凳面，双脚踩实。","哑铃在胸口两侧下放至上臂约与地面平行。","向上推起并微微内收，顶端不相撞。"],
       dynamics:"肩水平内收 + 肘伸展；哑铃轨迹自由，两侧独立发力，对肩胛稳定要求高于杠铃。",
       breath:"下放吸气，推起呼气。", mistakes:"哑铃下放太低拉扯肩前侧、臀部离凳借力。",
       easier:"减轻重量、地板卧推限制幅度。", harder:"上斜凳强调上胸、暂停推。" },
-    { id:"db-fly", name:"哑铃飞鸟", en:"Dumbbell Fly", scenes:["gym","home"], part:"chest", level:2, equip:"哑铃 + 卧推凳", pattern:"fly", img:"dumbbell-fly",
+    { id:"db-fly", name:"哑铃飞鸟", en:"Dumbbell Fly", scenes:["gym","home"], part:"chest", level:2, equip:"哑铃 + 卧推凳", pattern:"fly", img:"dumbbell-fly", goals:["muscle"],
       primary:["pectoralis"], secondary:["deltoid"], sets:"3 组 × 10–15 次",
       steps:["仰卧，双臂上举掌心相对，肘微弯并锁定角度。","像抱大树一样向两侧打开，下放到胸有拉伸感。","用胸把哑铃“合”回来，肘角全程不变。"],
       dynamics:"纯肩水平内收，肘几乎不参与；胸大肌在拉长位负荷大，重量宜轻、幅度宜控。",
       breath:"打开吸气，合拢呼气。", mistakes:"变成卧推（肘屈伸太多）、下放过深。",
       easier:"弹力带夹胸。", harder:"绳索飞鸟保持全程张力。" },
-    { id:"dips", name:"双杠臂屈伸", en:"Parallel Bar Dips", scenes:["gym","outdoor"], part:"chest", level:3, equip:"双杠", pattern:"dip", img:"dips",
+    { id:"dips", name:"双杠臂屈伸", en:"Parallel Bar Dips", scenes:["gym","outdoor"], part:"chest", level:3, equip:"双杠", pattern:"dip", img:"dips", goals:["muscle"],
       primary:["pectoralis","triceps"], secondary:["deltoid"], sets:"4 组 × 6–12 次",
       steps:["双手撑杠身体悬空，躯干微前倾练胸、直立练三头。","屈肘下放到上臂约平行地面，肩不耸。","推起锁定，顶端沉肩。"],
       dynamics:"肩伸展 + 肘伸展的复合推；前倾加大胸大肌拉长幅度，直立则三头主导。",
       breath:"下放吸气，推起呼气。", mistakes:"下放过深肩前痛、身体大幅摆动借力。",
       easier:"弹力带辅助、椅子臂屈伸。", harder:"负重腰带、慢速离心。" },
-    { id:"band-fly", name:"弹力带夹胸", en:"Band Chest Fly", scenes:["home","travel","dorm"], part:"chest", level:1, equip:"弹力带", pattern:"fly", img:"band-chest-press",
+    { id:"band-fly", name:"弹力带夹胸", en:"Band Chest Fly", scenes:["home","travel","dorm"], part:"chest", level:1, equip:"弹力带", pattern:"fly", img:"band-chest-press", goals:["muscle"],
       primary:["pectoralis"], secondary:["deltoid","serratus"], sets:"3 组 × 12–18 次",
       steps:["弹力带固定在身后与胸同高，双手各握一端向前站。","肘微弯，双臂向胸前合拢，像抱住一棵大树。","缓慢回到起始位，保持张力不松懈。"],
       dynamics:"肩水平内收；弹力带越拉越紧，顶端挤压感最强，与飞鸟的负荷曲线正好互补。",
@@ -578,31 +704,31 @@ window.FITNESS_DATA = {
       easier:"站得离固定点近一点。", harder:"单臂夹胸加抗旋转。" },
 
     /* —— 背 —— */
-    { id:"pullup", name:"引体向上", en:"Pull-Up", scenes:["gym","outdoor"], part:"back", level:3, equip:"单杠", pattern:"pullup", img:"pull-up",
+    { id:"pullup", name:"引体向上", en:"Pull-Up", scenes:["gym","outdoor"], part:"back", level:3, equip:"单杠", pattern:"pullup", img:"pull-up", goals:["muscle"],
       primary:["latissimus"], secondary:["biceps","trapezius","forearm"], sets:"4 组 × 4–10 次",
       steps:["正握略宽于肩悬垂，先沉肩让身体上提一小段。","想象肘往裤兜方向拉，下巴过杠。","缓慢下放到手臂伸直但肩不完全松懈。"],
       dynamics:"肩内收/伸展 + 肘屈曲；背阔肌从完全拉长位启动，是上肢拉力的标杆动作。",
       breath:"上拉呼气，下放吸气。", mistakes:"踢腿摆动借力、只做半程、耸肩启动。",
       easier:"弹力带辅助、离心慢放、澳式引体（低杠划船）。", harder:"负重、宽握、胸触杠。" },
-    { id:"lat-pulldown", name:"高位下拉", en:"Lat Pulldown", scenes:["gym"], part:"back", level:1, equip:"下拉器械", pattern:"pulldown", img:"lat-pulldown",
+    { id:"lat-pulldown", name:"高位下拉", en:"Lat Pulldown", scenes:["gym"], part:"back", level:1, equip:"下拉器械", pattern:"pulldown", img:"lat-pulldown", goals:["muscle"],
       primary:["latissimus"], secondary:["biceps","trapezius"], sets:"4 组 × 10–14 次",
       steps:["坐稳大腿压紧垫子，正握宽于肩。","沉肩启动，把横杆拉到上胸，胸口迎向杆。","控制回放至手臂伸直，背阔肌充分拉伸。"],
       dynamics:"与引体同轨迹但负荷可调；末端肩胛下沉+后缩由斜方肌中下束完成。",
       breath:"下拉呼气，回放吸气。", mistakes:"身体大幅后仰把杆拉到肚子、耸肩。",
       easier:"减轻重量、对握把手。", harder:"单臂下拉、暂停收缩 1 秒。" },
-    { id:"band-row", name:"弹力带划船", en:"Band Row", scenes:["home","travel","dorm","office"], part:"back", level:1, equip:"弹力带", pattern:"row", img:"band-row",
+    { id:"band-row", name:"弹力带划船", en:"Band Row", scenes:["home","travel","dorm","office"], part:"back", level:1, equip:"弹力带", pattern:"row", img:"band-row", goals:["fatloss", "muscle", "pain", "posture", "cardio"],
       primary:["latissimus","trapezius"], secondary:["biceps","deltoid"], sets:"3–4 组 × 12–18 次",
       steps:["弹力带固定在前方与腰同高（或脚踩带子），双手握住。","沉肩，肘贴身体向后拉，手拉到肋骨两侧。","肩胛骨夹紧停 1 秒，缓慢前送回位。"],
       dynamics:"肩伸展 + 肘屈曲 + 肩胛后缩；久坐人群的解药动作，直接对抗圆肩。",
       breath:"后拉呼气，前送吸气。", mistakes:"用腰后仰借力、耸肩、只用手臂拉。",
       easier:"站近一点减小张力。", harder:"单臂划船、顶端停顿 2 秒。" },
-    { id:"db-row", name:"哑铃单臂划船", en:"One-Arm Dumbbell Row", scenes:["gym","home"], part:"back", level:2, equip:"哑铃 + 凳/椅", pattern:"row", img:"dumbbell-row",
+    { id:"db-row", name:"哑铃单臂划船", en:"One-Arm Dumbbell Row", scenes:["gym","home"], part:"back", level:2, equip:"哑铃 + 凳/椅", pattern:"row", img:"dumbbell-row", goals:["muscle"],
       primary:["latissimus"], secondary:["trapezius","biceps","obliques"], sets:"4 组 × 每侧 8–12 次",
       steps:["一手一膝撑凳，背部平直，另一手垂握哑铃。","肘贴身向髋部方向拉起，想象肘去碰天花板。","缓慢下放至手臂伸直、背阔肌拉伸。"],
       dynamics:"单侧肩伸展，腹斜肌等长抗旋转；拉向髋部比拉向胸口更偏背阔肌。",
       breath:"拉起呼气，下放吸气。", mistakes:"扭转躯干借力、耸肩、背部弓起。",
       easier:"双手俯身划船更稳定。", harder:"暂停划船、加大重量。" },
-    { id:"superman", name:"超人式", en:"Superman Hold", scenes:["home","dorm","travel"], part:"back", level:1, equip:"无器械", pattern:"superman", img:"superman",
+    { id:"superman", name:"超人式", en:"Superman Hold", scenes:["home","dorm","travel"], part:"back", level:1, equip:"无器械", pattern:"superman", img:"superman", goals:["muscle", "posture"],
       primary:["erector","glutes"], secondary:["trapezius","hamstrings"], sets:"3 组 × 10–15 次（或保持 20–30 秒）",
       steps:["俯卧，手臂向前伸直，额头朝下。","同时抬起手臂、胸口与双腿，臀部收紧。","顶端停 1–2 秒，缓慢落下。"],
       dynamics:"脊柱伸展 + 髋伸展等长/向心混合；练竖脊肌耐力，幅度小而稳。",
@@ -610,31 +736,31 @@ window.FITNESS_DATA = {
       easier:"只抬上半身或只抬腿（交替）。", harder:"手脚交替游泳式、负重小哑铃。" },
 
     /* —— 肩 —— */
-    { id:"db-press", name:"哑铃推举", en:"Dumbbell Shoulder Press", scenes:["gym","home"], part:"shoulder", level:2, equip:"哑铃", pattern:"press", img:"dumbbell-shoulder-press",
+    { id:"db-press", name:"哑铃推举", en:"Dumbbell Shoulder Press", scenes:["gym","home"], part:"shoulder", level:2, equip:"哑铃", pattern:"press", img:"dumbbell-shoulder-press", goals:["muscle"],
       primary:["deltoid"], secondary:["triceps","trapezius"], sets:"4 组 × 8–12 次",
       steps:["站姿或坐姿，哑铃在耳侧高度，掌心向前，核心收紧。","向上推起至手臂伸直但不锁死，哑铃在头顶上方。","控制下放到耳侧，肘略在身体前方。"],
       dynamics:"肩屈曲/外展 + 肘伸展；站姿还要核心抗伸展，臀腹收紧防腰过伸。",
       breath:"推起呼气，下放吸气。", mistakes:"腰大幅后仰借力、耸肩、哑铃相撞。",
       easier:"坐姿靠背、单臂推举。", harder:"站姿杠铃推举、推举+深蹲复合。" },
-    { id:"lateral-raise", name:"哑铃侧平举", en:"Lateral Raise", scenes:["gym","home","dorm"], part:"shoulder", level:1, equip:"轻哑铃/水瓶", pattern:"raise", img:"lateral-raises",
+    { id:"lateral-raise", name:"哑铃侧平举", en:"Lateral Raise", scenes:["gym","home","dorm"], part:"shoulder", level:1, equip:"轻哑铃/水瓶", pattern:"raise", img:"lateral-raises", goals:["muscle"],
       primary:["deltoid"], secondary:["trapezius"], sets:"3–4 组 × 12–18 次",
       steps:["双手持轻哑铃垂于体侧，肘微弯，躯干微前倾。","像倒水一样向两侧抬起至与肩同高，小指略朝上。","缓慢下放，不让哑铃在底部完全卸力。"],
       dynamics:"肩外展，中束在 30°–90° 区间主导；力臂长，重量必须轻，晃动即失效。",
       breath:"抬起呼气，下放吸气。", mistakes:"重量太大致耸肩摆动、抬过肩高。",
       easier:"弹力带侧平举、单臂扶墙。", harder:"慢速离心、顶端停顿。" },
-    { id:"rear-fly", name:"俯身飞鸟", en:"Bent-Over Rear Delt Fly", scenes:["gym","home"], part:"shoulder", level:2, equip:"轻哑铃/弹力带", pattern:"fly", img:"rear-delt-fly",
+    { id:"rear-fly", name:"俯身飞鸟", en:"Bent-Over Rear Delt Fly", scenes:["gym","home"], part:"shoulder", level:2, equip:"轻哑铃/弹力带", pattern:"fly", img:"rear-delt-fly", goals:["muscle", "posture"],
       primary:["deltoid"], secondary:["trapezius"], sets:"3 组 × 12–16 次",
       steps:["髋铰链俯身约 45°，背平直，双臂下垂掌心相对。","肘微弯向两侧打开，像翅膀展开，肩胛骨微夹。","缓慢合拢回位。"],
       dynamics:"肩水平外展，后束与斜方肌中束协同；是平衡推类训练、改善圆肩的关键。",
       breath:"打开呼气，合拢吸气。", mistakes:"用腰弹起借力、重量太大致变成划船。",
       easier:"胸靠斜凳俯身飞鸟。", harder:"面拉（绳索/弹力带）加外旋。" },
-    { id:"pike-pushup", name:"派克俯卧撑", en:"Pike Push-Up", scenes:["home","dorm","travel","outdoor"], part:"shoulder", level:2, equip:"无器械", pattern:"pike", img:"pike-push-up",
+    { id:"pike-pushup", name:"派克俯卧撑", en:"Pike Push-Up", scenes:["home","dorm","travel","outdoor"], part:"shoulder", level:2, equip:"无器械", pattern:"pike", img:"pike-push-up", goals:["muscle"],
       primary:["deltoid"], secondary:["triceps","trapezius"], sets:"3–4 组 × 6–12 次",
       steps:["下犬式姿势：臀部高抬，身体成倒 V，手脚撑地。","屈肘让头顶向地面方向下降，肘向后收。","推起回到倒 V，臀部始终高抬。"],
       dynamics:"把俯卧撑的负荷从胸转移到三角肌前/中束，是倒立撑的进阶台阶。",
       breath:"下降吸气，推起呼气。", mistakes:"臀部掉下来变回普通俯卧撑、头撞地。",
       easier:"减小臀部抬高幅度。", harder:"脚踩椅子抬高、靠墙倒立撑离心。" },
-    { id:"face-pull", name:"弹力带面拉", en:"Band Face Pull", scenes:["home","gym","travel","office"], part:"shoulder", level:1, equip:"弹力带", pattern:"row", img:"face-pulls",
+    { id:"face-pull", name:"弹力带面拉", en:"Band Face Pull", scenes:["home","gym","travel","office"], part:"shoulder", level:1, equip:"弹力带", pattern:"row", img:"face-pulls", goals:["muscle", "pain", "posture"],
       primary:["deltoid","trapezius"], secondary:["forearm"], sets:"3 组 × 14–20 次",
       steps:["弹力带固定在脸部高度，双手握住后退拉紧。","肘向两侧打开，把带子拉向额头两侧。","顶端肩胛后缩+手臂外旋，停 1 秒回放。"],
       dynamics:"肩水平外展 + 外旋，专练后束与肩袖肌群，长期伏案者的肩部保险。",
@@ -642,31 +768,31 @@ window.FITNESS_DATA = {
       easier:"站近减小张力。", harder:"绳索面拉、单臂面拉。" },
 
     /* —— 手臂 —— */
-    { id:"db-curl", name:"哑铃弯举", en:"Dumbbell Curl", scenes:["gym","home","dorm"], part:"arms", level:1, equip:"哑铃/水瓶", pattern:"curl", img:"biceps-curl",
+    { id:"db-curl", name:"哑铃弯举", en:"Dumbbell Curl", scenes:["gym","home","dorm"], part:"arms", level:1, equip:"哑铃/水瓶", pattern:"curl", img:"biceps-curl", goals:["muscle"],
       primary:["biceps"], secondary:["forearm"], sets:"3–4 组 × 10–14 次",
       steps:["站立双手垂握哑铃，掌心向前，肘贴身体两侧。","屈肘举起哑铃至肩前，肘位置不动。","缓慢下放至手臂伸直，控制离心。"],
       dynamics:"肘屈曲 + 前臂旋后；下放阶段离心负荷决定肌纤维微损伤与生长信号。",
       breath:"举起呼气，下放吸气。", mistakes:"身体摆动借力、肘前移变成前平举。",
       easier:"弹力带弯举、坐姿弯举。", harder:"上斜凳弯举（拉长位）、21 响礼炮。" },
-    { id:"hammer-curl", name:"锤式弯举", en:"Hammer Curl", scenes:["gym","home"], part:"arms", level:1, equip:"哑铃", pattern:"curl", img:"hammer-curls",
+    { id:"hammer-curl", name:"锤式弯举", en:"Hammer Curl", scenes:["gym","home"], part:"arms", level:1, equip:"哑铃", pattern:"curl", img:"hammer-curls", goals:["muscle"],
       primary:["biceps","forearm"], secondary:[], sets:"3 组 × 10–14 次",
       steps:["双手对握（掌心相对）垂于体侧。","保持对握屈肘举起，像抡锤子。","缓慢下放，肘贴身不晃。"],
       dynamics:"中立握把负荷分给肱肌与肱桡肌，让手臂侧面更厚、握力更强。",
       breath:"举起呼气，下放吸气。", mistakes:"手腕弯折、借力摆动。",
       easier:"交替单臂做。", harder:"绳索锤式、跨身体弯举。" },
-    { id:"chair-dip", name:"椅子臂屈伸", en:"Chair Dip", scenes:["home","office","dorm","travel"], part:"arms", level:1, equip:"椅子/床沿", pattern:"dip", img:"bench-dip",
+    { id:"chair-dip", name:"椅子臂屈伸", en:"Chair Dip", scenes:["home","office","dorm","travel"], part:"arms", level:1, equip:"椅子/床沿", pattern:"dip", img:"bench-dip", goals:["muscle"],
       primary:["triceps"], secondary:["deltoid","pectoralis"], sets:"3 组 × 10–16 次",
       steps:["双手撑椅沿，手指朝前，臀部悬空贴近椅子，腿伸直或屈膝。","屈肘下放至上臂约平行地面，背贴椅子滑下。","推起锁定，肩保持下沉。"],
       dynamics:"肘伸展主导；腿越伸直负荷越大，肩下沉幅度控制在舒适区保护肩前侧。",
       breath:"下放吸气，推起呼气。", mistakes:"臀部远离椅子、耸肩、下放过深。",
       easier:"屈膝脚踩近、减小幅度。", harder:"脚抬高、大腿上负重。" },
-    { id:"diamond-pushup", name:"窄距俯卧撑", en:"Diamond Push-Up", scenes:["home","dorm","outdoor","travel"], part:"arms", level:2, equip:"无器械", pattern:"pushup", img:"diamond-push-up",
+    { id:"diamond-pushup", name:"窄距俯卧撑", en:"Diamond Push-Up", scenes:["home","dorm","outdoor","travel"], part:"arms", level:2, equip:"无器械", pattern:"pushup", img:"diamond-push-up", goals:["fatloss"],
       primary:["triceps"], secondary:["pectoralis","deltoid"], sets:"3 组 × 8–14 次",
       steps:["双手在胸下靠拢，拇指食指围成菱形。","身体成直线屈肘下放，肘贴身体向后。","推起锁定，感受上臂后侧发力。"],
       dynamics:"手位变窄把负荷从胸转移到肱三头肌，肘屈曲幅度更大。",
       breath:"下放吸气，推起呼气。", mistakes:"手腕不适还硬撑（可改拳撑）、塌腰。",
       easier:"跪姿窄距、手距稍放宽。", harder:"脚抬高、慢速离心。" },
-    { id:"overhead-ext", name:"颈后哑铃臂屈伸", en:"Overhead Extension", scenes:["gym","home"], part:"arms", level:2, equip:"哑铃", pattern:"press", img:"overhead-triceps-extension",
+    { id:"overhead-ext", name:"颈后哑铃臂屈伸", en:"Overhead Extension", scenes:["gym","home"], part:"arms", level:2, equip:"哑铃", pattern:"press", img:"overhead-triceps-extension", goals:["muscle"],
       primary:["triceps"], secondary:["deltoid"], sets:"3 组 × 10–14 次",
       steps:["双手托一只哑铃举过头顶，肘贴近耳朵。","屈肘把哑铃下放到颈后，肘尖朝前不外翻。","伸肘推回头顶，核心收紧防腰过伸。"],
       dynamics:"手臂过头让三头肌长头充分拉长，补齐下压类动作练不到的角度。",
@@ -674,49 +800,49 @@ window.FITNESS_DATA = {
       easier:"弹力带颈后伸展、单臂做。", harder:"绳索过头伸展保持张力。" },
 
     /* —— 腿臀 —— */
-    { id:"squat", name:"徒手深蹲", en:"Bodyweight Squat", scenes:["home","dorm","outdoor","travel","office"], part:"legs", level:1, equip:"无器械", pattern:"squat", img:"bodyweight-squat",
+    { id:"squat", name:"徒手深蹲", en:"Bodyweight Squat", scenes:["home","dorm","outdoor","travel","office"], part:"legs", level:1, equip:"无器械", pattern:"squat", img:"bodyweight-squat", goals:["fatloss", "muscle", "cardio"],
       primary:["quads","glutes"], secondary:["hamstrings","erector","calves"], sets:"3–4 组 × 12–20 次",
       steps:["双脚与肩同宽，脚尖微外八，手臂前伸平衡。","臀部向后向下坐，膝盖朝脚尖方向打开，胸口挺起。","脚跟发力站起，顶端臀部夹紧。"],
       dynamics:"髋屈曲+膝屈曲下蹲（股四头与臀肌离心刹车），站起时伸髋伸膝向心发力；深度以脚跟不离地、腰不卷为准。",
       breath:"下蹲吸气，站起呼气。", mistakes:"膝盖内扣、脚跟离地、弓腰下蹲。",
       easier:"坐椅子深蹲、减小深度。", harder:"高脚杯深蹲负重、跳跃深蹲、单腿深蹲。" },
-    { id:"lunge", name:"弓步蹲", en:"Lunge", scenes:["home","outdoor","dorm","travel"], part:"legs", level:1, equip:"无器械/哑铃", pattern:"lunge", img:"dumbbell-lunge",
+    { id:"lunge", name:"弓步蹲", en:"Lunge", scenes:["home","outdoor","dorm","travel"], part:"legs", level:1, equip:"无器械/哑铃", pattern:"lunge", img:"dumbbell-lunge", goals:["fatloss", "muscle", "cardio"],
       primary:["quads","glutes"], secondary:["hamstrings","calves"], sets:"3 组 × 每侧 8–12 次",
       steps:["向前迈一大步，前脚掌踩实，后脚跟抬起。","垂直下蹲，前膝朝脚尖，后膝接近地面。","前脚发力蹬回起始位，换侧或交替。"],
       dynamics:"单侧主导的伸髋伸膝，臀中肌负责骨盆稳定；步幅大偏臀、步幅小偏股四头。",
       breath:"下蹲吸气，站起呼气。", mistakes:"前膝内扣、躯干前扑、步幅太小站不稳。",
       easier:"扶墙原地分腿蹲。", harder:"哑铃弓步行走、后脚抬高保加利亚蹲。" },
-    { id:"glute-bridge", name:"臀桥", en:"Glute Bridge", scenes:["home","dorm","travel"], part:"legs", level:1, equip:"无器械", pattern:"bridge", img:"glute-bridge",
+    { id:"glute-bridge", name:"臀桥", en:"Glute Bridge", scenes:["home","dorm","travel"], part:"legs", level:1, equip:"无器械", pattern:"bridge", img:"glute-bridge", goals:["fatloss", "muscle", "pain", "posture", "cardio"],
       primary:["glutes"], secondary:["hamstrings","erector"], sets:"3–4 组 × 12–18 次",
       steps:["仰卧屈膝，双脚踩地与髋同宽，手臂放体侧。","脚跟发力抬臀至肩-髋-膝成直线，顶端夹臀 1 秒。","缓慢落下，臀部轻触地面再起。"],
       dynamics:"伸髋主导，膝屈曲让腘绳肌缩短、臀大肌成为主角；久坐唤醒臀肌的第一课。",
       breath:"抬起呼气，落下吸气。", mistakes:"腰过伸凑高度、膝盖外翻/内扣。",
       easier:"减小幅度、双脚踩近。", harder:"单腿臀桥、肩靠沙发髋推负重。" },
-    { id:"rdl", name:"哑铃罗马尼亚硬拉", en:"Romanian Deadlift", scenes:["gym","home"], part:"legs", level:2, equip:"哑铃", pattern:"hinge", img:"dumbbell-romanian-deadlift",
+    { id:"rdl", name:"哑铃罗马尼亚硬拉", en:"Romanian Deadlift", scenes:["gym","home"], part:"legs", level:2, equip:"哑铃", pattern:"hinge", img:"dumbbell-romanian-deadlift", goals:["fatloss", "muscle"],
       primary:["hamstrings","glutes"], secondary:["erector","forearm"], sets:"4 组 × 8–12 次",
       steps:["双手持哑铃垂于大腿前，膝微弯，肩胛后缩。","臀部向后推，哑铃贴腿滑下，背保持平直。","大腿后侧拉伸感明显时，夹臀站起。"],
       dynamics:"髋铰链：腘绳肌与臀肌在拉长位离心再向心，竖脊肌等长锁住脊柱中立。",
       breath:"下放吸气并绷紧核心，站起呼气。", mistakes:"弯腰够地、膝盖弯成深蹲、哑铃离腿太远。",
       easier:"徒手髋铰链贴墙练习。", harder:"杠铃硬拉、单腿罗马尼亚硬拉。" },
-    { id:"bulgarian", name:"保加利亚分腿蹲", en:"Bulgarian Split Squat", scenes:["gym","home","dorm"], part:"legs", level:3, equip:"椅子/凳 + 哑铃", pattern:"lunge", img:"bulgarian-split-squat",
+    { id:"bulgarian", name:"保加利亚分腿蹲", en:"Bulgarian Split Squat", scenes:["gym","home","dorm"], part:"legs", level:3, equip:"椅子/凳 + 哑铃", pattern:"lunge", img:"bulgarian-split-squat", goals:["muscle"],
       primary:["quads","glutes"], secondary:["hamstrings","calves"], sets:"3 组 × 每侧 6–10 次",
       steps:["后脚背搭椅子，前脚向前迈到下蹲时小腿近垂直。","垂直下蹲至前大腿约平行地面，躯干微前倾。","前脚全掌发力站起。"],
       dynamics:"单腿负荷接近深蹲两倍，臀中肌与核心抗旋转全程在线，左右失衡无处藏。",
       breath:"下蹲吸气，站起呼气。", mistakes:"前脚太近膝压过大、身体左右晃。",
       easier:"扶墙徒手、减小深度。", harder:"双手哑铃、顶端暂停。" },
-    { id:"calf-raise", name:"站姿提踵", en:"Calf Raise", scenes:["home","office","dorm","travel","gym"], part:"legs", level:1, equip:"台阶/平地", pattern:"calf", img:"calf-raises",
+    { id:"calf-raise", name:"站姿提踵", en:"Calf Raise", scenes:["home","office","dorm","travel","gym"], part:"legs", level:1, equip:"台阶/平地", pattern:"calf", img:"calf-raises", goals:["fatloss", "muscle", "pain", "cardio"],
       primary:["calves"], secondary:[], sets:"4 组 × 12–20 次",
       steps:["前脚掌踩台阶边缘，脚跟悬空，手扶墙平衡。","踮到最高点停 1 秒，感受小腿收紧。","缓慢下放到脚跟低于台阶面，拉伸小腿。"],
       dynamics:"踝跖屈；直膝偏腓肠肌，屈膝偏比目鱼肌，全幅度+停顿比快速弹跳有效得多。",
       breath:"踮起呼气，下放吸气。", mistakes:"快速弹跳借跟腱弹性、幅度太小。",
       easier:"平地双脚提踵。", harder:"单腿提踵、手持哑铃。" },
-    { id:"wall-sit", name:"靠墙静蹲", en:"Wall Sit", scenes:["office","home","dorm"], part:"legs", level:1, equip:"一面墙", pattern:"squat", img:"wall-sit",
+    { id:"wall-sit", name:"靠墙静蹲", en:"Wall Sit", scenes:["office","home","dorm"], part:"legs", level:1, equip:"一面墙", pattern:"squat", img:"wall-sit", goals:["fatloss", "pain", "posture"],
       primary:["quads"], secondary:["glutes","calves"], sets:"3 组 × 30–60 秒",
       steps:["背靠墙，双脚向前迈出与肩同宽。","沿墙下滑至大腿约平行地面，膝盖朝脚尖。","保持呼吸，时间到沿墙滑起。"],
       dynamics:"股四头肌等长收缩，关节不动但代谢压力拉满；办公室低调练腿的经典。",
       breath:"全程均匀呼吸，不憋气。", mistakes:"膝盖内扣、手撑大腿卸力。",
       easier:"蹲得浅一点。", harder:"单腿靠墙、抱重物。" },
-    { id:"chair-squat", name:"椅子深蹲（办公室）", en:"Chair Squat", scenes:["office","home"], part:"legs", level:1, equip:"椅子", pattern:"squat", img:"box-squat",
+    { id:"chair-squat", name:"椅子深蹲（办公室）", en:"Chair Squat", scenes:["office","home"], part:"legs", level:1, equip:"椅子", pattern:"squat", img:"box-squat", goals:["fatloss", "pain", "cardio"],
       primary:["quads","glutes"], secondary:["hamstrings"], sets:"3 组 × 12–15 次",
       steps:["站在椅子前，双脚与肩同宽。","臀部后坐轻触椅面（不坐实卸力）。","脚跟发力立刻站起，顶端夹臀。"],
       dynamics:"深蹲的受控版本，椅面给深度参照，适合久坐间隙激活下肢循环。",
@@ -724,37 +850,37 @@ window.FITNESS_DATA = {
       easier:"手扶桌沿辅助。", harder:"单腿椅子深蹲、抱水瓶负重。" },
 
     /* —— 核心 —— */
-    { id:"plank", name:"平板支撑", en:"Plank", scenes:["home","dorm","travel","office"], part:"core", level:1, equip:"无器械", pattern:"plank", img:"plank",
+    { id:"plank", name:"平板支撑", en:"Plank", scenes:["home","dorm","travel","office"], part:"core", level:1, equip:"无器械", pattern:"plank", img:"plank", goals:["fatloss", "muscle", "posture", "cardio"],
       primary:["rectus","obliques"], secondary:["serratus","glutes","deltoid"], sets:"3 组 × 30–60 秒",
       steps:["前臂撑地，肘在肩正下方，身体成一条直线。","臀腹收紧，骨盆微后倾，像把肚脐拉向脊柱。","保持呼吸，塌腰或撅臀就结束这一组。"],
       dynamics:"抗伸展等长收缩：腹肌对抗重力把腰拉弯的力矩，练的是“稳”而非“弯”。",
       breath:"均匀呼吸，每次呼气再收紧一点。", mistakes:"塌腰、撅臀、憋气、耸肩。",
       easier:"跪姿平板、手撑高处。", harder:"交替抬手/抬脚、负重平板。" },
-    { id:"dead-bug", name:"死虫式", en:"Dead Bug", scenes:["home","dorm","travel"], part:"core", level:1, equip:"无器械", pattern:"deadbug", img:"dead-bug",
+    { id:"dead-bug", name:"死虫式", en:"Dead Bug", scenes:["home","dorm","travel"], part:"core", level:1, equip:"无器械", pattern:"deadbug", img:"dead-bug", goals:["fatloss", "muscle", "pain", "posture", "cardio"],
       primary:["rectus"], secondary:["obliques","hipflexors"], sets:"3 组 × 每侧 8–10 次",
       steps:["仰卧，手臂上举，髋膝各屈 90°，腰贴地。","呼气同时伸出对侧手脚，腰始终不离地。","吸气收回，换另一侧，动作放慢。"],
       dynamics:"抗伸展+抗旋转，教核心在四肢活动时锁住骨盆，腰痛人群的友好入门。",
       breath:"伸出呼气，收回吸气。", mistakes:"腰拱起离地、动作太快靠惯性。",
       easier:"只伸腿或只伸手。", harder:"手持小哑铃、弹力带抗阻。" },
-    { id:"crunch", name:"卷腹", en:"Crunch", scenes:["home","dorm","gym"], part:"core", level:1, equip:"无器械", pattern:"crunch", img:"crunches",
+    { id:"crunch", name:"卷腹", en:"Crunch", scenes:["home","dorm","gym"], part:"core", level:1, equip:"无器械", pattern:"crunch", img:"crunches", goals:["muscle"],
       primary:["rectus"], secondary:["obliques"], sets:"3 组 × 12–18 次",
       steps:["仰卧屈膝，双手轻扶耳侧或交叉胸前。","呼气卷起肩胛骨离地，想象肋骨靠向骨盆。","缓慢落下，头不完全放松触地。"],
       dynamics:"脊柱屈曲，腹直肌向心缩短；幅度小但专注，髋屈肌参与少于仰卧起坐。",
       breath:"卷起呼气，落下吸气。", mistakes:"抱头拉脖子、用惯性弹起。",
       easier:"减小幅度、双手前伸。", harder:"负重卷腹、绳索卷腹。" },
-    { id:"russian-twist", name:"俄罗斯转体", en:"Russian Twist", scenes:["home","gym","dorm"], part:"core", level:2, equip:"哑铃/水瓶（可选）", pattern:"twist", img:"russian-twists",
+    { id:"russian-twist", name:"俄罗斯转体", en:"Russian Twist", scenes:["home","gym","dorm"], part:"core", level:2, equip:"哑铃/水瓶（可选）", pattern:"twist", img:"russian-twists", goals:["fatloss"],
       primary:["obliques"], secondary:["rectus","hipflexors"], sets:"3 组 × 每侧 10–14 次",
       steps:["坐姿屈膝，躯干后倾约 45°，双手合握于胸前。","转动躯干把手带向身体一侧，眼睛跟随手走。","控制转到另一侧，骨盆保持稳定。"],
       dynamics:"躯干旋转由腹斜肌驱动，转动来自胸椎而非腰椎硬拧。",
       breath:"转动时呼气，节奏均匀。", mistakes:"只摆手臂不转躯干、弓背塌腰。",
       easier:"脚踩地、徒手。", harder:"双脚离地、抱哑铃。" },
-    { id:"bird-dog", name:"鸟狗式", en:"Bird Dog", scenes:["home","office","travel","dorm"], part:"core", level:1, equip:"无器械", pattern:"plank", img:"bird-dog",
+    { id:"bird-dog", name:"鸟狗式", en:"Bird Dog", scenes:["home","office","travel","dorm"], part:"core", level:1, equip:"无器械", pattern:"plank", img:"bird-dog", goals:["fatloss", "pain", "posture", "cardio"],
       primary:["erector","glutes"], secondary:["rectus","obliques"], sets:"3 组 × 每侧 8–10 次",
       steps:["四点跪姿，手在肩下、膝在髋下，背平直。","同时伸出对侧手脚至与身体同高，骨盆不翻。","停 2 秒收回，换侧。"],
       dynamics:"抗旋转+抗伸展，竖脊肌与臀肌协同稳脊柱，康复与日常保养都常用。",
       breath:"伸出呼气，收回吸气。", mistakes:"塌腰抬腿过高、身体左右摇晃。",
       easier:"只伸手或只伸腿。", harder:"手脚画小圈、负重腕带。" },
-    { id:"mountain-climber", name:"登山跑", en:"Mountain Climber", scenes:["home","outdoor","dorm"], part:"core", level:2, equip:"无器械", pattern:"climber", img:"mountain-climbers",
+    { id:"mountain-climber", name:"登山跑", en:"Mountain Climber", scenes:["home","outdoor","dorm"], part:"core", level:2, equip:"无器械", pattern:"climber", img:"mountain-climbers", goals:["fatloss", "cardio"],
       primary:["rectus","hipflexors"], secondary:["deltoid","quads"], sets:"3 组 × 30–45 秒",
       steps:["俯卧撑姿势，身体成直线，手在肩正下方。","交替快速提膝向胸口，像原地爬山。","臀部不上下弹跳，节奏可控。"],
       dynamics:"核心抗伸展的同时髋屈肌快速交替，心肺与核心一起练。",
@@ -762,42 +888,110 @@ window.FITNESS_DATA = {
       easier:"放慢速度、手撑高处。", harder:"交叉提膝（练腹斜肌）、加速冲刺。" },
 
     /* —— 全身 · 心肺 —— */
-    { id:"jumping-jack", name:"开合跳", en:"Jumping Jack", scenes:["home","outdoor","dorm"], part:"full", level:1, equip:"无器械", pattern:"jack", img:"jumping-jacks",
+    { id:"jumping-jack", name:"开合跳", en:"Jumping Jack", scenes:["home","outdoor","dorm"], part:"full", level:1, equip:"无器械", pattern:"jack", img:"jumping-jacks", goals:["fatloss", "cardio"],
       primary:["calves","deltoid"], secondary:["quads","glutes"], sets:"3 组 × 40–60 秒",
       steps:["站立双脚并拢，手臂垂于体侧。","跳起双脚打开、手臂上举过头相击。","跳回起始位，落地轻盈前脚掌先着地。"],
       dynamics:"全身协调+心肺热身经典；落地时小腿与股四头离心缓冲，膝盖朝脚尖。",
       breath:"保持节奏呼吸。", mistakes:"落地脚跟重砸、膝盖内扣。",
       easier:"踏步开合（不跳）。", harder:"深蹲开合跳、负重腕带。" },
-    { id:"burpee", name:"波比跳", en:"Burpee", scenes:["home","outdoor","gym"], part:"full", level:3, equip:"无器械", pattern:"burpee", img:"burpees",
+    { id:"burpee", name:"波比跳", en:"Burpee", scenes:["home","outdoor","gym"], part:"full", level:3, equip:"无器械", pattern:"burpee", img:"burpees", goals:["fatloss", "cardio"],
       primary:["quads","pectoralis"], secondary:["glutes","rectus","calves"], sets:"4 组 × 8–12 次",
       steps:["站立下蹲双手撑地，双脚后跳成俯卧撑姿势。","做一次俯卧撑（可省略），双脚跳回手边。","爆发跳起双手过头，落地缓冲接下一次。"],
       dynamics:"深蹲+平板+俯卧撑+跳跃的全身复合，心肺负荷极高，动作质量优先于速度。",
       breath:"跳起呼气，落地吸气。", mistakes:"塌腰做俯卧撑、落地膝内扣、硬撑到动作变形。",
       easier:"去掉俯卧撑与跳跃，分步走。", harder:"跳箱波比、负重背心。" },
-    { id:"high-knees", name:"高抬腿跑", en:"High Knees", scenes:["home","outdoor","dorm"], part:"full", level:2, equip:"无器械", pattern:"climber", img:"high-knees",
+    { id:"high-knees", name:"高抬腿跑", en:"High Knees", scenes:["home","outdoor","dorm"], part:"full", level:2, equip:"无器械", pattern:"climber", img:"high-knees", goals:["fatloss", "cardio"],
       primary:["hipflexors","quads"], secondary:["calves","rectus"], sets:"3 组 × 30–45 秒",
       steps:["原地快速交替抬膝至髋高，手臂配合摆动。","前脚掌落地，躯干挺直不后仰。","节奏稳定，落地轻快。"],
       dynamics:"髋屈肌爆发+小腿弹性，心肺与跑步专项力量兼备。",
       breath:"两步一呼、两步一吸。", mistakes:"身体后仰、脚跟砸地、抬膝高度越来越低还硬撑。",
       easier:"原地踏步抬膝。", harder:"冲刺节奏、弹力带抗阻。" },
-    { id:"bear-crawl", name:"熊爬", en:"Bear Crawl", scenes:["home","outdoor","gym"], part:"full", level:2, equip:"无器械", pattern:"climber", img:"bear-crawl",
+    { id:"bear-crawl", name:"熊爬", en:"Bear Crawl", scenes:["home","outdoor","gym"], part:"full", level:2, equip:"无器械", pattern:"climber", img:"bear-crawl", goals:["fatloss", "cardio"],
       primary:["rectus","deltoid"], secondary:["quads","serratus"], sets:"3 组 × 20–30 秒",
       steps:["四点支撑，膝盖离地约 5 厘米，背平直。","对侧手脚同时小步前进，骨盆不左右晃。","前进数步再后退，全程核心收紧。"],
       dynamics:"抗旋转核心+肩胛稳定+髋屈肌耐力，看似简单实则全身在线。",
       breath:"均匀呼吸，不憋气。", mistakes:"撅臀、膝盖落地休息、步子太大晃动。",
       easier:"原地熊式支撑保持。", harder:"负重背心、侧向熊爬。" },
-    { id:"kettlebell-swing", name:"壶铃摇摆", en:"Kettlebell Swing", scenes:["gym","home"], part:"full", level:3, equip:"壶铃", pattern:"hinge", img:"kettlebell-swing",
+    { id:"kettlebell-swing", name:"壶铃摇摆", en:"Kettlebell Swing", scenes:["gym","home"], part:"full", level:3, equip:"壶铃", pattern:"hinge", img:"kettlebell-swing", goals:["fatloss", "cardio"],
       primary:["glutes","hamstrings"], secondary:["erector","forearm","rectus"], sets:"5 组 × 12–20 次",
       steps:["双脚略宽于肩，壶铃在身前地面，髋铰链握柄。","把壶铃向后摆入胯下，臀部爆发前推站直。","壶铃靠惯性摆到胸高，手臂只是绳子，落下顺势再摆。"],
       dynamics:"髋铰链爆发力：臀肌向心蹬伸产生力量，手臂不发力抬铃；先学会罗马尼亚硬拉再练它。",
       breath:"站直呼气（短促有力），回摆吸气。", mistakes:"用手臂抬铃、深蹲式摇摆、腰过伸。",
       easier:"哑铃摇摆、死停摇摆。", harder:"单臂摇摆、加重。" },
-    { id:"farmer-walk", name:"农夫行走", en:"Farmer's Walk", scenes:["gym","home","outdoor"], part:"full", level:1, equip:"哑铃/购物袋", pattern:"walk", img:"farmers-walk",
+    { id:"farmer-walk", name:"农夫行走", en:"Farmer's Walk", scenes:["gym","home","outdoor"], part:"full", level:1, equip:"哑铃/购物袋", pattern:"walk", img:"farmers-walk", goals:["fatloss", "muscle", "cardio"],
       primary:["forearm","trapezius"], secondary:["obliques","glutes","calves"], sets:"4 组 × 30–45 秒行走",
       steps:["双手各提重物垂于体侧，沉肩挺胸。","小步稳定行走，躯干不左右倾斜。","到点放下，甩甩手再来一组。"],
       dynamics:"握力等长+核心抗侧屈+步态稳定，最接近生活的力量训练，拎菜上楼就是它。",
       breath:"均匀呼吸，核心保持张力。", mistakes:"耸肩、身体歪向一侧、步子过大晃动。",
       easier:"减轻重量、缩短距离。", harder:"单侧提重（手提箱行走）、加重。" }
+  ],
+
+  /* 按目标分类与课程定制：sessions 为课程池，按每周天数轮换取用 */
+  goals: [
+    { id:"fatloss", name:"减脂塑形", icon:"◍", tagline:"全身大肌群 + 短间歇，提高总消耗",
+      desc:"减脂的核心是能量缺口，训练负责保住肌肉、提高消耗。优先全身复合动作做循环，心率保持在能说话但费劲的区间；饮食与睡眠决定下限，训练决定体型。",
+      principles:["全身复合动作优先，孤立动作靠后","组间休息短（30–45 秒），保持心率","每周 3–5 次，另加日常步数（8000+）","蛋白质吃够（约 1.6g/kg 体重），保肌肉"],
+      params:{ sets:"3–4 轮循环", reps:"每动作 12–20 次或 40 秒", rest:"动作间 20–30 秒", intensity:"RPE 7–8（费劲但动作不变形）" },
+      caution:"膝踝不适时把跳跃换成低冲击版本（开合跳→侧步点地，波比→简化波比）。减脂速度以每周 0.5–1% 体重为宜，太快掉肌肉。",
+      sessions:[
+        { title:"全身燃脂循环 A", focus:"下肢 + 推 + 心肺", exercises:["squat","pushup","mountain-climber","glute-bridge","jumping-jack","dead-bug"] },
+        { title:"全身燃脂循环 B", focus:"髋铰链 + 拉 + 核心", exercises:["rdl","band-row","lunge","high-knees","farmer-walk","russian-twist"] },
+        { title:"高强度间歇 C", focus:"爆发 + 全身", exercises:["burpee","kettlebell-swing","bear-crawl","diamond-pushup","wall-sit","plank"] },
+        { title:"低冲击燃脂 D", focus:"护膝版全身", exercises:["chair-squat","incline-pushup","band-row","glute-bridge","calf-raise","bird-dog"] }
+      ] },
+    { id:"muscle", name:"增肌力量", icon:"⬢", tagline:"渐进超负荷，分化训练喂饱肌肉",
+      desc:"增肌靠三件事：足够接近力竭的训练量、渐进加重、吃睡跟上。按推/拉/腿分化，每个肌群每周练 2 次左右，记录重量与次数，下次多做 1 次或加一点重。",
+      principles:["复合动作打头，孤立动作收尾","每组留 1–3 次余力（RPE 7–9）","渐进超负荷：先加次数，再加重量","蛋白质约 1.6–2.2g/kg，睡眠 7 小时+"],
+      params:{ sets:"每动作 3–4 组", reps:"复合 6–12 次，孤立 10–20 次", rest:"复合 90–180 秒，孤立 60 秒", intensity:"最后 2 次明显吃力" },
+      caution:"关节刺痛不是“练到位”，是信号：降重、改幅度或换动作。增肌是月为单位的事，体重每周涨 0.25–0.5% 即可。",
+      sessions:[
+        { title:"推日：胸肩三头", focus:"胸大肌 · 三角肌 · 肱三头肌", exercises:["db-bench","db-press","incline-pushup","lateral-raise","dips","overhead-ext"] },
+        { title:"拉日：背二头", focus:"背阔肌 · 斜方肌 · 肱二头肌", exercises:["pullup","db-row","lat-pulldown","rear-fly","db-curl","hammer-curl"] },
+        { title:"腿臀日", focus:"股四头肌 · 臀大肌 · 腘绳肌", exercises:["squat","rdl","bulgarian","glute-bridge","calf-raise","plank"] },
+        { title:"全身力量日", focus:"大肌群复合", exercises:["rdl","db-bench","band-row","lunge","farmer-walk","dead-bug"] }
+      ] },
+    { id:"pain", name:"缓解疼痛", icon:"✚", tagline:"温和激活弱肌群，让关节重新分工",
+      desc:"多数久坐型腰背、颈肩、膝不适与“该干活的肌肉偷懒、不该干活的代偿”有关。课程以低负荷激活臀肌、核心、肩胛稳定肌为主，动作慢、幅度可控，先恢复功能再谈强度。",
+      principles:["无痛原则：酸胀可以，刺痛/放射痛立刻停","慢速控制，重视动作质量而非数量","每天短时高频（10–20 分钟）胜过一周一次猛练","久坐每 45 分钟起身活动 2 分钟"],
+      params:{ sets:"每动作 2–3 组", reps:"8–15 次或保持 20–40 秒", rest:"60 秒，呼吸平稳再下一组", intensity:"RPE 4–6（轻松到微累）" },
+      caution:"这不是医疗康复方案。出现放射痛、麻木、无力、夜间痛醒、外伤后疼痛或持续加重，请先就医评估，再决定练什么。",
+      sessions:[
+        { title:"腰背舒缓", focus:"臀肌 · 核心 · 竖脊肌", exercises:["glute-bridge","bird-dog","dead-bug","cat-cow","childs-pose","kneeling-hip-flexor-stretch"] },
+        { title:"颈肩舒缓", focus:"肩胛稳定 · 斜方肌中下束", exercises:["face-pull","band-row","doorway-chest-stretch","cross-body-shoulder-stretch","neck-side-stretch","thoracic-rotations"] },
+        { title:"膝腿舒缓", focus:"股四头肌 · 臀肌 · 小腿", exercises:["wall-sit","chair-squat","glute-bridge","calf-raise","standing-quad-stretch","wall-calf-stretch"] },
+        { title:"全身温和激活", focus:"低负荷全身", exercises:["chair-squat","incline-pushup","band-row","glute-bridge","bird-dog","cat-cow"] }
+      ] },
+    { id:"stretch", name:"拉伸灵活", icon:"〜", tagline:"打开僵硬关节，活动度就是自由度",
+      desc:"拉伸分两种：训练前动态活动（猫牛、胸椎旋转）让关节热起来；训练后或睡前静态拉伸（每处 30–60 秒）改善柔韧。目标不是劈叉，是深蹲蹲得下、过头举得起、久坐不僵。",
+      principles:["静态拉伸放在训练后或单独时段，肌肉热时效果好","拉到轻微牵拉感停住，不弹震、不硬压","呼吸放慢，呼气时多沉一点","僵硬部位每天都碰，柔韧靠频率不靠狠"],
+      params:{ sets:"每处 2 轮", reps:"静态保持 30–60 秒，动态 8–10 次", rest:"换边即休息", intensity:"牵拉感 6/10 以内" },
+      caution:"拉伸时出现关节刺痛、麻木要停。过度拉伸冷肌肉容易拉伤，先走动或热身 3–5 分钟。",
+      sessions:[
+        { title:"下肢拉伸", focus:"髋 · 腿后侧 · 小腿", exercises:["kneeling-hip-flexor-stretch","pigeon-stretch","seated-hamstring-stretch","standing-quad-stretch","wall-calf-stretch","childs-pose"] },
+        { title:"上肢与胸椎", focus:"胸 · 肩 · 胸椎", exercises:["doorway-chest-stretch","cross-body-shoulder-stretch","neck-side-stretch","thoracic-rotations","cat-cow","childs-pose"] },
+        { title:"脊柱舒展", focus:"腰背 · 腹部 · 背阔肌", exercises:["cat-cow","cobra-stretch","childs-pose","thoracic-rotations","kneeling-hip-flexor-stretch","pigeon-stretch"] },
+        { title:"睡前放松", focus:"全身降张力", exercises:["childs-pose","cat-cow","pigeon-stretch","seated-hamstring-stretch","doorway-chest-stretch","neck-side-stretch"] }
+      ] },
+    { id:"posture", name:"体态改善", icon:"⌖", tagline:"圆肩驼背、骨盆前倾的针对性纠正",
+      desc:"体态问题多是肌力失衡：胸与髋屈肌太紧，背与臀太弱。课程一边拉伸紧的，一边强化弱的，配合日常站姿意识，几周后拍照对比最明显。",
+      principles:["拉伸紧侧（胸、髋屈肌）+ 强化弱侧（背、臀）成对出现","肩胛骨学会后缩下沉，骨盆学会中立位","工位每 45 分钟做 1 分钟开胸+夹背","拍照记录，正面侧面各一张，月度对比"],
+      params:{ sets:"每动作 2–3 组", reps:"强化 10–15 次，拉伸保持 30 秒", rest:"45–60 秒", intensity:"RPE 5–7" },
+      caution:"结构性脊柱侧弯、明显长短腿等需要专业评估，训练只能改善功能性体态。",
+      sessions:[
+        { title:"圆肩驼背纠正", focus:"背 · 后束 · 开胸", exercises:["face-pull","band-row","rear-fly","doorway-chest-stretch","thoracic-rotations","neck-side-stretch"] },
+        { title:"骨盆前倾纠正", focus:"臀 · 核心 · 髋屈肌", exercises:["glute-bridge","dead-bug","kneeling-hip-flexor-stretch","bird-dog","wall-sit","cat-cow"] },
+        { title:"全身姿态链", focus:"后链激活", exercises:["superman","band-row","glute-bridge","face-pull","plank","doorway-chest-stretch"] }
+      ] },
+    { id:"cardio", name:"心肺体能", icon:"♥", tagline:"间歇训练，爬楼不喘的底气",
+      desc:"心肺适能是健康寿命最强的预测指标之一。课程用间歇方式：高强度段把心率拉上去，低强度段恢复，20 分钟顶匀速跑 40 分钟。新手先从低冲击版本开始。",
+      principles:["间歇比匀速更省时：如 40 秒快 + 20 秒慢","每周 2–3 次高强度，其余日子散步补量","能说短句但不能唱歌 = 中高强度区间","关节不适选低冲击：农夫行走、熊爬、登山跑慢版"],
+      params:{ sets:"4–6 轮间歇", reps:"每动作 30–45 秒", rest:"轮间 60–90 秒", intensity:"RPE 8–9（高强度段）" },
+      caution:"有心血管疾病、高血压未控制者先咨询医生再做高强度间歇。胸闷、头晕立刻停。",
+      sessions:[
+        { title:"间歇燃脂 A", focus:"全身心肺", exercises:["jumping-jack","mountain-climber","high-knees","burpee","bear-crawl","plank"] },
+        { title:"力量心肺 B", focus:"负重 + 心肺", exercises:["kettlebell-swing","farmer-walk","squat","pushup","lunge","dead-bug"] },
+        { title:"低冲击心肺 C", focus:"护关节版", exercises:["chair-squat","incline-pushup","band-row","glute-bridge","calf-raise","bird-dog"] }
+      ] }
   ],
 
   /* 一周参考安排（按场景生成计划时也会用到） */
@@ -840,8 +1034,11 @@ window.FITNESS_DATA = {
      每个动作有起始/结束两帧真实形体图，交叉淡入形成动图效果。 */
   const IMG_BASE = "https://cdn.jsdelivr.net/gh/hitmanrepo/open-exercise-illustrations@2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/";
   const IMG_FALLBACK = "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/";
+  const HOLD_IMGS = new Set(["plank","wall-sit","childs-pose","cobra-stretch","doorway-chest-stretch",
+    "kneeling-hip-flexor-stretch","pigeon-stretch","seated-hamstring-stretch","standing-quad-stretch",
+    "cross-body-shoulder-stretch","wall-calf-stretch","neck-side-stretch"]);
   function framesFor(ex) {
-    if (ex.img === "plank" || ex.img === "wall-sit") return ["hold"];
+    if (HOLD_IMGS.has(ex.img)) return ["hold"];
     if (ex.img === "burpees") return ["start", "mid", "end"];
     return ["start", "end"];
   }
@@ -854,7 +1051,7 @@ window.FITNESS_DATA = {
   }
 
   /* ---------- 状态 ---------- */
-  const state = { scene: "all", part: "all", level: 0, query: "", favOnly: false, musclePart: "all" };
+  const state = { scene: "all", part: "all", goal: "all", level: 0, query: "", favOnly: false, musclePart: "all" };
   const favorites = new Set(JSON.parse(localStorage.getItem("fa-favs") || "[]"));
   let plan = JSON.parse(localStorage.getItem("fa-plan") || "[]"); // [{id, done}]
   const saveFavs = () => localStorage.setItem("fa-favs", JSON.stringify([...favorites]));
@@ -863,6 +1060,7 @@ window.FITNESS_DATA = {
   /* ---------- Hero ---------- */
   $("#heroStats").innerHTML = [
     [D.exercises.length, "个动作 · 真人动图"],
+    [D.goals.length, "大目标课程"],
     [D.muscles.length, "块肌肉详解"],
     [D.scenes.length - 1, "种训练场景"],
     [D.parts.length - 1, "大训练部位"]
@@ -878,6 +1076,8 @@ window.FITNESS_DATA = {
   function renderFilters() {
     renderChips($("#sceneChips"), D.scenes, state.scene, id => { state.scene = id; renderFilters(); renderExercises(); }, true);
     renderChips($("#partChips"), D.parts, state.part, id => { state.part = id; renderFilters(); renderExercises(); });
+    renderChips($("#goalChips"), [{ id: "all", name: "全部目标" }].concat(D.goals), state.goal,
+      id => { state.goal = id; renderFilters(); renderExercises(); });
     renderChips($("#musclePartChips"), D.parts, state.musclePart, id => { state.musclePart = id; renderFilters(); renderMuscles(); });
   }
   $("#searchInput").addEventListener("input", e => { state.query = e.target.value.trim(); renderExercises(); });
@@ -890,11 +1090,13 @@ window.FITNESS_DATA = {
     return D.exercises.filter(ex => {
       if (state.scene !== "all" && !ex.scenes.includes(state.scene)) return false;
       if (state.part !== "all" && ex.part !== state.part) return false;
+      if (state.goal !== "all" && !(ex.goals || []).includes(state.goal)) return false;
       if (state.level && ex.level !== state.level) return false;
       if (state.favOnly && !favorites.has(ex.id)) return false;
       if (q) {
         const hay = [ex.name, ex.en, ex.equip, partName(ex.part),
           ...ex.scenes.map(sceneName),
+          ...(ex.goals || []).map(id => { const g = D.goals.find(x => x.id === id); return g ? g.name : ""; }),
           ...ex.primary.concat(ex.secondary).map(id => muscleById[id] ? muscleById[id].name : "")
         ].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
@@ -1103,6 +1305,89 @@ window.FITNESS_DATA = {
       el.addEventListener("click", () => selectMuscle(el.dataset.muscleCard, true)));
   }
 
+  /* ---------- 目标课程 ---------- */
+  let selectedGoal = "fatloss", goalDays = 3, goalMins = 40;
+  const goalById = id => D.goals.find(g => g.id === id);
+  function renderGoals() {
+    $("#goalCards").innerHTML = D.goals.map(g => `
+      <button type="button" class="goal-card ${g.id === selectedGoal ? "active" : ""}" data-goal="${g.id}">
+        <span class="goal-icon">${g.icon}</span>
+        <span class="goal-name">${esc(g.name)}</span>
+        <span class="goal-tag">${esc(g.tagline)}</span>
+        <span class="goal-count">${D.exercises.filter(e => (e.goals || []).includes(g.id)).length} 个相关动作</span>
+      </button>`).join("");
+    $$("#goalCards .goal-card").forEach(el => el.addEventListener("click", () => {
+      selectedGoal = el.dataset.goal; renderGoals();
+    }));
+
+    const g = goalById(selectedGoal);
+    const weekdays = { 3: ["周一", "周三", "周五"], 4: ["周一", "周二", "周四", "周五"], 5: ["周一", "周二", "周三", "周五", "周六"] }[goalDays];
+    const perSession = goalMins <= 20 ? 4 : 6;
+    const course = weekdays.map((day, i) => {
+      const s = g.sessions[i % g.sessions.length];
+      return { day, session: s, exercises: s.exercises.slice(0, perSession) };
+    });
+    const seg = (attr, values, current, label) =>
+      `<span class="seg-label">${label}</span>` + values.map(v =>
+        `<button type="button" class="seg ${v === current ? "active" : ""}" data-${attr}="${v}">${v}${attr === "days" ? " 天" : " 分钟"}</button>`).join("");
+
+    $("#goalDetail").innerHTML = `
+      <div class="goal-head">
+        <h3>${g.icon} ${esc(g.name)}</h3>
+        <p>${esc(g.desc)}</p>
+      </div>
+      <div class="goal-cols">
+        <div>
+          <h4>训练原则</h4>
+          <ul class="principle-list">${g.principles.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+          <p class="goal-caution">⚠ ${esc(g.caution)}</p>
+        </div>
+        <dl class="detail-grid goal-params">
+          <div><dt>组数</dt><dd>${esc(g.params.sets)}</dd></div>
+          <div><dt>次数</dt><dd>${esc(g.params.reps)}</dd></div>
+          <div><dt>休息</dt><dd>${esc(g.params.rest)}</dd></div>
+          <div><dt>强度</dt><dd>${esc(g.params.intensity)}</dd></div>
+        </dl>
+      </div>
+      <div class="course-custom">
+        <strong>定制你的课程：</strong>
+        ${seg("days", [3, 4, 5], goalDays, "每周")}
+        ${seg("mins", [20, 40, 60], goalMins, "单次")}
+        <span class="course-note">${goalMins >= 60 ? "60 分钟版在 6 个动作基础上每轮多加 1 组" : goalMins <= 20 ? "20 分钟版精选每课前 4 个动作" : "40 分钟标准版"}</span>
+      </div>
+      <div class="course-grid">
+        ${course.map((c, i) => `
+          <div class="course-day">
+            <div class="course-day-head"><span class="day">${c.day}</span><strong>${esc(c.session.title)}</strong></div>
+            <div class="course-focus">${esc(c.session.focus)}</div>
+            <ol class="course-exercises">
+              ${c.exercises.map(id => {
+                const ex = D.exercises.find(e => e.id === id);
+                return `<li><a href="#" data-open-ex="${ex.id}">${esc(ex.name)}</a><span class="sets">${esc(ex.sets)}</span></li>`;
+              }).join("")}
+            </ol>
+            <button type="button" class="btn small" data-add-session="${i}">＋ 加入今日计划</button>
+          </div>`).join("")}
+      </div>
+      <button type="button" class="btn" id="goalFilterBtn">在动作库只看「${esc(g.name)}」相关动作</button>`;
+
+    $$("#goalDetail [data-days]").forEach(el => el.addEventListener("click", () => { goalDays = +el.dataset.days; renderGoals(); }));
+    $$("#goalDetail [data-mins]").forEach(el => el.addEventListener("click", () => { goalMins = +el.dataset.mins; renderGoals(); }));
+    $$("#goalDetail [data-open-ex]").forEach(el => el.addEventListener("click", e => {
+      e.preventDefault(); openExercise(el.dataset.openEx);
+    }));
+    $$("#goalDetail [data-add-session]").forEach(el => el.addEventListener("click", () => {
+      const c = course[+el.dataset.addSession];
+      plan = c.exercises.map(id => ({ id, done: false }));
+      savePlan(); renderPlan();
+      $("#planner").scrollIntoView({ behavior: "smooth" });
+    }));
+    $("#goalFilterBtn").addEventListener("click", () => {
+      state.goal = selectedGoal; renderFilters(); renderExercises();
+      $("#exercises").scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
   /* ---------- 今日计划 ---------- */
   function addToPlan(id) {
     if (!plan.some(p => p.id === id)) { plan.push({ id, done: false }); savePlan(); renderPlan(); }
@@ -1212,6 +1497,7 @@ window.FITNESS_DATA = {
 
   /* ---------- 初始化 ---------- */
   renderFilters();
+  renderGoals();
   renderExercises();
   renderMuscles();
   selectMuscle("pectoralis", false);
