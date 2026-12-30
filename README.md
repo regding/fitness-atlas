@@ -42,3 +42,13 @@
 ## License
 
 MIT
+
+## 文件结构
+
+- `index.html` — 页面结构
+- `assets/styles.css` — 样式
+- `assets/data.js` — 中文内容数据（动作 / 肌肉 / 目标课程 / 饮食）
+- `assets/i18n.js` — 英文翻译
+- `assets/app.js` — 交互逻辑
+
+纯静态、零构建：改完直接推送，GitHub Pages 自动更新。本地预览可用任意静态服务器（如 `python3 -m http.server`）。
