@@ -110,10 +110,23 @@ select{font:inherit;color:var(--text);background:var(--surface);border:1px solid
 .tab{border:1px solid var(--border);background:var(--chip);color:var(--text);
   border-radius:999px;padding:6px 22px;font-weight:700}
 .tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
-#bodySvg{max-width:300px;width:100%;height:auto}
-#bodySvg .region{cursor:pointer;transition:.15s}
-#bodySvg .region:hover{filter:brightness(1.18)}
-#bodySvg .region.selected{stroke:var(--text);stroke-width:2.5}
+.body-plate{position:relative;max-width:360px;margin:0 auto;aspect-ratio:.86;overflow:hidden;
+  background:#fff;border:1px solid var(--border);border-radius:14px}
+.body-plate img{position:absolute;left:0;top:0;width:100%;height:auto;display:block}
+.body-plate.show-back img{transform:translateY(-51%)}
+.pin{position:absolute;transform:translate(-50%,-50%);background:none;border:none;padding:10px;cursor:pointer;z-index:2}
+.pin-dot{display:block;width:13px;height:13px;border-radius:50%;background:rgba(230,57,70,.88);
+  border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);transition:.15s}
+.pin:hover .pin-dot,.pin.selected .pin-dot{transform:scale(1.45);background:var(--accent)}
+.pin.selected .pin-dot{box-shadow:0 0 0 5px rgba(230,57,70,.3),0 1px 5px rgba(0,0,0,.45)}
+.pin-label{position:absolute;left:50%;bottom:calc(100% - 4px);transform:translateX(-50%);white-space:nowrap;
+  background:rgba(20,24,30,.92);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.15s}
+.pin:hover .pin-label,.pin.selected .pin-label{opacity:1}
+.muscle-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.mchip{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:999px;
+  padding:4px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.mchip.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .bodymap-hint{color:var(--muted);font-size:13px}
 .muscle-detail h3{font-size:24px}
 .muscle-detail .en{color:var(--muted)}
@@ -264,7 +277,7 @@ select{font:inherit;color:var(--text);background:var(--surface);border:1px solid
   <section id="bodymap" class="section">
     <div class="section-head">
       <h2>人体肌肉图</h2>
-      <p>点击图上的肌肉区域，右侧会显示它的详细介绍，并可一键筛出练它的动作。</p>
+      <p>专业解剖图上点肌肉标记（或下方名称），右侧显示详细介绍，并可一键筛出练它的动作。</p>
     </div>
     <div class="bodymap-wrap">
       <div class="card bodymap-card">
@@ -272,8 +285,15 @@ select{font:inherit;color:var(--text);background:var(--surface);border:1px solid
           <button type="button" class="tab active" data-side="front">正面</button>
           <button type="button" class="tab" data-side="back">背面</button>
         </div>
-        <svg id="bodySvg" viewBox="0 0 300 560" role="img" aria-label="人体肌肉示意图"></svg>
-        <p class="bodymap-hint">示意图为教学简化版，比例与真实解剖有出入，重点在位置关系。</p>
+        <div class="body-plate" id="bodyPlate">
+          <img id="bodyPlateImg" alt="人体全身肌肉解剖图（OpenStax）" loading="lazy" decoding="async"
+               src="https://commons.wikimedia.org/wiki/Special:FilePath/1105_Anterior_and_Posterior_Views_of_Muscles.jpg?width=900">
+          <div id="bodyPins"></div>
+        </div>
+        <div class="muscle-chips" id="muscleChips"></div>
+        <p class="bodymap-hint">解剖图：OpenStax《Anatomy and Physiology》图 11.5 全身肌肉正/背面图，
+          <a href="https://commons.wikimedia.org/wiki/File:1105_Anterior_and_Posterior_Views_of_Muscles.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>，
+          CC BY 4.0。图上一侧为浅层肌肉、另一侧为深层解剖。</p>
       </div>
       <div class="card muscle-detail" id="muscleDetail"></div>
     </div>
@@ -985,72 +1005,37 @@ window.FITNESS_DATA = {
 
   /* ---------- 人体肌肉图 ---------- */
   const PART_COLORS = { chest: "#ff5a3c", back: "#7c5cff", shoulder: "#ff9f2e", arms: "#e5488c", legs: "#0e9f8a", core: "#2e9bff", full: "#888" };
-  // 肌肉形状路径（左半身，右半身镜像）：按真实肌肉轮廓绘制，非几何椭圆
-  const MUSCLE_SHAPES = {
-    front: {
-      center: [
-        ["rectus", "M132 162 L168 162 L166 248 Q150 257 134 248 Z"]
-      ],
-      left: [
-        ["deltoid", "M104 90 Q76 94 70 124 Q68 150 88 158 Q106 162 113 144 L115 110 Q113 94 104 90 Z"],
-        ["pectoralis", "M148 106 L114 102 Q95 107 94 127 Q95 150 119 158 Q141 162 148 149 Z"],
-        ["serratus", "M98 162 Q91 186 98 210 L111 205 Q104 183 109 165 Z"],
-        ["biceps", "M75 160 Q62 188 67 215 Q71 230 84 227 Q95 222 95 195 Q95 169 88 157 Z"],
-        ["forearm", "M67 233 Q59 265 57 297 Q59 310 70 307 Q81 301 85 268 Q87 244 84 231 Z"],
-        ["obliques", "M111 169 Q102 205 111 241 L130 247 Q123 206 127 171 Z"],
-        ["hipflexors", "M117 255 L146 255 L140 280 Q125 275 117 265 Z"],
-        ["quads", "M103 283 Q94 342 105 399 Q111 422 130 419 Q147 415 146 379 L144 301 Q137 282 121 280 Q107 280 103 283 Z"],
-        ["calves", "M111 429 Q107 473 113 515 Q119 526 132 521 Q141 514 139 470 Q137 440 130 427 Z"]
-      ],
-      detail: '<path d="M150 164 L150 250 M134 184 L166 184 M134 205 L166 205 M135 226 L165 226" stroke="rgba(90,40,20,.35)" stroke-width="2" fill="none" pointer-events="none"/>'
-    },
-    back: {
-      center: [
-        ["trapezius", "M150 82 L110 104 Q101 129 121 148 L150 161 L179 148 Q199 129 190 104 Z"]
-      ],
-      left: [
-        ["deltoid", "M104 90 Q76 94 70 124 Q68 150 88 158 Q106 162 113 144 L115 110 Q113 94 104 90 Z"],
-        ["triceps", "M75 160 Q61 189 67 216 Q73 231 86 227 Q97 221 95 194 Q93 168 88 157 Z"],
-        ["forearm", "M67 233 Q59 265 57 297 Q59 310 70 307 Q81 301 85 268 Q87 244 84 231 Z"],
-        ["latissimus", "M146 152 Q114 158 101 188 Q94 224 115 245 Q136 255 146 241 Z"],
-        ["erector", "M137 198 L148 198 L148 263 Q139 267 135 256 Z"],
-        ["glutes", "M103 269 Q94 300 111 316 Q134 326 146 307 L146 273 Q125 260 103 269 Z"],
-        ["hamstrings", "M103 321 Q97 369 107 407 Q115 423 132 419 Q147 413 145 377 L144 331 Q127 317 103 321 Z"],
-        ["calves", "M107 429 Q99 467 111 501 Q121 522 136 513 Q147 501 141 462 Q135 434 124 427 Z"]
-      ],
-      detail: '<path d="M150 164 L150 264" stroke="rgba(40,30,90,.35)" stroke-width="2" fill="none" pointer-events="none"/>'
-    }
+  // 专业解剖图（OpenStax 图 11.5，CC BY 4.0）：上半正面、下半背面，
+  // 标记点坐标为图上肌肉中心（裁剪区内百分比，实测定位）
+  const PLATE_PINS = {
+    front: [
+      ["deltoid", 38, 18], ["pectoralis", 42, 22], ["serratus", 58, 28],
+      ["biceps", 61, 28], ["forearm", 64, 37], ["rectus", 50, 33],
+      ["obliques", 41, 37], ["hipflexors", 55, 45], ["quads", 42, 57],
+      ["calves", 42, 73]
+    ],
+    back: [
+      ["trapezius", 54, 25], ["deltoid", 61, 29], ["triceps", 35, 37],
+      ["forearm", 65, 47], ["latissimus", 56, 41], ["erector", 47, 47],
+      ["glutes", 43, 57], ["hamstrings", 43, 69], ["calves", 55, 86]
+    ]
   };
   let bodySide = "front", selectedMuscle = "pectoralis";
   function renderBody() {
-    const dark = document.documentElement.dataset.theme === "dark";
-    const skin = dark ? "#453a30" : "#ecd9c3", line = dark ? "#6a5a48" : "#c9ae8d";
-    const grads = Object.entries(PART_COLORS).map(([part, color]) =>
-      `<linearGradient id="mg-${part}" x1="0" y1="0" x2="0" y2="1">
-         <stop offset="0" stop-color="${color}" stop-opacity=".95"/>
-         <stop offset="1" stop-color="${color}" stop-opacity=".62"/>
-       </linearGradient>`).join("");
-    const shape = ([id, d]) => {
+    const plate = $("#bodyPlate");
+    plate.classList.toggle("show-back", bodySide === "back");
+    $("#bodyPins").innerHTML = PLATE_PINS[bodySide].map(([id, x, y]) => {
       const m = muscleById[id];
-      return `<path class="region ${id === selectedMuscle ? "selected" : ""}" data-muscle="${id}"
-        d="${d}" fill="url(#mg-${m.part})" stroke="rgba(70,35,15,.45)" stroke-width="1.2">
-        <title>${m.name}（${m.en}）</title></path>`;
-    };
-    const side = MUSCLE_SHAPES[bodySide];
-    $("#bodySvg").innerHTML = `
-      <defs>${grads}</defs>
-      <circle cx="150" cy="40" r="27" fill="${skin}" stroke="${line}"/>
-      <path d="M136 62 L164 62 L166 84 L134 84 Z" fill="${skin}" stroke="${line}"/>
-      <path d="M108 82 Q150 70 192 82 L200 238 Q197 276 176 287 L124 287 Q103 276 100 238 Z" fill="${skin}" stroke="${line}"/>
-      <path d="M100 284 L146 284 L144 400 L148 524 L114 524 L102 400 Z" fill="${skin}" stroke="${line}"/>
-      <path d="M154 284 L200 284 L198 400 L186 524 L152 524 L156 400 Z" fill="${skin}" stroke="${line}"/>
-      <path d="M102 92 Q66 108 56 196 L44 302 Q43 318 57 319 Q69 320 73 305 L90 206 L102 148 Z" fill="${skin}" stroke="${line}"/>
-      <path d="M198 92 Q234 108 244 196 L256 302 Q257 318 243 319 Q231 320 227 305 L210 206 L198 148 Z" fill="${skin}" stroke="${line}"/>
-      ${side.center.map(shape).join("")}
-      ${side.left.map(shape).join("")}
-      <g transform="translate(300,0) scale(-1,1)">${side.left.map(shape).join("")}</g>
-      ${side.detail}`;
-    $$("#bodySvg .region").forEach(el =>
+      return `<button type="button" class="pin ${id === selectedMuscle ? "selected" : ""}"
+        data-muscle="${id}" style="left:${x}%;top:${y}%" aria-label="${m.name}" title="${m.name}（${m.en}）">
+        <span class="pin-dot"></span><span class="pin-label">${m.name}</span></button>`;
+    }).join("");
+    $("#muscleChips").innerHTML = PLATE_PINS[bodySide].map(([id]) => {
+      const m = muscleById[id];
+      return `<button type="button" class="mchip ${id === selectedMuscle ? "active" : ""}"
+        data-muscle="${id}">${m.name}</button>`;
+    }).join("");
+    $$("#bodyPins .pin, #muscleChips .mchip").forEach(el =>
       el.addEventListener("click", () => selectMuscle(el.dataset.muscle, false)));
   }
   $$(".bodymap-tabs .tab").forEach(tab => tab.addEventListener("click", () => {
