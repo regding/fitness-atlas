@@ -274,6 +274,24 @@ select{font:inherit;color:var(--text);background:var(--surface);border:1px solid
   .course-grid{grid-template-columns:1fr}
 }
 
+/* 热量与饮食 */
+.glance-kcal{color:#e8590c;font-weight:700}
+.nutrition-principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px}
+.principle-card{padding:18px}
+.principle-card h3{margin-bottom:8px;color:var(--accent)}
+.principle-card p{color:var(--muted);margin:0}
+.nutrition-card{padding:22px;margin-bottom:16px}
+.calc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0}
+.calc-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;color:var(--muted);font-size:14px}
+.calc-form input,.calc-form select{padding:10px 12px;border:1px solid var(--border);border-radius:10px;
+  background:var(--surface);color:var(--text);font-size:16px}
+.calc-result{margin:6px 0 10px}
+.food-table{width:100%;border-collapse:collapse}
+.food-table th,.food-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+.food-table th{color:var(--accent2)}
+.food-table td:nth-child(2),.food-table td:nth-child(3){font-weight:700;white-space:nowrap}
+@media (max-width:560px){.food-table th:nth-child(4),.food-table td:nth-child(4){display:none}}
+
 </style>
 </head>
 <body>
@@ -285,6 +303,7 @@ select{font:inherit;color:var(--text);background:var(--surface);border:1px solid
     <a href="#muscles" data-i18n="navMuscles">肌肉详解</a>
     <a href="#bodymap" data-i18n="navBodymap">人体图</a>
     <a href="#planner" data-i18n="navPlanner">今日计划</a>
+    <a href="#nutrition" data-i18n="navNutrition">健康饮食</a>
     <a href="#weekly" data-i18n="navWeekly">一周安排</a>
   </nav>
   <div class="lang-switch" role="group" aria-label="Language / 语言">
@@ -439,6 +458,54 @@ select{font:inherit;color:var(--text);background:var(--surface);border:1px solid
         <p class="plan-note" data-i18n="planNote"></p>
       </div>
     </div>
+  </section>
+
+  <section id="nutrition" class="section">
+    <div class="section-head">
+      <h2 data-i18n="nutritionTitle">健康饮食 · 配合健身</h2>
+      <p data-i18n="nutritionSub"></p>
+    </div>
+    <div class="nutrition-principles" id="nutritionPrinciples"></div>
+    <div class="card nutrition-card">
+      <h3 data-i18n="calcTitle">热量与蛋白质计算器</h3>
+      <div class="calc-form">
+        <label><span data-i18n="calcSex">性别</span>
+          <select id="calcSex">
+            <option value="male" data-i18n="calcMale">男</option>
+            <option value="female" data-i18n="calcFemale">女</option>
+          </select>
+        </label>
+        <label><span data-i18n="calcAge">年龄</span>
+          <input id="calcAge" type="number" min="10" max="90" value="30">
+        </label>
+        <label><span data-i18n="calcHeight">身高（cm）</span>
+          <input id="calcHeight" type="number" min="120" max="220" value="175">
+        </label>
+        <label><span data-i18n="calcWeight">体重（kg）</span>
+          <input id="calcWeight" type="number" min="35" max="200" value="70">
+        </label>
+        <label><span data-i18n="calcActivity">日常活动量</span>
+          <select id="calcActivity">
+            <option value="1.2" data-i18n="act1">久坐（办公室）</option>
+            <option value="1.375" data-i18n="act2">轻度（每周练1–3次）</option>
+            <option value="1.55" selected data-i18n="act3">中度（每周练3–5次）</option>
+            <option value="1.725" data-i18n="act4">高度（每周练6–7次）</option>
+          </select>
+        </label>
+        <label><span data-i18n="calcGoal">目标</span>
+          <select id="calcGoal"></select>
+        </label>
+      </div>
+      <div class="hero-stats calc-result" id="calcResult"></div>
+      <p class="timer-hint" data-i18n="calcNote"></p>
+    </div>
+    <div class="chip-row" id="dietGoalCards" style="margin:18px 0 12px"></div>
+    <div class="card nutrition-card" id="dietDetail"></div>
+    <div class="section-head" style="margin-top:28px">
+      <h2 data-i18n="foodsTitle">常见食物热量与蛋白质</h2>
+      <p data-i18n="foodsSub"></p>
+    </div>
+    <div class="card nutrition-card" id="foodTable"></div>
   </section>
 
   <section id="weekly" class="section">
@@ -1024,6 +1091,55 @@ window.FITNESS_DATA = {
       ] }
   ],
 
+
+  /* 健康饮食：配合健身目标 */
+  nutrition: {
+    principles: [
+      { title: "蛋白质先行", body: "健身人群每天约 1.6–2.2g/kg 体重，分到每餐 25–40g。蛋白质保肌肉、增饱腹，是减脂和增肌共同的地基。" },
+      { title: "热量决定方向", body: "减脂 = 轻微缺口（每天少 300–500 千卡），增肌 = 轻微盈余（多 200–300 千卡）。用下方计算器估算你的维持热量，再按目标加减。" },
+      { title: "餐盘法则", body: "每餐：1/2 蔬菜、1/4 蛋白质（掌心大小）、1/4 主食（拳头大小），加一拇指健康脂肪。不用称重也能吃对比例。" },
+      { title: "训练前后", body: "训练前 1–2 小时吃含碳水+少量蛋白的一餐（如香蕉+酸奶）；训练后 2 小时内正常吃一顿含蛋白的正餐即可，不必迷信“黄金30分钟”。" },
+      { title: "喝水与睡眠", body: "每天约 30–35ml/kg 体重的水，训练每小时多补 500ml。睡眠不足会显著增加饥饿感、降低训练表现——睡好也是饮食管理。" },
+      { title: "80/20 原则", body: "80% 吃营养密度高的天然食物，20% 留给喜欢的。不用戒掉任何食物，控制总量和频率，长期能坚持的才是好饮食。" }
+    ],
+    byGoal: {
+      fatloss: { kcalDelta: -450, protein: 2.0, fatPct: 0.28,
+        points: ["缺口别太狠：每天少 300–500 千卡，每周掉 0.5–1% 体重", "蛋白质拉到 2.0g/kg，保肌肉又抗饿", "主食选高纤维的（糙米、燕麦、红薯），饱腹感强", "饮料是隐藏热量大户：奶茶、果汁、酒精先砍", "每餐先吃蔬菜和蛋白质，最后吃主食"],
+        menu: ["早餐：燕麦 40g + 牛奶 250ml + 水煮蛋 2 个 + 蓝莓一把", "午餐：糙米饭 1 拳 + 鸡胸肉 150g + 西兰花/胡萝卜一大盘", "加餐：无糖希腊酸奶 150g 或蛋白粉 1 勺", "晚餐：清蒸鱼 150g + 凉拌菠菜 + 玉米半根"] },
+      muscle: { kcalDelta: 300, protein: 1.8, fatPct: 0.27,
+        points: ["盈余别贪多：每天多 200–300 千卡，涨的是肌肉不是腰围", "蛋白质 1.8g/kg，分 3–4 餐吃够", "训练日碳水拉高，休息日略降", "吃不下就喝：牛奶、奶昔、坚果是热量密度神器", "体重每周涨 0.25–0.5% 就对了，涨太快减盈余"],
+        menu: ["早餐：全麦面包 2 片 + 花生酱 + 鸡蛋 3 个 + 牛奶 300ml", "午餐：米饭 1.5 拳 + 牛肉 150g + 炒时蔬", "训练后：蛋白粉 1 勺 + 香蕉 1 根", "晚餐：三文鱼/鸡腿 180g + 土豆 200g + 沙拉", "睡前：希腊酸奶 200g + 坚果一小把"] },
+      pain: { kcalDelta: 0, protein: 1.6, fatPct: 0.3,
+        points: ["抗炎饮食：深海鱼、橄榄油、坚果、深色蔬菜多吃", "蛋白质 1.6g/kg 修复组织，别节食饿着恢复", "补钙+维生素D（奶制品、晒太阳），骨骼关节友好", "少加工肉、少糖、少酒精，它们放大炎症", "体重超标时减重 5% 就能明显减轻膝腰负担"],
+        menu: ["早餐：燕麦粥 + 核桃 + 水煮蛋 + 牛奶", "午餐：杂粮饭 + 三文鱼 150g + 菠菜/西兰花", "加餐：橙子 1 个 + 无糖酸奶", "晚餐：豆腐菌菇汤 + 鸡胸 120g + 凉拌黄瓜"] },
+      stretch: { kcalDelta: 0, protein: 1.4, fatPct: 0.3,
+        points: ["柔韧靠结缔组织健康：蛋白质与维生素C（蔬果）别缺", "镁有助肌肉放松：坚果、深绿叶菜、全谷物", "睡前拉伸别吃太饱，晚餐七分饱", "水分充足，筋膜和关节润滑更好"],
+        menu: ["早餐：全麦吐司 + 牛油果 + 鸡蛋 + 豆浆", "午餐：荞麦面 + 虾仁 120g + 时蔬", "加餐：香蕉 + 一小把杏仁", "晚餐：清炒时蔬 + 豆腐 150g + 小米粥"] },
+      posture: { kcalDelta: 0, protein: 1.6, fatPct: 0.3,
+        points: ["背肌臀肌要长肉，蛋白质 1.6g/kg 打底", "久坐人群注意总热量：活动量低，维持热量比想象中少", "钙+维生素D+蛋白质，骨骼肌一起养", "下午茶换成酸奶/坚果，稳血糖少犯困"],
+        menu: ["早餐：牛奶燕麦 + 鸡蛋 2 个 + 小番茄", "午餐：糙米饭 + 鸡胸 150g + 大拌菜", "加餐：希腊酸奶 + 坚果", "晚餐：鱼虾 150g + 西兰花 + 红薯 1 个"] },
+      cardio: { kcalDelta: 0, protein: 1.6, fatPct: 0.27,
+        points: ["碳水是心肺训练的燃料：训练日主食吃够", "长时训练（>60分钟）中途补水+少量电解质", "蛋白质 1.6g/kg 修护心肌与骨骼肌", "铁别缺：红肉、动物肝脏适量，耐力人群易缺铁"],
+        menu: ["早餐：燕麦香蕉牛奶 + 鸡蛋 2 个", "午餐：意面/米饭 1.5 拳 + 牛肉 130g + 蔬菜", "训练前：香蕉或能量棒", "晚餐：鸡腿 180g + 土豆 + 大份沙拉"] }
+    },
+    foods: [
+      { name: "鸡胸肉（熟）", kcal: 165, protein: 31, note: "减脂增肌主力" },
+      { name: "鸡蛋（1个约50g）", kcal: 72, protein: 6, note: "最便宜的优质蛋白" },
+      { name: "希腊酸奶（无糖）", kcal: 97, protein: 9, note: "加餐/睡前" },
+      { name: "三文鱼", kcal: 208, protein: 20, note: "Omega-3 抗炎" },
+      { name: "瘦牛肉（熟）", kcal: 250, protein: 26, note: "铁+肌酸" },
+      { name: "豆腐（老）", kcal: 144, protein: 16, note: "植物蛋白" },
+      { name: "牛奶（250ml）", kcal: 150, protein: 8, note: "钙+蛋白" },
+      { name: "燕麦（干40g）", kcal: 154, protein: 5, note: "高纤维主食" },
+      { name: "糙米饭（熟）", kcal: 112, protein: 2.6, note: "慢碳水" },
+      { name: "红薯", kcal: 86, protein: 1.6, note: "饱腹感强" },
+      { name: "西兰花", kcal: 34, protein: 2.8, note: "蔬菜之王" },
+      { name: "坚果（一小把30g）", kcal: 180, protein: 6, note: "健康脂肪，注意量" },
+      { name: "蛋白粉（1勺30g）", kcal: 120, protein: 24, note: "补蛋白捷径" },
+      { name: "虾仁", kcal: 99, protein: 24, note: "低脂高蛋白" }
+    ]
+  },
+
   /* 一周参考安排（按场景生成计划时也会用到） */
   weeklySplit: [
     { day:"周一", focus:"推：胸 + 肩 + 三头", note:"俯卧撑/卧推、推举、窄距俯卧撑" },
@@ -1042,7 +1158,7 @@ window.FITNESS_DATA = {
 window.FITNESS_I18N = {
   ui: {
     brand: "Move · Fitness Atlas",
-    navGoals: "Goals", navExercises: "Exercises", navMuscles: "Muscles",
+    navGoals: "Goals", navExercises: "Exercises", navMuscles: "Muscles", navNutrition: "Nutrition",
     navBodymap: "Body Map", navPlanner: "Today's Plan", navWeekly: "Weekly Split",
     heroEyebrow: "No build · Pure static · Just open and train",
     heroTitle: "Pick a goal first, then the moves;<br>train a muscle, understand it.",
@@ -1114,7 +1230,29 @@ window.FITNESS_I18N = {
     allGoals: "All goals",
     animCap: "Realistic two-frame animation: start ⇄ end position",
     suggested: "Suggested volume", restNote: " (rest 60–90s between sets)",
-    favOn: "★ Saved", favOff: "☆ Save", none: "None yet"
+    favOn: "★ Saved", favOff: "☆ Save", none: "None yet",
+    kcalPerMin: (k, w) => `≈${k} kcal/min (${w} kg)`,
+    kcalSession: k => `≈${k} kcal this session`,
+    kcalPlanTotal: k => `Estimated burn ≈${k} kcal`,
+    kcalNote: "Calories estimated from MET values; actual burn varies with intensity and body composition.",
+    bodyWeight: "Body weight",
+    nutritionTitle: "Healthy Eating for Training",
+    nutritionSub: "Training breaks muscle down; food builds it back. Pick your goal for eating principles, a sample day menu, and a calorie/protein calculator tuned to you.",
+    calcTitle: "Calorie & Protein Calculator",
+    calcSex: "Sex", calcMale: "Male", calcFemale: "Female",
+    calcAge: "Age", calcHeight: "Height (cm)", calcWeight: "Weight (kg)",
+    calcActivity: "Daily activity",
+    act1: "Sedentary (desk job)", act2: "Light (1–3 sessions/wk)",
+    act3: "Moderate (3–5 sessions/wk)", act4: "High (6–7 sessions/wk)",
+    calcGoal: "Goal",
+    resBMR: "BMR", resTDEE: "Maintenance (TDEE)", resTarget: "Target intake",
+    resProtein: "Protein", resFat: "Fat", resCarbs: "Carbs",
+    perDay: "/day", gramUnit: "g",
+    calcNote: "Mifflin-St Jeor estimate for general guidance, not medical or dietitian advice. Adjust by your 2–3 week weight trend.",
+    dietPoints: "Eating principles for this goal", sampleMenu: "Sample day menu",
+    foodsTitle: "Common Foods: Calories & Protein",
+    foodsSub: "Per 100 g unless noted. Protein density (protein per calorie) is what to watch when cutting.",
+    foodName: "Food", foodKcal: "kcal", foodProtein: "Protein (g)", foodNote: "Notes"
   },
   scenes: {
     all: ["All settings", "Every exercise"], home: ["Home", "Bodyweight / dumbbells / bands"],
@@ -1576,7 +1714,48 @@ window.FITNESS_I18N = {
       dynamics: "Isometric grip + anti-lateral-flexion core + gait stability — the most real-life strength move there is.",
       breath: "Steady breathing, core braced.", mistakes: "Shrugging, leaning to one side, steps too big and swaying.",
       easier: "Lighter weight, shorter distance.", harder: "Single-side suitcase carry, heavier load." }
+  },
+  nutrition: {
+    principles: [
+      { title: "Protein first", body: "Aim for 1.6–2.2 g/kg body weight per day, split into 25–40 g per meal. Protein protects muscle and keeps you full — the foundation for both fat loss and muscle gain." },
+      { title: "Calories set the direction", body: "Fat loss = a small deficit (300–500 kcal/day less); muscle gain = a small surplus (200–300 kcal/day more). Use the calculator below to estimate maintenance, then adjust by goal." },
+      { title: "The plate rule", body: "Each meal: 1/2 vegetables, 1/4 protein (palm-sized), 1/4 carbs (fist-sized), plus a thumb of healthy fat. Right proportions without weighing anything." },
+      { title: "Around training", body: "Eat carbs + some protein 1–2 hours before training (e.g. banana + yogurt); a normal protein-containing meal within 2 hours after is enough — no need to worship the “30-minute window”." },
+      { title: "Water & sleep", body: "About 30–35 ml/kg water daily, plus ~500 ml per training hour. Poor sleep sharply raises hunger and tanks performance — sleep is diet management too." },
+      { title: "The 80/20 rule", body: "80% nutrient-dense whole foods, 20% foods you love. Ban nothing; manage total amount and frequency. The diet you can keep is the good diet." }
+    ],
+    byGoal: {
+      fatloss: { points: ["Keep the deficit modest: 300–500 kcal/day, losing 0.5–1% body weight per week", "Protein at 2.0 g/kg to protect muscle and control hunger", "High-fiber carbs (brown rice, oats, sweet potato) keep you full", "Drinks are hidden calories: milk tea, juice and alcohol go first", "Eat vegetables and protein first, carbs last"],
+        menu: ["Breakfast: 40 g oats + 250 ml milk + 2 boiled eggs + a handful of blueberries", "Lunch: fist of brown rice + 150 g chicken breast + a big plate of broccoli/carrots", "Snack: 150 g plain Greek yogurt or a scoop of protein powder", "Dinner: 150 g steamed fish + spinach salad + half a corn cob"] },
+      muscle: { points: ["Keep the surplus small: +200–300 kcal/day builds muscle, not waistline", "Protein 1.8 g/kg across 3–4 meals", "Carbs higher on training days, slightly lower on rest days", "Can't eat more? Drink it: milk, shakes and nuts are calorie-dense helpers", "Gaining 0.25–0.5% body weight per week is right; faster means trim the surplus"],
+        menu: ["Breakfast: 2 slices whole-wheat toast + peanut butter + 3 eggs + 300 ml milk", "Lunch: 1.5 fists of rice + 150 g beef + stir-fried vegetables", "Post-workout: 1 scoop protein powder + 1 banana", "Dinner: 180 g salmon/chicken thigh + 200 g potatoes + salad", "Before bed: 200 g Greek yogurt + a small handful of nuts"] },
+      pain: { points: ["Anti-inflammatory eating: oily fish, olive oil, nuts, dark vegetables", "Protein 1.6 g/kg to repair tissue — don't diet through recovery", "Calcium + vitamin D (dairy, sunlight) for bone and joint health", "Less processed meat, sugar and alcohol; they amplify inflammation", "If overweight, losing 5% noticeably unloads knees and back"],
+        menu: ["Breakfast: oatmeal + walnuts + boiled egg + milk", "Lunch: mixed-grain rice + 150 g salmon + spinach/broccoli", "Snack: an orange + plain yogurt", "Dinner: tofu-mushroom soup + 120 g chicken breast + cucumber salad"] },
+      stretch: { points: ["Flexibility needs connective-tissue health: don't skimp on protein and vitamin C (fruit/veg)", "Magnesium helps muscles relax: nuts, leafy greens, whole grains", "Don't stretch on a full stomach before bed; dinner at 70% full", "Stay hydrated — fascia and joints glide better"],
+        menu: ["Breakfast: whole-wheat toast + avocado + egg + soy milk", "Lunch: buckwheat noodles + 120 g shrimp + vegetables", "Snack: banana + a small handful of almonds", "Dinner: stir-fried vegetables + 150 g tofu + millet porridge"] },
+      posture: { points: ["Back and glute muscles need building material: protein 1.6 g/kg", "Desk workers: maintenance calories are lower than you think — activity is low", "Calcium + vitamin D + protein for bone and muscle together", "Swap afternoon snacks for yogurt/nuts to steady blood sugar and energy"],
+        menu: ["Breakfast: milk oatmeal + 2 eggs + cherry tomatoes", "Lunch: brown rice + 150 g chicken breast + big mixed salad", "Snack: Greek yogurt + nuts", "Dinner: 150 g fish/shrimp + broccoli + 1 sweet potato"] },
+      cardio: { points: ["Carbs are cardio fuel: eat enough staple foods on training days", "Sessions over 60 min: water plus some electrolytes during", "Protein 1.6 g/kg to repair heart and skeletal muscle", "Watch iron: moderate red meat/organ meats; endurance athletes run low easily"],
+        menu: ["Breakfast: banana-oat milk + 2 eggs", "Lunch: 1.5 fists pasta/rice + 130 g beef + vegetables", "Pre-workout: banana or energy bar", "Dinner: 180 g chicken thigh + potatoes + a big salad"] }
+    },
+    foods: [
+      { name: "Chicken breast (cooked)", note: "Fat-loss/muscle staple" },
+      { name: "Egg (1, ~50 g)", note: "Cheapest quality protein" },
+      { name: "Greek yogurt (plain)", note: "Snack / before bed" },
+      { name: "Salmon", note: "Omega-3, anti-inflammatory" },
+      { name: "Lean beef (cooked)", note: "Iron + creatine" },
+      { name: "Firm tofu", note: "Plant protein" },
+      { name: "Milk (250 ml)", note: "Calcium + protein" },
+      { name: "Oats (40 g dry)", note: "High-fiber staple" },
+      { name: "Brown rice (cooked)", note: "Slow carbs" },
+      { name: "Sweet potato", note: "Very filling" },
+      { name: "Broccoli", note: "King of vegetables" },
+      { name: "Nuts (small handful, 30 g)", note: "Healthy fats — watch the amount" },
+      { name: "Protein powder (1 scoop, 30 g)", note: "Protein shortcut" },
+      { name: "Shrimp", note: "Low-fat, high-protein" }
+    ]
   }
+
 };
 
 </script>
@@ -1601,7 +1780,7 @@ window.FITNESS_I18N = {
   const isEN = () => lang === "en";
   const ZH = {
     brand: "动起来 · 健身图鉴",
-    navGoals: "目标课程", navExercises: "动作库", navMuscles: "肌肉详解",
+    navGoals: "目标课程", navExercises: "动作库", navMuscles: "肌肉详解", navNutrition: "健康饮食",
     navBodymap: "人体图", navPlanner: "今日计划", navWeekly: "一周安排",
     heroEyebrow: "免部署 · 纯静态 · 打开就能练",
     heroTitle: "先定目标，再挑动作；<br>练哪里，就看懂哪块肌肉。",
@@ -1672,7 +1851,29 @@ window.FITNESS_I18N = {
     allGoals: "全部目标",
     animCap: "真人形体双帧动图：起始 ⇄ 结束姿势",
     suggested: "建议量", restNote: "（组间休息 60–90 秒）",
-    favOn: "★ 已收藏", favOff: "☆ 收藏", none: "暂无"
+    favOn: "★ 已收藏", favOff: "☆ 收藏", none: "暂无",
+    kcalPerMin: (k, w) => `≈${k} 千卡/分钟（${w}kg）`,
+    kcalSession: k => `本课约消耗 ${k} 千卡`,
+    kcalPlanTotal: k => `预计消耗 ≈${k} 千卡`,
+    kcalNote: "热量按 MET 值估算，实际消耗随强度与体成分浮动。",
+    bodyWeight: "体重",
+    nutritionTitle: "健康饮食 · 配合健身",
+    nutritionSub: "训练负责破坏，饮食负责重建。选你的目标看饮食原则与一日食谱示例，再用计算器算出适合你的热量与蛋白质。",
+    calcTitle: "热量与蛋白质计算器",
+    calcSex: "性别", calcMale: "男", calcFemale: "女",
+    calcAge: "年龄", calcHeight: "身高（cm）", calcWeight: "体重（kg）",
+    calcActivity: "日常活动量",
+    act1: "久坐（办公室）", act2: "轻度（每周练1–3次）",
+    act3: "中度（每周练3–5次）", act4: "高度（每周练6–7次）",
+    calcGoal: "目标",
+    resBMR: "基础代谢", resTDEE: "维持热量", resTarget: "目标摄入",
+    resProtein: "蛋白质", resFat: "脂肪", resCarbs: "碳水",
+    perDay: "/天", gramUnit: "克",
+    calcNote: "按 Mifflin-St Jeor 公式估算，仅作一般参考，不构成医疗或营养师建议。用 2–3 周体重趋势校准。",
+    dietPoints: "该目标的饮食原则", sampleMenu: "一日食谱示例",
+    foodsTitle: "常见食物热量与蛋白质",
+    foodsSub: "除注明外均为每 100g。减脂时重点看蛋白质密度（每千卡含多少蛋白质）。",
+    foodName: "食物", foodKcal: "千卡", foodProtein: "蛋白质（克）", foodNote: "备注"
   };
   const t = key => (isEN() && I.ui[key] !== undefined ? I.ui[key] : ZH[key]);
   const exName = ex => isEN() ? ex.en : ex.name;
@@ -1800,7 +2001,7 @@ window.FITNESS_I18N = {
           <div class="tag-row">
             ${ex.primary.map(id => `<span class="tag muscle">${mName(muscleById[id])}</span>`).join("")}
           </div>
-          <div class="ex-meta">${esc(exF(ex, "equip"))} · ${esc(exF(ex, "sets"))}</div>
+          <div class="ex-meta">${esc(exF(ex, "equip"))} · ${esc(exF(ex, "sets"))} · 🔥 ${t("kcalPerMin")(kcalPerMin(ex), bodyWeight)}</div>
           <div class="ex-actions">
             <button type="button" class="btn" data-open="${ex.id}">${t("viewGuide")}</button>
             <button type="button" class="btn" data-add="${ex.id}">${t("addPlan")}</button>
@@ -1840,7 +2041,7 @@ window.FITNESS_I18N = {
             ${ex.scenes.map(s => `<span class="tag">${sceneName(s)}</span>`).join("")}
           </div>
           <dl class="kv">
-            <dt>${t("suggested")}</dt><dd>${esc(exF(ex, "sets"))}${t("restNote")}</dd>
+            <dt>${t("suggested")}</dt><dd>${esc(exF(ex, "sets"))}${t("restNote")} · 🔥 ${t("kcalPerMin")(kcalPerMin(ex), bodyWeight)}</dd>
             <dt>${t("breathing")}</dt><dd>${esc(exF(ex, "breath"))}</dd>
             <dt>${t("dynamics")}</dt><dd>${esc(exF(ex, "dynamics"))}</dd>
           </dl>
@@ -1983,6 +2184,115 @@ window.FITNESS_I18N = {
       el.addEventListener("click", () => selectMuscle(el.dataset.muscleCard, true)));
   }
 
+  /* ---------- 热量消耗估算（MET） ---------- */
+  const MET = {
+    "cat-cow": 2.5, "childs-pose": 2.3, "cobra-stretch": 2.3, "doorway-chest-stretch": 2.3,
+    "kneeling-hip-flexor-stretch": 2.3, "pigeon-stretch": 2.3, "seated-hamstring-stretch": 2.3,
+    "standing-quad-stretch": 2.3, "cross-body-shoulder-stretch": 2.3, "wall-calf-stretch": 2.3,
+    "thoracic-rotations": 2.5, "neck-side-stretch": 2.0,
+    "pushup": 3.8, "incline-pushup": 3.5, "db-bench": 5.0, "db-fly": 3.5, "dips": 5.0, "band-fly": 3.5,
+    "pullup": 5.0, "lat-pulldown": 5.0, "band-row": 3.8, "db-row": 5.0, "superman": 3.5,
+    "db-press": 5.0, "lateral-raise": 3.5, "rear-fly": 3.5, "pike-pushup": 5.0, "face-pull": 3.5,
+    "db-curl": 3.5, "hammer-curl": 3.5, "chair-dip": 3.8, "diamond-pushup": 3.8, "overhead-ext": 3.5,
+    "squat": 5.0, "lunge": 5.5, "glute-bridge": 3.8, "rdl": 5.0, "bulgarian": 6.0,
+    "calf-raise": 3.5, "wall-sit": 4.0, "chair-squat": 4.0,
+    "plank": 3.5, "dead-bug": 3.0, "crunch": 3.5, "russian-twist": 4.0, "bird-dog": 3.0,
+    "mountain-climber": 8.0, "jumping-jack": 8.0, "burpee": 10.0, "high-knees": 9.0,
+    "bear-crawl": 7.0, "kettlebell-swing": 9.8, "farmer-walk": 5.5
+  };
+  let bodyWeight = +(localStorage.getItem("fa-weight") || 70);
+  const kcalPerMin = ex => Math.round((MET[ex.id] || 4) * 3.5 * bodyWeight / 200 * 10) / 10;
+  const sessionKcal = (ids, totalMins) => {
+    if (!ids.length) return 0;
+    const per = totalMins / ids.length;
+    return Math.round(ids.reduce((sum, id) => {
+      const ex = D.exercises.find(e => e.id === id);
+      return sum + (ex ? kcalPerMin(ex) * per : 0);
+    }, 0));
+  };
+  const planKcal = () => Math.round(plan.reduce((sum, p) => {
+    const ex = D.exercises.find(e => e.id === p.id);
+    if (!ex) return sum;
+    const sets = parseInt((ex.sets.match(/\d+/) || [3])[0], 10);
+    return sum + kcalPerMin(ex) * sets * 1.5;
+  }, 0));
+
+  /* ---------- 健康饮食 ---------- */
+  let dietGoal = "fatloss";
+  const calc = { sex: "male", age: 30, height: 175, activity: 1.55 };
+  function nutritionByGoal(id) {
+    const base = D.nutrition.byGoal[id];
+    const en = isEN() && I.nutrition && I.nutrition.byGoal[id];
+    return { ...base, points: en ? en.points : base.points, menu: en ? en.menu : base.menu };
+  }
+  function renderNutrition() {
+    const principles = isEN() && I.nutrition ? I.nutrition.principles : D.nutrition.principles;
+    $("#nutritionPrinciples").innerHTML = principles.map(p => `
+      <div class="card principle-card"><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p></div>`).join("");
+    $("#dietGoalCards").innerHTML = D.goals.map(g => `
+      <button type="button" class="chip ${g.id === dietGoal ? "active" : ""}" data-diet-goal="${g.id}">${g.icon} ${esc(gF(g, "name"))}</button>`).join("");
+    $$("#dietGoalCards [data-diet-goal]").forEach(el => el.addEventListener("click", () => {
+      dietGoal = el.dataset.dietGoal; renderNutrition();
+    }));
+    const diet = nutritionByGoal(dietGoal);
+    $("#dietDetail").innerHTML = `
+      <div class="goal-cols">
+        <div>
+          <h4>${t("dietPoints")}</h4>
+          <ul class="principle-list">${diet.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h4>${t("sampleMenu")}</h4>
+          <ul class="principle-list">${diet.menu.map(m => `<li>${esc(m)}</li>`).join("")}</ul>
+        </div>
+      </div>`;
+    const foods = D.nutrition.foods.map((f, i) => {
+      const en = isEN() && I.nutrition && I.nutrition.foods[i];
+      return { ...f, name: en ? en.name : f.name, note: en ? en.note : f.note };
+    });
+    $("#foodTable").innerHTML = `
+      <table class="food-table">
+        <thead><tr><th>${t("foodName")}</th><th>${t("foodKcal")}</th><th>${t("foodProtein")}</th><th>${t("foodNote")}</th></tr></thead>
+        <tbody>${foods.map(f => `<tr><td>${esc(f.name)}</td><td>${f.kcal}</td><td>${f.protein}</td><td>${esc(f.note)}</td></tr>`).join("")}</tbody>
+      </table>`;
+    renderCalc();
+  }
+  function renderCalc() {
+    const goalSel = $("#calcGoal");
+    const gv = goalSel.value || dietGoal;
+    goalSel.innerHTML = D.goals.map(g =>
+      `<option value="${g.id}">${esc(gF(g, "name"))}</option>`).join("");
+    goalSel.value = D.goals.some(g => g.id === gv) ? gv : dietGoal;
+    const w = bodyWeight;
+    const bmr = Math.round(10 * w + 6.25 * calc.height - 5 * calc.age + (calc.sex === "male" ? 5 : -161));
+    const tdee = Math.round(bmr * calc.activity);
+    const diet = D.nutrition.byGoal[goalSel.value];
+    const target = Math.max(1200, tdee + diet.kcalDelta);
+    const protein = Math.round(diet.protein * w);
+    const fat = Math.round(target * diet.fatPct / 9);
+    const carbs = Math.max(0, Math.round((target - protein * 4 - fat * 9) / 4));
+    $("#calcResult").innerHTML = [
+      [t("resBMR"), bmr + " kcal"], [t("resTDEE"), tdee + " kcal"],
+      [t("resTarget"), target + " kcal" + t("perDay")],
+      [t("resProtein"), protein + " " + t("gramUnit") + t("perDay")],
+      [t("resFat"), fat + " " + t("gramUnit") + t("perDay")],
+      [t("resCarbs"), carbs + " " + t("gramUnit") + t("perDay")]
+    ].map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("");
+  }
+  function bindCalc() {
+    $("#calcWeight").value = bodyWeight;
+    $("#calcSex").addEventListener("change", e => { calc.sex = e.target.value; renderCalc(); });
+    $("#calcAge").addEventListener("input", e => { calc.age = +e.target.value || 30; renderCalc(); });
+    $("#calcHeight").addEventListener("input", e => { calc.height = +e.target.value || 175; renderCalc(); });
+    $("#calcWeight").addEventListener("input", e => {
+      bodyWeight = Math.min(200, Math.max(35, +e.target.value || 70));
+      localStorage.setItem("fa-weight", bodyWeight);
+      renderCalc(); renderGoals(); renderPlan(); renderExercises();
+    });
+    $("#calcActivity").addEventListener("change", e => { calc.activity = +e.target.value; renderCalc(); });
+    $("#calcGoal").addEventListener("change", e => { dietGoal = e.target.value; renderNutrition(); });
+  }
+
   /* 一眼看全的动作行：缩略动图 + 名称/组数/目标肌肉/一句话要点 */
   function glanceRowHTML(ex, extra) {
     const muscles = ex.primary.map(id => mName(muscleById[id])).join(isEN() ? ", " : "、");
@@ -1994,7 +2304,7 @@ window.FITNESS_I18N = {
           <a href="#" data-open-ex="${ex.id}" class="glance-name">${esc(exName(ex))}</a>
           <span class="glance-sets">${esc(exF(ex, "sets"))}</span>
         </div>
-        <div class="glance-meta">${t("targetMuscle")}${isEN() ? ": " : "："}${esc(muscles)} · ${esc(exF(ex, "equip"))}</div>
+        <div class="glance-meta">${t("targetMuscle")}${isEN() ? ": " : "："}${esc(muscles)} · ${esc(exF(ex, "equip"))} · <span class="glance-kcal">🔥 ${t("kcalPerMin")(kcalPerMin(ex), bodyWeight)}</span></div>
         <div class="glance-cue">${esc(cue)}</div>
       </div>
       ${extra || ""}
@@ -2064,7 +2374,7 @@ window.FITNESS_I18N = {
         ${course.map((c, i) => `
           <div class="course-day">
             <div class="course-day-head"><span class="day">${c.day}</span><strong>${esc(sessF(g, c.session, c.sessionIndex, "title"))}</strong></div>
-            <div class="course-focus">${esc(sessF(g, c.session, c.sessionIndex, "focus"))} · ${esc(gParam(g, "sets"))} · ${t("paramRest")} ${esc(gParam(g, "rest"))}</div>
+            <div class="course-focus">${esc(sessF(g, c.session, c.sessionIndex, "focus"))} · ${esc(gParam(g, "sets"))} · ${t("paramRest")} ${esc(gParam(g, "rest"))} · <strong class="glance-kcal">🔥 ${t("kcalSession")(sessionKcal(c.exercises, goalMins))}</strong></div>
             <div class="course-exercises">
               ${c.exercises.map(id => glanceRowHTML(D.exercises.find(e => e.id === id))).join("")}
             </div>
@@ -2107,7 +2417,8 @@ window.FITNESS_I18N = {
   }
   function renderPlan() {
     const list = $("#planList");
-    $("#planCount").textContent = plan.length ? t("planCount")(plan.length) : "";
+    $("#planCount").textContent = plan.length
+      ? t("planCount")(plan.length) + " · 🔥 " + t("kcalPlanTotal")(planKcal()) : "";
     $("#planEmpty").hidden = plan.length > 0;
     if (!plan.length) $("#planEmpty").textContent = t("planEmpty");
     list.innerHTML = plan.map((p, i) => {
@@ -2223,6 +2534,7 @@ window.FITNESS_I18N = {
     renderMuscleDetail();
     renderPlanOptions();
     renderPlan();
+    renderNutrition();
     renderWeekly();
   }
   function setLang(next) {
@@ -2234,6 +2546,7 @@ window.FITNESS_I18N = {
   $("#langEn").addEventListener("click", () => setLang("en"));
 
   /* ---------- 初始化 ---------- */
+  bindCalc();
   renderAll();
   // 主题切换后重绘人体图配色
   $("#themeBtn").addEventListener("click", renderBody);
