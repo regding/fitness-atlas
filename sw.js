@@ -1,4 +1,4 @@
-const CACHE = "fitness-atlas-v1";
+const CACHE = "fitness-atlas-v2";
 const CORE = ["./", "index.html", "assets/styles.css", "assets/data.js", "assets/i18n.js", "assets/app.js", "manifest.json", "icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

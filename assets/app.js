@@ -461,13 +461,22 @@
   const planKcal = () => Math.round(plan.reduce((sum, p) => {
     const ex = D.exercises.find(e => e.id === p.id);
     if (!ex) return sum;
-    const sets = parseInt((ex.sets.match(/\d+/) || [3])[0], 10);
+    const sets = parseSets(ex);
     return sum + kcalPerMin(ex) * sets * 1.5;
   }, 0));
 
   /* ---------- 跟练模式 ---------- */
   let wo = null; // {idx, set, setsTotal, restTimer, startedAt}
-  function woSets(ex) { return Math.max(1, parseInt((ex.sets.match(/\d+/) || [3])[0], 10)); }
+  function parseSets(ex) {
+    const s = ex.sets;
+    let m = s.match(/(\d+)\s*组/);
+    if (m) return +m[1];
+    m = s.match(/×\s*(\d+)/);
+    if (m) return +m[1];
+    if (/每侧/.test(s)) return 2;
+    return Math.min(6, Math.max(1, parseInt((s.match(/\d+/) || [3])[0], 10)));
+  }
+  function woSets(ex) { return parseSets(ex); }
   function startWorkout() {
     if (!plan.length) return;
     wo = { idx: 0, set: 1, startedAt: Date.now(), restTimer: null };
