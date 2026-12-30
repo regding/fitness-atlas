@@ -111,7 +111,16 @@
     dietPoints: "该目标的饮食原则", sampleMenu: "一日食谱示例",
     foodsTitle: "常见食物热量与蛋白质",
     foodsSub: "除注明外均为每 100g。减脂时重点看蛋白质密度（每千卡含多少蛋白质）。",
-    foodName: "食物", foodKcal: "千卡", foodProtein: "蛋白质（克）", foodNote: "备注"
+    foodName: "食物", foodKcal: "千卡", foodProtein: "蛋白质（克）", foodNote: "备注",
+    startWorkout: "▶ 开始跟练", woSet: (s, total) => `第 ${s}/${total} 组`,
+    woDoneSet: "✓ 完成这一组", woRest: "休息一下", woNext: "下一个：",
+    woSkipRest: "跳过休息", woSkip: "跳过动作", woPrev: "上一个", woExit: "退出",
+    woDone: (mins, kcal) => `🎉 训练完成！用时约 ${mins} 分钟，消耗约 ${kcal} 千卡，已打卡。`,
+    recordsTitle: "训练记录", recStreak: "连续打卡", recWeek: "近7天训练",
+    recTotal: "累计训练", recKcal: "累计消耗", recDaysUnit: "天", recTimesUnit: "次",
+    weightTitle: "体重记录", weightPlaceholder: "今日体重 kg", logWeight: "记录",
+    weightHint: "记录两次以上体重后，这里会显示趋势曲线。体重同时用于热量估算。",
+    sharePlan: "分享计划", shareCopied: "计划链接已复制，发给朋友打开就是这套计划。"
   };
   const t = key => (isEN() && I.ui[key] !== undefined ? I.ui[key] : ZH[key]);
   const exName = ex => isEN() ? ex.en : ex.name;
@@ -436,7 +445,8 @@
     "calf-raise": 3.5, "wall-sit": 4.0, "chair-squat": 4.0,
     "plank": 3.5, "dead-bug": 3.0, "crunch": 3.5, "russian-twist": 4.0, "bird-dog": 3.0,
     "mountain-climber": 8.0, "jumping-jack": 8.0, "burpee": 10.0, "high-knees": 9.0,
-    "bear-crawl": 7.0, "kettlebell-swing": 9.8, "farmer-walk": 5.5
+    "bear-crawl": 7.0, "kettlebell-swing": 9.8, "farmer-walk": 5.5,
+    "bench-press": 5.0, "incline-bench-press": 5.0, "cable-crossover": 3.5, "deadlift": 6.0, "bent-over-row": 5.0, "seated-cable-row": 4.0, "straight-arm-pulldown": 3.5, "overhead-press": 5.0, "arnold-press": 4.0, "cable-lateral-raise": 3.5, "barbell-curl": 3.5, "preacher-curl": 3.5, "close-grip-bench-press": 5.0, "barbell-squat": 6.0, "leg-press": 5.0, "leg-extension": 3.5, "leg-curl": 3.5, "hip-thrust": 5.0, "goblet-squat": 5.0, "hanging-leg-raise": 4.0, "cable-crunch": 3.5, "shrugs": 3.5
   };
   let bodyWeight = +(localStorage.getItem("fa-weight") || 70);
   const kcalPerMin = ex => Math.round((MET[ex.id] || 4) * 3.5 * bodyWeight / 200 * 10) / 10;
@@ -454,6 +464,170 @@
     const sets = parseInt((ex.sets.match(/\d+/) || [3])[0], 10);
     return sum + kcalPerMin(ex) * sets * 1.5;
   }, 0));
+
+  /* ---------- 跟练模式 ---------- */
+  let wo = null; // {idx, set, setsTotal, restTimer, startedAt}
+  function woSets(ex) { return Math.max(1, parseInt((ex.sets.match(/\d+/) || [3])[0], 10)); }
+  function startWorkout() {
+    if (!plan.length) return;
+    wo = { idx: 0, set: 1, startedAt: Date.now(), restTimer: null };
+    $("#workoutOverlay").hidden = false;
+    document.body.style.overflow = "hidden";
+    renderWorkout();
+  }
+  function endWorkout(finished) {
+    if (!wo) return;
+    clearInterval(wo.restTimer);
+    const mins = Math.max(1, Math.round((Date.now() - wo.startedAt) / 60000));
+    if (finished) {
+      plan.forEach(p => p.done = true);
+      savePlan(); renderPlan();
+      const hist = JSON.parse(localStorage.getItem("fa-history") || "[]");
+      hist.push({ date: todayStr(), exercises: plan.length, kcal: planKcal(), mins });
+      localStorage.setItem("fa-history", JSON.stringify(hist));
+      renderRecords();
+    }
+    wo = null;
+    $("#workoutOverlay").hidden = true;
+    document.body.style.overflow = "";
+    if (finished) flashPlan(t("woDone")(mins, planKcal()));
+  }
+  function renderWorkout(restLeft) {
+    if (!wo) return;
+    const ex = D.exercises.find(e => e.id === plan[wo.idx].id);
+    const total = woSets(ex);
+    const pct = Math.round(((wo.idx + (wo.set - 1) / total) / plan.length) * 100);
+    const box = $("#workoutBox");
+    if (restLeft !== undefined) {
+      const nextEx = wo.set < total ? ex
+        : D.exercises.find(e => e.id === (plan[wo.idx + 1] || {}).id);
+      box.innerHTML = `
+        <div class="wo-progress"><div style="width:${pct}%"></div></div>
+        <div class="wo-rest-label">${t("woRest")}</div>
+        <div class="wo-rest-time" id="woRestTime">${restLeft}</div>
+        <div class="wo-next">${nextEx ? t("woNext") + esc(exName(nextEx)) : ""}</div>
+        <div class="wo-actions">
+          <button type="button" class="btn" id="woRestPlus">+10s</button>
+          <button type="button" class="btn primary" id="woRestSkip">${t("woSkipRest")}</button>
+        </div>`;
+      $("#woRestSkip").addEventListener("click", () => { clearInterval(wo.restTimer); advanceWorkout(); });
+      $("#woRestPlus").addEventListener("click", () => { wo.restLeft += 10; });
+      return;
+    }
+    box.innerHTML = `
+      <div class="wo-progress"><div style="width:${pct}%"></div></div>
+      <div class="wo-count">${wo.idx + 1} / ${plan.length} · ${t("woSet")(wo.set, total)}</div>
+      <div class="wo-anim">${frameStackHTML(ex, "wo-frames", true)}</div>
+      <h3 class="wo-name">${esc(exName(ex))}</h3>
+      <div class="wo-sets">${esc(exF(ex, "sets"))} · 🔥 ${t("kcalPerMin")(kcalPerMin(ex), bodyWeight)}</div>
+      <p class="wo-cue">${esc(exF(ex, "steps")[0] || "")}</p>
+      <div class="wo-actions">
+        <button type="button" class="btn" id="woPrev" ${wo.idx === 0 && wo.set === 1 ? "disabled" : ""}>${t("woPrev")}</button>
+        <button type="button" class="btn primary big" id="woDoneSet">${t("woDoneSet")}</button>
+        <button type="button" class="btn" id="woNextBtn">${t("woSkip")}</button>
+      </div>`;
+    $("#woDoneSet").addEventListener("click", () => {
+      const isLast = wo.idx === plan.length - 1 && wo.set === total;
+      if (isLast) { endWorkout(true); return; }
+      wo.restLeft = 60;
+      renderWorkout(wo.restLeft);
+      clearInterval(wo.restTimer);
+      wo.restTimer = setInterval(() => {
+        wo.restLeft--;
+        const el = $("#woRestTime");
+        if (el) el.textContent = wo.restLeft;
+        if (wo.restLeft <= 0) { clearInterval(wo.restTimer); beep(); advanceWorkout(); }
+      }, 1000);
+    });
+    $("#woNextBtn").addEventListener("click", () => {
+      if (wo.idx >= plan.length - 1) endWorkout(true);
+      else { wo.idx++; wo.set = 1; renderWorkout(); }
+    });
+    const prev = $("#woPrev");
+    if (prev) prev.addEventListener("click", () => {
+      if (wo.set > 1) wo.set--;
+      else if (wo.idx > 0) { wo.idx--; wo.set = woSets(D.exercises.find(e => e.id === plan[wo.idx].id)); }
+      renderWorkout();
+    });
+  }
+  function advanceWorkout() {
+    const ex = D.exercises.find(e => e.id === plan[wo.idx].id);
+    if (wo.set < woSets(ex)) wo.set++;
+    else { wo.idx++; wo.set = 1; }
+    if (wo.idx >= plan.length) { endWorkout(true); return; }
+    renderWorkout();
+  }
+
+  /* ---------- 训练记录 ---------- */
+  const todayStr = () => {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  };
+  function renderRecords() {
+    const hist = JSON.parse(localStorage.getItem("fa-history") || "[]");
+    const days = new Set(hist.map(h => h.date));
+    let streak = 0;
+    const cursor = new Date();
+    if (!days.has(todayStr())) cursor.setDate(cursor.getDate() - 1);
+    while (true) {
+      const s = cursor.getFullYear() + "-" + String(cursor.getMonth() + 1).padStart(2, "0") + "-" + String(cursor.getDate()).padStart(2, "0");
+      if (!days.has(s)) break;
+      streak++; cursor.setDate(cursor.getDate() - 1);
+    }
+    const weekAgo = Date.now() - 7 * 864e5;
+    const weekCount = hist.filter(h => new Date(h.date).getTime() >= weekAgo).length;
+    const totalKcal = hist.reduce((s, h) => s + (h.kcal || 0), 0);
+    const last7 = [...Array(7)].map((_, i) => {
+      const d = new Date(); d.setDate(d.getDate() - (6 - i));
+      const s = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      const label = isEN() ? "SMTWTFS"[d.getDay()] : "日一二三四五六"[d.getDay()];
+      return `<span class="rec-day ${days.has(s) ? "hit" : ""}" title="${s}">${label}</span>`;
+    }).join("");
+    $("#recordStats").innerHTML = [
+      [streak + " " + t("recDaysUnit"), t("recStreak")],
+      [weekCount + " " + t("recTimesUnit"), t("recWeek")],
+      [hist.length + " " + t("recTimesUnit"), t("recTotal")],
+      [totalKcal + " kcal", t("recKcal")]
+    ].map(([v, k]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("")
+      + `<div class="rec-week">${last7}</div>`;
+    renderWeightChart();
+  }
+  function renderWeightChart() {
+    const log = JSON.parse(localStorage.getItem("fa-weight-log") || "[]");
+    const box = $("#weightChart");
+    if (log.length < 2) { box.innerHTML = `<p class="timer-hint">${t("weightHint")}</p>`; return; }
+    const pts = log.slice(-30);
+    const min = Math.min(...pts.map(p => p.kg)) - 1, max = Math.max(...pts.map(p => p.kg)) + 1;
+    const W = 560, H = 140, pad = 28;
+    const xy = pts.map((p, i) => [
+      pad + i * (W - pad * 2) / (pts.length - 1),
+      H - pad - (p.kg - min) / (max - min) * (H - pad * 2)
+    ]);
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="weight-svg" role="img">
+      <polyline points="${xy.map(p => p.join(",")).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+      ${xy.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--accent)"><title>${pts[i].date} ${pts[i].kg}kg</title></circle>`).join("")}
+      <text x="${pad}" y="14" fill="var(--muted)" font-size="12">${max.toFixed(0)}kg</text>
+      <text x="${pad}" y="${H - 6}" fill="var(--muted)" font-size="12">${min.toFixed(0)}kg</text>
+      <text x="${W - pad}" y="14" text-anchor="end" fill="var(--accent)" font-weight="700" font-size="13">${pts[pts.length - 1].kg}kg</text>
+    </svg>`;
+  }
+  function bindRecords() {
+    $("#startWorkoutBtn").addEventListener("click", startWorkout);
+    $("#woExit").addEventListener("click", () => endWorkout(false));
+    $("#logWeightBtn").addEventListener("click", () => {
+      const v = +$("#weightInput").value;
+      if (!v || v < 35 || v > 200) return;
+      const log = JSON.parse(localStorage.getItem("fa-weight-log") || "[]")
+        .filter(p => p.date !== todayStr());
+      log.push({ date: todayStr(), kg: v });
+      log.sort((a, b) => a.date < b.date ? -1 : 1);
+      localStorage.setItem("fa-weight-log", JSON.stringify(log));
+      bodyWeight = v;
+      localStorage.setItem("fa-weight", v);
+      $("#calcWeight").value = v;
+      renderRecords(); renderCalc(); renderGoals(); renderPlan(); renderExercises();
+    });
+  }
 
   /* ---------- 健康饮食 ---------- */
   let dietGoal = "fatloss";
@@ -773,6 +947,7 @@
     renderPlanOptions();
     renderPlan();
     renderNutrition();
+    renderRecords();
     renderWeekly();
   }
   function setLang(next) {
@@ -783,8 +958,30 @@
   $("#langZh").addEventListener("click", () => setLang("zh"));
   $("#langEn").addEventListener("click", () => setLang("en"));
 
+  /* ---------- 分享计划链接 ---------- */
+  (function loadSharedPlan() {
+    const ids = new URLSearchParams(location.search).get("plan");
+    if (!ids) return;
+    const valid = ids.split(",").filter(id => D.exercises.some(e => e.id === id));
+    if (valid.length) {
+      plan = valid.map(id => ({ id, done: false }));
+      savePlan();
+    }
+  })();
+  $("#sharePlanBtn").addEventListener("click", async () => {
+    if (!plan.length) return;
+    const url = location.origin + location.pathname + "?plan=" +
+      plan.map(p => p.id).join(",") + "#planner";
+    try { await navigator.clipboard.writeText(url); flashPlan(t("shareCopied")); }
+    catch (e) { prompt(t("sharePlan"), url); }
+  });
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+
   /* ---------- 初始化 ---------- */
   bindCalc();
+  bindRecords();
   renderAll();
   // 主题切换后重绘人体图配色
   $("#themeBtn").addEventListener("click", renderBody);

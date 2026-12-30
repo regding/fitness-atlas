@@ -4,7 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>动起来 · 健身图鉴 | 按目标 · 分场景 · 分部位 · 肌肉详解</title>
-<meta name="description" content="免部署静态健身 Web：按场景（家里/健身房/办公室/户外/宿舍/旅行）与部位（胸背肩手臂腿臀核心）筛选动作，每个动作有动画示范、目标肌肉、关节动态与呼吸要点，并附人体肌肉详细介绍。">
+<meta name="description" content="按目标（减脂/增肌/缓解疼痛/拉伸/体态/心肺）定制课程，按场景与部位筛选动作：真人动图、目标肌肉、热量消耗、跟练模式、人体肌肉详解与健康饮食，中英双语。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="动起来 · 健身图鉴 | Move · Fitness Atlas">
+<meta property="og:description" content="按目标选课 · 动作动图 · 肌肉详解 · 跟练打卡 · 健康饮食，中英双语，打开就能练。">
+<meta property="og:url" content="https://regding.github.io/fitness-atlas/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ff5a3c">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ff5a3c'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E动%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -165,12 +173,27 @@
       <div class="card plan-list-card">
         <div class="plan-head">
           <h3><span data-i18n="myPlan">我的计划</span> <span id="planCount"></span></h3>
-          <button class="ghost-btn" id="clearPlanBtn" type="button" data-i18n="clear">清空</button>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="ghost-btn" id="sharePlanBtn" type="button" data-i18n="sharePlan">分享计划</button>
+            <button class="btn primary" id="startWorkoutBtn" type="button" data-i18n="startWorkout">▶ 开始跟练</button>
+            <button class="ghost-btn" id="clearPlanBtn" type="button" data-i18n="clear">清空</button>
+          </div>
         </div>
         <ol class="plan-list" id="planList"></ol>
         <p class="empty" id="planEmpty"></p>
         <p class="plan-note" data-i18n="planNote"></p>
       </div>
+    </div>
+    <div class="card nutrition-card" style="margin-top:16px">
+      <h3 data-i18n="recordsTitle">训练记录</h3>
+      <div class="hero-stats" id="recordStats" style="margin:12px 0"></div>
+      <h3 data-i18n="weightTitle" style="margin-top:18px">体重记录</h3>
+      <div style="display:flex;gap:10px;margin:12px 0;flex-wrap:wrap">
+        <input id="weightInput" type="number" min="35" max="200" step="0.1" data-i18n-ph="weightPlaceholder" placeholder="今日体重 kg"
+          style="padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:16px">
+        <button class="btn primary" id="logWeightBtn" type="button" data-i18n="logWeight">记录</button>
+      </div>
+      <div id="weightChart"></div>
     </div>
   </section>
 
@@ -234,6 +257,19 @@
     </div>
   </section>
 </main>
+
+<div class="workout-overlay" id="workoutOverlay" hidden>
+  <button type="button" class="ghost-btn wo-exit" id="woExit" data-i18n="woExit">退出</button>
+  <div class="workout-box" id="workoutBox"></div>
+</div>
+
+<nav class="bottom-nav" aria-label="mobile">
+  <a href="#goals"><span>◎</span><em data-i18n="navGoals">目标课程</em></a>
+  <a href="#exercises"><span>▦</span><em data-i18n="navExercises">动作库</em></a>
+  <a href="#planner"><span>▶</span><em data-i18n="navPlanner">今日计划</em></a>
+  <a href="#nutrition"><span>🥗</span><em data-i18n="navNutrition">健康饮食</em></a>
+  <a href="#bodymap"><span>♟</span><em data-i18n="navBodymap">人体图</em></a>
+</nav>
 
 <footer class="footer">
   <p data-i18n="footerMain"></p>
