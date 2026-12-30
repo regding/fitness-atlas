@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>动起来 · 健身图鉴 | 分场景 · 分部位 · 肌肉详解</title>
+<meta name="description" content="免部署静态健身 Web：按场景（家里/健身房/办公室/户外/宿舍/旅行）与部位（胸背肩手臂腿臀核心）筛选动作，每个动作有动画示范、目标肌肉、关节动态与呼吸要点，并附人体肌肉详细介绍。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ff5a3c'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E动%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --surface2:#fff7f0; --text:#1d1a16; --muted:#6f675c;
+  --border:#e7dfd2; --accent:#ff5a3c; --accent2:#0e9f8a; --accent-soft:#ffe9e2;
+  --chip:#ffffff; --shadow:0 10px 30px rgba(60,40,20,.08); --radius:18px;
+}
+html[data-theme="dark"]{
+  --bg:#141210; --surface:#1f1c19; --surface2:#262019; --text:#f2ece3; --muted:#a89c8c;
+  --border:#38312a; --accent:#ff6b4d; --accent2:#2bc4ab; --accent-soft:#3a241c;
+  --chip:#26221e; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.3;margin:0}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:20px;
+  padding:12px clamp(16px,4vw,44px);background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
+  background:var(--accent);color:#fff;font-size:18px}
+.topnav{display:flex;gap:18px;margin-left:auto;font-size:15px;color:var(--muted);flex-wrap:wrap}
+.topnav a:hover{color:var(--accent)}
+.ghost-btn{background:none;border:1px solid var(--border);color:var(--text);
+  border-radius:999px;padding:6px 14px}
+.ghost-btn:hover{border-color:var(--accent);color:var(--accent)}
+main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,36px) 40px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;
+  padding:clamp(28px,5vw,56px) 0 10px}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em;margin:0 0 10px}
+.hero h1{font-size:clamp(30px,4.6vw,48px);font-weight:900}
+.hero-sub{color:var(--muted);font-size:17px;margin:18px 0}
+.hero-sub strong{color:var(--text)}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:10px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;color:var(--accent)}
+.stat span{font-size:13px;color:var(--muted)}
+.btn{display:inline-block;border:1px solid var(--border);background:var(--surface);
+  color:var(--text);border-radius:999px;padding:10px 22px;font-weight:700}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.06);color:#fff}
+.btn.small{padding:6px 14px;font-size:14px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px}
+.hero-anim{text-align:center;background:#22262b;border-color:#333a42}
+.hero-anim .hero-anim-cap{color:#b9c0c9}
+
+.hero-anim-cap{color:var(--muted);font-size:14px;margin:6px 0 0}
+.section{padding:44px 0 6px;scroll-margin-top:76px}
+.section-head h2{font-size:clamp(24px,3.4vw,34px);font-weight:900}
+.section-head p{color:var(--muted);margin:8px 0 20px;max-width:760px}
+.filter-block{display:flex;align-items:flex-start;gap:14px;margin:12px 0}
+.filter-label{flex:0 0 44px;font-weight:800;padding-top:7px}
+.chip-row{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--border);background:var(--chip);color:var(--text);
+  border-radius:999px;padding:7px 16px;font-size:15px;transition:.15s}
+.chip:hover{border-color:var(--accent)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.chip .chip-desc{font-size:12px;opacity:.75;margin-left:6px}
+.filter-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:18px 0 22px}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--surface);
+  border:1px solid var(--border);border-radius:999px;padding:8px 16px;flex:1 1 260px;max-width:460px}
+.search-box input{border:none;background:none;outline:none;color:var(--text);font:inherit;width:100%}
+.select-box{display:flex;align-items:center;gap:8px;color:var(--muted)}
+select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:8px 10px}
+.check-box{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.result-count{margin-left:auto;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
+.ex-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+.ex-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.ex-anim{background:#22262b;border-bottom:1px solid var(--border);position:relative;cursor:pointer}
+
+.level-badge{position:absolute;top:10px;left:10px;background:var(--accent-soft);color:var(--accent);
+  font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}
+.fav-btn{position:absolute;top:8px;right:8px;border:none;background:none;font-size:20px;
+  color:var(--muted);line-height:1;padding:4px}
+.fav-btn.on{color:#f5a623}
+.ex-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ex-title{font-size:18px;font-weight:800;cursor:pointer}
+.ex-title:hover{color:var(--accent)}
+.ex-en{color:var(--muted);font-size:13px;margin-top:-6px}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;border:1px solid var(--border);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.tag.part{color:var(--accent2);border-color:var(--accent2);font-weight:700}
+.tag.muscle{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.ex-meta{color:var(--muted);font-size:14px}
+.ex-actions{margin-top:auto;display:flex;gap:8px;padding-top:8px}
+.ex-actions .btn{flex:1;text-align:center;padding:8px 10px;font-size:14px}
+.empty{color:var(--muted);text-align:center;padding:28px 0}
+.bodymap-wrap{display:grid;grid-template-columns:380px 1fr;gap:20px;align-items:start}
+.bodymap-card{text-align:center}
+.bodymap-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:8px}
+.tab{border:1px solid var(--border);background:var(--chip);color:var(--text);
+  border-radius:999px;padding:6px 22px;font-weight:700}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+#bodySvg{max-width:300px;width:100%;height:auto}
+#bodySvg .region{cursor:pointer;transition:.15s}
+#bodySvg .region:hover{filter:brightness(1.18)}
+#bodySvg .region.selected{stroke:var(--text);stroke-width:2.5}
+.bodymap-hint{color:var(--muted);font-size:13px}
+.muscle-detail h3{font-size:24px}
+.muscle-detail .en{color:var(--muted)}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin:14px 0}
+.detail-grid dt{font-weight:800;color:var(--accent2)}
+.detail-grid dd{margin:0 0 10px;color:var(--text)}
+.detail-block{margin:12px 0}
+.detail-block h4{margin:0 0 4px;color:var(--accent)}
+.detail-block p{margin:0}
+.muscle-grid{margin-top:18px}
+.muscle-card{cursor:pointer}
+.muscle-card:hover{border-color:var(--accent)}
+.planner-wrap{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+.planner-form{display:flex;flex-direction:column;gap:14px}
+.planner-form label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.timer-box{border-top:1px dashed var(--border);padding-top:14px;text-align:center}
+.timer-display{font-size:42px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--accent2)}
+.timer-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.timer-hint{color:var(--muted);font-size:13px}
+.plan-head{display:flex;align-items:center;justify-content:space-between}
+.plan-list{margin:12px 0;padding-left:22px}
+.plan-list li{padding:9px 0;border-bottom:1px dashed var(--border)}
+.plan-list .done-name{text-decoration:line-through;color:var(--muted)}
+.plan-item-row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.plan-item-row .sets{color:var(--muted);font-size:14px}
+.plan-item-row .remove{margin-left:auto;border:none;background:none;color:var(--muted)}
+.plan-item-row .remove:hover{color:var(--accent)}
+.plan-note{color:var(--muted);font-size:14px}
+.weekly-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.day-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.day-card .day{color:var(--accent);font-weight:900}
+.day-card .focus{font-weight:800;margin:6px 0}
+.day-card .note{color:var(--muted);font-size:14px}
+.principles ul{margin:10px 0 0;padding-left:20px}
+.footer{border-top:1px solid var(--border);margin-top:50px;padding:26px clamp(16px,4vw,44px);
+  color:var(--muted);font-size:14px;text-align:center}
+.disclaimer{max-width:820px;margin:8px auto 0}
+.modal-backdrop{position:fixed;inset:0;background:rgba(20,14,8,.55);z-index:100;
+  display:grid;place-items:center;padding:16px}
+.modal-backdrop[hidden]{display:none}
+.modal{background:var(--surface);color:var(--text);border-radius:20px;max-width:860px;width:100%;
+  max-height:92vh;overflow:auto;padding:26px;position:relative;box-shadow:var(--shadow)}
+.modal-close{position:absolute;top:14px;right:14px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);border-radius:999px;width:36px;height:36px}
+.modal-head{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.modal-anim{background:#22262b;border:1px solid var(--border);border-radius:16px;text-align:center;padding:10px}
+.modal-anim .hero-anim-cap{color:#b9c0c9}
+
+.modal h3{font-size:26px;padding-right:40px}
+.modal ol{padding-left:20px;margin:8px 0}
+.kv{display:grid;grid-template-columns:92px 1fr;gap:6px 14px;margin:14px 0}
+.kv dt{font-weight:800;color:var(--accent2)}
+.kv dd{margin:0}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .bodymap-wrap,.planner-wrap{grid-template-columns:1fr}
+  .modal-head{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:1fr}
+  .topnav{display:none}
+}
+
+/* 真人形体双帧动图：起始/结束帧交叉淡入 */
+.frame-stack{position:relative;height:264px;overflow:hidden;background:#22262b}
+.frame-stack .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.frame-stack.frames-2 .f1{animation:frameFade2 2.6s ease-in-out infinite}
+.frame-stack.frames-3 .f1{animation:frameFade3a 3.6s ease-in-out infinite}
+.frame-stack.frames-3 .f2{animation:frameFade3b 3.6s ease-in-out infinite}
+.frame-stack.frames-1 .f0{animation:frameHold 4s ease-in-out infinite alternate}
+@keyframes frameFade2{0%,32%{opacity:0}50%,82%{opacity:1}100%{opacity:0}}
+@keyframes frameFade3a{0%,18%{opacity:0}33%,48%{opacity:1}66%,100%{opacity:0}}
+@keyframes frameFade3b{0%,48%{opacity:0}66%,86%{opacity:1}100%{opacity:0}}
+@keyframes frameHold{from{transform:scale(1)}to{transform:scale(1.045)}}
+.hero-frames{height:420px;border-radius:12px}
+.modal-frames{height:380px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){.frame-stack .frame{animation:none!important}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-mark">动</span><span>动起来 · 健身图鉴</span></a>
+  <nav class="topnav">
+    <a href="#exercises">动作库</a>
+    <a href="#muscles">肌肉详解</a>
+    <a href="#bodymap">人体图</a>
+    <a href="#planner">今日计划</a>
+    <a href="#weekly">一周安排</a>
+  </nav>
+  <button id="themeBtn" class="ghost-btn" type="button" aria-label="切换深浅色">◐</button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">免部署 · 纯静态 · 打开就能练</p>
+      <h1>在哪里，就练哪里的动作；<br>练哪里，就看懂哪块肌肉。</h1>
+      <p class="hero-sub">按<strong>场景</strong>（家里 / 健身房 / 办公室 / 户外 / 宿舍 / 旅行）和<strong>部位</strong>（胸 / 背 / 肩 / 手臂 / 腿臀 / 核心 / 全身心肺）双重筛选。每个动作都有真人形体双帧动图、目标肌肉、关节动态、呼吸与常见错误；每块肌肉都有位置、起止点、功能与训练讲解。</p>
+      <div class="hero-stats" id="heroStats"></div>
+      <div class="hero-cta">
+        <a class="btn primary" href="#exercises">开始挑动作</a>
+        <a class="btn" href="#planner">生成今日计划</a>
+      </div>
+    </div>
+    <div class="hero-anim card">
+      <div class="frame-stack frames-2 hero-frames">
+        <img class="frame f0" src="https://cdn.jsdelivr.net/gh/hitmanrepo/open-exercise-illustrations@2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/bodyweight-squat/start.webp" data-fb="https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/bodyweight-squat/start.webp" alt="深蹲起始姿势" decoding="async" onerror="if(this.dataset.fb){this.src=this.dataset.fb;delete this.dataset.fb}">
+        <img class="frame f1" src="https://cdn.jsdelivr.net/gh/hitmanrepo/open-exercise-illustrations@2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/bodyweight-squat/end.webp" data-fb="https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/bodyweight-squat/end.webp" alt="深蹲结束姿势" decoding="async" onerror="if(this.dataset.fb){this.src=this.dataset.fb;delete this.dataset.fb}">
+      </div>
+      <p class="hero-anim-cap">真人形体双帧动图 · 深蹲：髋膝同步屈曲，股四头肌与臀大肌离心刹车、向心站起</p>
+    </div>
+  </section>
+
+  <section id="exercises" class="section">
+    <div class="section-head">
+      <h2>动作库</h2>
+      <p>先选场景，再选部位，也可以直接搜索动作名或肌肉名。点任意卡片看动图大图与完整讲解。</p>
+    </div>
+
+    <div class="filter-block">
+      <span class="filter-label">场景</span>
+      <div class="chip-row" id="sceneChips"></div>
+    </div>
+    <div class="filter-block">
+      <span class="filter-label">部位</span>
+      <div class="chip-row" id="partChips"></div>
+    </div>
+    <div class="filter-row">
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="搜索：俯卧撑 / 背阔肌 / 弹力带…">
+      </label>
+      <label class="select-box">难度
+        <select id="levelSelect">
+          <option value="0">全部</option>
+          <option value="1">入门</option>
+          <option value="2">进阶</option>
+          <option value="3">挑战</option>
+        </select>
+      </label>
+      <label class="check-box"><input type="checkbox" id="favOnly"> 只看收藏 ★</label>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+
+    <div class="grid" id="exerciseGrid"></div>
+    <p class="empty" id="emptyTip" hidden>这个组合下暂时没有动作，换个场景或部位试试。</p>
+  </section>
+
+  <section id="bodymap" class="section">
+    <div class="section-head">
+      <h2>人体肌肉图</h2>
+      <p>点击图上的肌肉区域，右侧会显示它的详细介绍，并可一键筛出练它的动作。</p>
+    </div>
+    <div class="bodymap-wrap">
+      <div class="card bodymap-card">
+        <div class="bodymap-tabs">
+          <button type="button" class="tab active" data-side="front">正面</button>
+          <button type="button" class="tab" data-side="back">背面</button>
+        </div>
+        <svg id="bodySvg" viewBox="0 0 300 560" role="img" aria-label="人体肌肉示意图"></svg>
+        <p class="bodymap-hint">示意图为教学简化版，比例与真实解剖有出入，重点在位置关系。</p>
+      </div>
+      <div class="card muscle-detail" id="muscleDetail"></div>
+    </div>
+  </section>
+
+  <section id="muscles" class="section">
+    <div class="section-head">
+      <h2>肌肉详解</h2>
+      <p>位置、起止点、功能、运动中的动态、怎么练、发力感与注意事项——练之前先认识它。</p>
+    </div>
+    <div class="chip-row" id="musclePartChips"></div>
+    <div class="grid muscle-grid" id="muscleGrid"></div>
+  </section>
+
+  <section id="planner" class="section">
+    <div class="section-head">
+      <h2>今日计划</h2>
+      <p>选场景、部位和时长，一键生成一套能直接开练的计划；也可以在动作卡片上点「＋计划」自己组。计划保存在本机浏览器。</p>
+    </div>
+    <div class="planner-wrap">
+      <div class="card planner-form">
+        <label>场景
+          <select id="planScene"></select>
+        </label>
+        <label>部位
+          <select id="planPart"></select>
+        </label>
+        <label>时长
+          <select id="planMinutes">
+            <option value="10">约 10 分钟</option>
+            <option value="20" selected>约 20 分钟</option>
+            <option value="35">约 35 分钟</option>
+            <option value="50">约 50 分钟</option>
+          </select>
+        </label>
+        <button class="btn primary" id="genPlanBtn" type="button">生成计划</button>
+        <div class="timer-box">
+          <div class="timer-display" id="timerDisplay">01:00</div>
+          <div class="timer-btns">
+            <button class="btn small" type="button" data-timer="30">30 秒</button>
+            <button class="btn small" type="button" data-timer="60">60 秒</button>
+            <button class="btn small" type="button" data-timer="90">90 秒</button>
+            <button class="btn small" type="button" id="timerStop">停止</button>
+          </div>
+          <p class="timer-hint">组间休息计时器，到时震动+提示音（需浏览器允许）。</p>
+        </div>
+      </div>
+      <div class="card plan-list-card">
+        <div class="plan-head">
+          <h3>我的计划 <span id="planCount"></span></h3>
+          <button class="ghost-btn" id="clearPlanBtn" type="button">清空</button>
+        </div>
+        <ol class="plan-list" id="planList"></ol>
+        <p class="empty" id="planEmpty">还没有计划。点「生成计划」，或在动作卡片上点「＋计划」。</p>
+        <p class="plan-note">热身 3–5 分钟（开合跳/原地踏步+关节活动）→ 主训练 → 拉伸放松。同一肌群两次大强度训练至少间隔 48 小时。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="weekly" class="section">
+    <div class="section-head">
+      <h2>一周参考安排</h2>
+      <p>推 / 拉 / 腿的分化思路，新手也可以改成隔天全身循环。关键是规律与渐进，而不是一次练到废。</p>
+    </div>
+    <div class="weekly-grid" id="weeklyGrid"></div>
+    <div class="card principles">
+      <h3>四条基本原则</h3>
+      <ul>
+        <li><strong>渐进超负荷：</strong>当一组能轻松做到次数上限，下次加次数、加组数或加一点重量。</li>
+        <li><strong>动作质量优先：</strong>变形借力等于把负荷转给关节；宁可退阶，也别硬撑。</li>
+        <li><strong>恢复即生长：</strong>肌肉在休息时修复，睡眠与蛋白质（约 1.6 g/kg 体重/天）跟上。</li>
+        <li><strong>疼痛是信号：</strong>肌肉酸胀正常，关节刺痛、麻木、胸闷头晕要立刻停下，必要时就医。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>动起来 · 健身图鉴 — 纯静态站点，托管于 GitHub Pages，无需部署与后端。动作图来自 <a href="https://github.com/hitmanrepo/open-exercise-illustrations" target="_blank" rel="noopener">Open Exercise Illustrations</a>（CC0 公共领域）。</p>
+  <p class="disclaimer">本站内容为一般健身科普，不构成医疗建议。有伤病、心血管疾病或孕期等情况，请先咨询医生或专业教练。动作图为起始/结束双帧示意（Open Exercise Illustrations，CC0 公共领域），请结合文字要点练习。</p>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+/* 动起来 · 健身图鉴 — 数据层（纯静态，无需构建） */
+window.FITNESS_DATA = {
+  scenes: [
+    { id: "all", name: "全部场景", icon: "◎", desc: "所有动作" },
+    { id: "home", name: "家里", icon: "⌂", desc: "无器械 / 哑铃 / 弹力带" },
+    { id: "gym", name: "健身房", icon: "⬢", desc: "器械与自由重量" },
+    { id: "office", name: "办公室", icon: "▦", desc: "碎片时间、低调不扰人" },
+    { id: "outdoor", name: "户外", icon: "☀", desc: "公园、单杠、空地" },
+    { id: "dorm", name: "宿舍小空间", icon: "▣", desc: "一平米也能练" },
+    { id: "travel", name: "旅行酒店", icon: "✈", desc: "一条弹力带走天下" }
+  ],
+  parts: [
+    { id: "all", name: "全部部位" },
+    { id: "chest", name: "胸" },
+    { id: "back", name: "背" },
+    { id: "shoulder", name: "肩" },
+    { id: "arms", name: "手臂" },
+    { id: "legs", name: "腿臀" },
+    { id: "core", name: "核心" },
+    { id: "full", name: "全身 · 心肺" }
+  ],
+  levels: { 1: "入门", 2: "进阶", 3: "挑战" },
+
+  muscles: [
+    { id:"pectoralis", name:"胸大肌", en:"Pectoralis Major", part:"chest", side:"front",
+      where:"胸前最表层的大块扇形肌，分锁骨部（上胸）与胸肋部（中下胸）。",
+      origin:"锁骨内侧半、胸骨与上位肋软骨", insertion:"肱骨大结节嵴",
+      func:"肩关节水平内收、内旋与屈曲——把手臂从身体两侧向胸前合拢、向前推。",
+      dynamics:"推的动作里它在离心阶段被拉长（下放），向心阶段缩短发力。手臂与躯干夹角越小，上胸参与越多；夹角接近 90° 时中下胸与肩前束压力上升。",
+      train:"俯卧撑、卧推、飞鸟、夹胸。想强调上胸就抬高脚或把上半身放斜板上。",
+      feel:"推起时胸前有向中间挤压的发热感，而不是只有肩膀前侧酸。",
+      care:"下放别让上臂远低于躯干平面，肩前侧刺痛说明幅度过大或肘太外展。" },
+    { id:"latissimus", name:"背阔肌", en:"Latissimus Dorsi", part:"back", side:"back",
+      where:"背部面积最大的肌肉，从腋下一直铺到腰骶，像两片翅膀，决定背的宽度。",
+      origin:"下位胸椎、腰椎棘突、髂嵴与下位肋骨", insertion:"肱骨小结节嵴",
+      func:"肩关节伸展、内收与内旋——把高举的手臂向下拉、向后拉。",
+      dynamics:"下拉与划船时，它先在手臂前伸/上举位被拉长，再向心收缩把肘拉向髋部。想象“用肘往裤兜方向拉”，比用手硬拽更能找到它。",
+      train:"引体向上、高位下拉、划船、直臂下压。",
+      feel:"腋下后方到腰侧上方有拉伸与收紧感，肘越贴近身体越明显。",
+      care:"别靠耸肩和腰后仰借力；下拉时胸口迎向把手，而不是把把手拽到肚子。" },
+    { id:"trapezius", name:"斜方肌", en:"Trapezius", part:"back", side:"back",
+      where:"颈后到中背的菱形肌，分上、中、下三束，管肩胛骨的升降与后缩。",
+      origin:"枕骨、颈椎与胸椎棘突", insertion:"锁骨外侧、肩峰与肩胛冈",
+      func:"上束耸肩，中束让肩胛骨后缩（夹背），下束让肩胛骨下沉。",
+      dynamics:"划船、面拉的末端，肩胛骨后缩靠中下束；久坐耸肩时上束长期紧张、 中下束偏弱，是圆肩驼背的常见组合。",
+      train:"划船、面拉、俯身飞鸟、耸肩（只练上束）。",
+      feel:"两片肩胛骨之间发紧，而不是脖子两侧先酸。",
+      care:"练背时先“沉肩再拉”，避免全程耸肩把斜方肌上束练得更紧张。" },
+    { id:"deltoid", name:"三角肌", en:"Deltoid", part:"shoulder", side:"front",
+      where:"包裹肩关节的帽状肌，分前束、中束、后束，决定肩的圆润与宽度。",
+      origin:"锁骨外侧、肩峰、肩胛冈", insertion:"肱骨三角肌粗隆",
+      func:"前束抬臂向前，中束抬臂向侧（外展），后束把手臂向后拉。",
+      dynamics:"侧平举时中束在约 30°–90° 外展区间发力最明显；超过肩高斜方肌上束接管更多。推举三束协同，前束占比最高。",
+      train:"推举（前/中束）、侧平举（中束）、俯身飞鸟/面拉（后束）。",
+      feel:"肩头外侧发热；侧平举时脖子先酸说明重量太大在耸肩。",
+      care:"肩是球窝关节、活动度大稳定性差，重量宁轻勿晃，动作轨迹保持可控。" },
+    { id:"biceps", name:"肱二头肌", en:"Biceps Brachii", part:"arms", side:"front",
+      where:"上臂前侧的双头肌，长头与短头，屈肘时隆起的就是它。",
+      origin:"肩胛骨喙突与盂上结节", insertion:"桡骨粗隆",
+      func:"屈肘、前臂旋后（掌心向上转），并辅助肩屈曲。",
+      dynamics:"弯举时它向心缩短；下放时离心控制决定一半效果。掌心向上的握法刺激最强，锤式握法把负荷分给肱肌与肱桡肌。",
+      train:"哑铃弯举、杠铃弯举、锤式弯举、引体向上（反握）。",
+      feel:"上臂前侧收紧，肘关节不晃、身体不借力摆动。",
+      care:"下放别完全锁死肘又猛然发力，肌腱在拉长位最脆弱。" },
+    { id:"triceps", name:"肱三头肌", en:"Triceps Brachii", part:"arms", side:"back",
+      where:"上臂后侧，占上臂围度约三分之二，分长头、外侧头、内侧头。",
+      origin:"肩胛骨盂下结节、肱骨后侧", insertion:"尺骨鹰嘴",
+      func:"伸肘——把弯曲的手臂伸直；长头还参与肩伸展。",
+      dynamics:"所有推的动作（俯卧撑、卧推、推举）末端锁定时它发力最明显。手臂举过头时，长头被拉长，颈后臂屈伸因此刺激更全面。",
+      train:"窄距俯卧撑、椅子臂屈伸、颈后臂屈伸、绳索下压。",
+      feel:"上臂后侧发紧发热，肘部保持朝向固定方向。",
+      care:"肘尖别外翻乱晃；椅子臂屈伸肩下沉幅度别过深，保护肩前侧。" },
+    { id:"forearm", name:"前臂肌群", en:"Forearm Muscles", part:"arms", side:"front",
+      where:"肘到腕之间二十余块小肌，分屈肌群（掌侧）与伸肌群（背侧），管握力与腕部稳定。",
+      origin:"肱骨内/外上髁及尺桡骨", insertion:"腕骨、掌骨与指骨",
+      func:"屈腕、伸腕、握紧手指，是所有拉类动作的“挂钩”。",
+      dynamics:"划船、硬拉、引体时它以等长收缩维持握持，往往先于背肌疲劳。用助力带可以绕开它，但握力本身也值得单独练。",
+      train:"农夫行走、悬垂、腕弯举、毛巾引体。",
+      feel:"前臂发胀发热、手指想松开，就是它到极限了。",
+      care:"网球肘/高尔夫球肘多与它过劳有关，疼痛时减量并加强伸肌群平衡。" },
+    { id:"rectus", name:"腹直肌", en:"Rectus Abdominis", part:"core", side:"front",
+      where:"腹前壁正中两条纵行肌，腱划把它分成格子，就是常说的“腹肌块”。",
+      origin:"耻骨联合与耻骨嵴", insertion:"剑突与第 5–7 肋软骨",
+      func:"屈曲脊柱（卷腹）、后倾骨盆，并维持腹压稳定躯干。",
+      dynamics:"卷腹时它缩短把肋骨拉向骨盆；平板、死虫时它等长收缩对抗腰椎过伸。显形主要靠体脂，训练决定厚度和力量。",
+      train:"卷腹、悬垂举腿、死虫式、平板支撑。",
+      feel:"腹部正中发紧，而不是脖子与髋屈肌先酸。",
+      care:"卷腹别抱头猛拉脖子；腰痛人群优先练死虫、鸟狗这类抗伸展动作。" },
+    { id:"obliques", name:"腹斜肌", en:"Obliques", part:"core", side:"front",
+      where:"腹壁两侧，腹外斜肌在外、腹内斜肌在内，纤维方向交叉像束腰。",
+      origin:"下位肋骨外侧面", insertion:"腹白线、髂嵴、腹股沟韧带",
+      func:"躯干旋转、侧屈，并与腹直肌一起抗旋转、稳骨盆。",
+      dynamics:"转体动作里一侧向心、一侧离心；侧平板与单侧负重行走时它等长抗侧屈。旋转力量来自髋与胸椎的配合，不是只拧腰。",
+      train:"俄罗斯转体、侧平板、伐木式、单侧农夫行走。",
+      feel:"肋骨下缘到髂嵴之间的侧腹发紧。",
+      care:"负重转体幅度别贪大，腰椎本身旋转幅度很小，转动应来自胸椎。" },
+    { id:"erector", name:"竖脊肌", en:"Erector Spinae", part:"back", side:"back",
+      where:"脊柱两侧纵行的肌束，从骶骨一路到颅骨，是维持直立的“后支柱”。",
+      origin:"骶骨、髂嵴与腰椎棘突", insertion:"肋骨、胸颈椎横突与枕骨",
+      func:"伸展脊柱、维持躯干直立，抗屈曲保护腰椎。",
+      dynamics:"硬拉、深蹲时它以等长收缩把脊柱锁在中立位，真正的伸髋动力来自臀肌与腘绳肌。它耐力好但怕在疲劳时被迫弯腰发力。",
+      train:"罗马尼亚硬拉、超人式、山羊挺身、鸟狗式。",
+      feel:"腰背两侧均匀发紧；若出现尖锐痛感立刻停下检查姿势。",
+      care:"它练的是“稳”不是“弯”——负重时脊柱保持中立，动作发生在髋关节。" },
+    { id:"glutes", name:"臀大肌", en:"Gluteus Maximus", part:"legs", side:"back",
+      where:"人体最大最有力的肌肉之一，构成臀部主体，臀中肌在外上侧管骨盆稳定。",
+      origin:"髂骨外侧、骶骨与尾骨", insertion:"股骨臀肌粗隆与髂胫束",
+      func:"伸髋（站起、登阶、冲刺蹬地）、髋外旋；臀中肌负责髋外展与单腿站立时稳骨盆。",
+      dynamics:"深蹲、硬拉站起的后半程与臀桥顶端它发力最强。久坐会让它“失忆”，动作里腰和大腿前侧代偿，所以练前激活很有用。",
+      train:"臀桥、髋推、罗马尼亚硬拉、弓步、登阶。",
+      feel:"臀部收紧发热，顶端能主动夹紧，而不是腰先酸。",
+      care:"顶端别靠腰过伸凑幅度，肋骨下沉、骨盆微后倾更安全。" },
+    { id:"quads", name:"股四头肌", en:"Quadriceps", part:"legs", side:"front",
+      where:"大腿前侧四块肌（股直肌、股内侧肌、股外侧肌、股中间肌），膝盖上方汇成髌腱。",
+      origin:"髂前下棘与股骨干", insertion:"髌骨并经髌韧带止于胫骨粗隆",
+      func:"伸膝（站起、踢腿、蹬地），股直肌还参与屈髋。",
+      dynamics:"深蹲下蹲时它离心刹车，站起时向心发力；膝盖前移越多、躯干越直立，它参与越多。上下楼梯、跑跳都靠它吸收冲击。",
+      train:"深蹲、弓步、腿举、保加利亚分腿蹲、靠墙静蹲。",
+      feel:"大腿前侧发胀发热，膝盖轨迹与脚尖方向一致。",
+      care:"膝盖内扣是它与臀中肌协调不足的信号，先减重、把膝推向脚尖方向。" },
+    { id:"hamstrings", name:"腘绳肌", en:"Hamstrings", part:"legs", side:"back",
+      where:"大腿后侧三块肌（股二头肌、半腱肌、半膜肌），跨髋与膝两个关节。",
+      origin:"坐骨结节", insertion:"腓骨头与胫骨内侧",
+      func:"伸髋、屈膝；跑步摆腿末期离心刹车，保护膝关节。",
+      dynamics:"罗马尼亚硬拉时它在髋铰链中被拉长再收缩，是典型的“拉长位训练”；冲刺拉伤多发生在它离心负荷最大时，柔韧与力量要一起练。",
+      train:"罗马尼亚硬拉、腿弯举、滑盘腿弯举、北欧挺（进阶）。",
+      feel:"大腿后侧有拉伸与收紧感，而不是只有腰在发力。",
+      care:"拉伸感与疼痛要分清；硬拉下放以髋后移为主导，膝盖只微弯。" },
+    { id:"calves", name:"小腿三头肌", en:"Calves (Gastroc & Soleus)", part:"legs", side:"back",
+      where:"腓肠肌在表层（两头，跨膝关节），比目鱼肌在深层（只跨踝关节）。",
+      origin:"股骨内/外上髁（腓肠肌）、胫腓骨后侧（比目鱼肌）", insertion:"跟腱止于跟骨",
+      func:"跖屈——踮脚、蹬地、跳跃起跳与落地缓冲。",
+      dynamics:"直膝提踵练腓肠肌，屈膝提踵转移到比目鱼肌。走路每一步它都在做离心—向心转换，是下肢的“第二心脏”帮静脉回流。",
+      train:"站姿提踵、坐姿提踵、跳绳、台阶提踵。",
+      feel:"小腿后侧收紧，顶端停顿一秒效果翻倍。",
+      care:"跟腱需要渐进负荷，突然大量跳跃是跟腱炎的常见诱因。" },
+    { id:"hipflexors", name:"髋屈肌群", en:"Hip Flexors", part:"legs", side:"front",
+      where:"髂腰肌为主，连接腰椎与股骨小转子，藏在腹股沟深处。",
+      origin:"腰椎侧面与髂窝", insertion:"股骨小转子",
+      func:"屈髋——抬腿、爬楼、跑步摆腿；也影响骨盆倾斜角度。",
+      dynamics:"久坐让它长期缩短、臀肌被拉长无力，形成骨盆前倾与腰酸的组合。练它要与拉伸、臀肌激活搭配，而不是只练抬腿。",
+      train:"站姿抬腿、悬垂举腿、登阶；配合弓步拉伸放松。",
+      feel:"腹股沟深处发力；卷腹时它抢戏说明腹肌参与不足。",
+      care:"举腿类动作腰离地、骨盆前倾时，先退阶到死虫式打基础。" },
+    { id:"serratus", name:"前锯肌", en:"Serratus Anterior", part:"chest", side:"front",
+      where:"肋骨侧面、腋下前方的锯齿状肌，把肩胛骨贴在胸廓上。",
+      origin:"第 1–8 肋骨外侧面", insertion:"肩胛骨内侧缘前面",
+      func:"肩胛骨前伸与上回旋，是推的动作里肩胛稳定的关键，也管手臂上举。",
+      dynamics:"俯卧撑顶端多推一下“把背推圆”，就是它在发力。它无力时肩胛骨内侧缘翘起（翼状肩胛），推举也容易卡。",
+      train:"俯卧撑 plus、靠墙滑臂、熊爬、哑铃上拉。",
+      feel:"腋下前侧肋骨处发紧，肩胛骨贴着背滑动。",
+      care:"只练胸不练它，肩胛稳定跟不上，肩前侧容易代偿疼痛。" }
+  ],
+
+  exercises: [
+    /* —— 胸 —— */
+    { id:"pushup", name:"标准俯卧撑", en:"Push-Up", scenes:["home","dorm","outdoor","travel"], part:"chest", level:1, equip:"无器械", pattern:"pushup", img:"push-up",
+      primary:["pectoralis"], secondary:["triceps","deltoid","serratus","rectus"], sets:"3–4 组 × 8–15 次",
+      steps:["双手略宽于肩撑地，身体从头到脚跟成一条直线，臀腹收紧。","屈肘下放，肘与躯干约 45°，胸口接近地面但不塌腰。","掌根推地站起，顶端肩胛骨向两侧打开、多推一下。"],
+      dynamics:"肩水平内收 + 肘伸展；下放时胸大肌离心拉长，推起向心收缩，前锯肌在顶端完成肩胛前伸。",
+      breath:"下放吸气，推起呼气。", mistakes:"塌腰撅臀、肘外展 90°、只点头不降胸。",
+      easier:"跪姿或手撑高处（上斜俯卧撑）。", harder:"脚抬高、慢速离心 3 秒、背包负重。" },
+    { id:"incline-pushup", name:"上斜俯卧撑（桌面/墙面）", en:"Incline Push-Up", scenes:["home","office","dorm","travel"], part:"chest", level:1, equip:"桌子/墙面", pattern:"pushup", img:"incline-push-up",
+      primary:["pectoralis"], secondary:["triceps","deltoid"], sets:"3 组 × 12–20 次",
+      steps:["双手撑在桌沿或墙面，身体斜直，脚后退到有挑战的角度。","屈肘让胸口靠近支撑面，肘约 45°。","推起回到起始位，全程身体成直线。"],
+      dynamics:"与标准俯卧撑相同关节动作，支撑面越高、自重负荷越小，是俯卧撑的入门台阶。",
+      breath:"下放吸气，推起呼气。", mistakes:"只弯腰不屈肘、耸肩。",
+      easier:"撑墙、角度更直立。", harder:"降低支撑高度，逐步过渡到地面。" },
+    { id:"db-bench", name:"哑铃卧推", en:"Dumbbell Bench Press", scenes:["gym","home"], part:"chest", level:2, equip:"哑铃 + 卧推凳", pattern:"bench", img:"dumbbell-chest-press",
+      primary:["pectoralis"], secondary:["triceps","deltoid"], sets:"4 组 × 8–12 次",
+      steps:["仰卧凳上，肩胛骨后缩下沉贴紧凳面，双脚踩实。","哑铃在胸口两侧下放至上臂约与地面平行。","向上推起并微微内收，顶端不相撞。"],
+      dynamics:"肩水平内收 + 肘伸展；哑铃轨迹自由，两侧独立发力，对肩胛稳定要求高于杠铃。",
+      breath:"下放吸气，推起呼气。", mistakes:"哑铃下放太低拉扯肩前侧、臀部离凳借力。",
+      easier:"减轻重量、地板卧推限制幅度。", harder:"上斜凳强调上胸、暂停推。" },
+    { id:"db-fly", name:"哑铃飞鸟", en:"Dumbbell Fly", scenes:["gym","home"], part:"chest", level:2, equip:"哑铃 + 卧推凳", pattern:"fly", img:"dumbbell-fly",
+      primary:["pectoralis"], secondary:["deltoid"], sets:"3 组 × 10–15 次",
+      steps:["仰卧，双臂上举掌心相对，肘微弯并锁定角度。","像抱大树一样向两侧打开，下放到胸有拉伸感。","用胸把哑铃“合”回来，肘角全程不变。"],
+      dynamics:"纯肩水平内收，肘几乎不参与；胸大肌在拉长位负荷大，重量宜轻、幅度宜控。",
+      breath:"打开吸气，合拢呼气。", mistakes:"变成卧推（肘屈伸太多）、下放过深。",
+      easier:"弹力带夹胸。", harder:"绳索飞鸟保持全程张力。" },
+    { id:"dips", name:"双杠臂屈伸", en:"Parallel Bar Dips", scenes:["gym","outdoor"], part:"chest", level:3, equip:"双杠", pattern:"dip", img:"dips",
+      primary:["pectoralis","triceps"], secondary:["deltoid"], sets:"4 组 × 6–12 次",
+      steps:["双手撑杠身体悬空，躯干微前倾练胸、直立练三头。","屈肘下放到上臂约平行地面，肩不耸。","推起锁定，顶端沉肩。"],
+      dynamics:"肩伸展 + 肘伸展的复合推；前倾加大胸大肌拉长幅度，直立则三头主导。",
+      breath:"下放吸气，推起呼气。", mistakes:"下放过深肩前痛、身体大幅摆动借力。",
+      easier:"弹力带辅助、椅子臂屈伸。", harder:"负重腰带、慢速离心。" },
+    { id:"band-fly", name:"弹力带夹胸", en:"Band Chest Fly", scenes:["home","travel","dorm"], part:"chest", level:1, equip:"弹力带", pattern:"fly", img:"band-chest-press",
+      primary:["pectoralis"], secondary:["deltoid","serratus"], sets:"3 组 × 12–18 次",
+      steps:["弹力带固定在身后与胸同高，双手各握一端向前站。","肘微弯，双臂向胸前合拢，像抱住一棵大树。","缓慢回到起始位，保持张力不松懈。"],
+      dynamics:"肩水平内收；弹力带越拉越紧，顶端挤压感最强，与飞鸟的负荷曲线正好互补。",
+      breath:"合拢呼气，打开吸气。", mistakes:"耸肩、身体前倾借力、回程太快。",
+      easier:"站得离固定点近一点。", harder:"单臂夹胸加抗旋转。" },
+
+    /* —— 背 —— */
+    { id:"pullup", name:"引体向上", en:"Pull-Up", scenes:["gym","outdoor"], part:"back", level:3, equip:"单杠", pattern:"pullup", img:"pull-up",
+      primary:["latissimus"], secondary:["biceps","trapezius","forearm"], sets:"4 组 × 4–10 次",
+      steps:["正握略宽于肩悬垂，先沉肩让身体上提一小段。","想象肘往裤兜方向拉，下巴过杠。","缓慢下放到手臂伸直但肩不完全松懈。"],
+      dynamics:"肩内收/伸展 + 肘屈曲；背阔肌从完全拉长位启动，是上肢拉力的标杆动作。",
+      breath:"上拉呼气，下放吸气。", mistakes:"踢腿摆动借力、只做半程、耸肩启动。",
+      easier:"弹力带辅助、离心慢放、澳式引体（低杠划船）。", harder:"负重、宽握、胸触杠。" },
+    { id:"lat-pulldown", name:"高位下拉", en:"Lat Pulldown", scenes:["gym"], part:"back", level:1, equip:"下拉器械", pattern:"pulldown", img:"lat-pulldown",
+      primary:["latissimus"], secondary:["biceps","trapezius"], sets:"4 组 × 10–14 次",
+      steps:["坐稳大腿压紧垫子，正握宽于肩。","沉肩启动，把横杆拉到上胸，胸口迎向杆。","控制回放至手臂伸直，背阔肌充分拉伸。"],
+      dynamics:"与引体同轨迹但负荷可调；末端肩胛下沉+后缩由斜方肌中下束完成。",
+      breath:"下拉呼气，回放吸气。", mistakes:"身体大幅后仰把杆拉到肚子、耸肩。",
+      easier:"减轻重量、对握把手。", harder:"单臂下拉、暂停收缩 1 秒。" },
+    { id:"band-row", name:"弹力带划船", en:"Band Row", scenes:["home","travel","dorm","office"], part:"back", level:1, equip:"弹力带", pattern:"row", img:"band-row",
+      primary:["latissimus","trapezius"], secondary:["biceps","deltoid"], sets:"3–4 组 × 12–18 次",
+      steps:["弹力带固定在前方与腰同高（或脚踩带子），双手握住。","沉肩，肘贴身体向后拉，手拉到肋骨两侧。","肩胛骨夹紧停 1 秒，缓慢前送回位。"],
+      dynamics:"肩伸展 + 肘屈曲 + 肩胛后缩；久坐人群的解药动作，直接对抗圆肩。",
+      breath:"后拉呼气，前送吸气。", mistakes:"用腰后仰借力、耸肩、只用手臂拉。",
+      easier:"站近一点减小张力。", harder:"单臂划船、顶端停顿 2 秒。" },
+    { id:"db-row", name:"哑铃单臂划船", en:"One-Arm Dumbbell Row", scenes:["gym","home"], part:"back", level:2, equip:"哑铃 + 凳/椅", pattern:"row", img:"dumbbell-row",
+      primary:["latissimus"], secondary:["trapezius","biceps","obliques"], sets:"4 组 × 每侧 8–12 次",
+      steps:["一手一膝撑凳，背部平直，另一手垂握哑铃。","肘贴身向髋部方向拉起，想象肘去碰天花板。","缓慢下放至手臂伸直、背阔肌拉伸。"],
+      dynamics:"单侧肩伸展，腹斜肌等长抗旋转；拉向髋部比拉向胸口更偏背阔肌。",
+      breath:"拉起呼气，下放吸气。", mistakes:"扭转躯干借力、耸肩、背部弓起。",
+      easier:"双手俯身划船更稳定。", harder:"暂停划船、加大重量。" },
+    { id:"superman", name:"超人式", en:"Superman Hold", scenes:["home","dorm","travel"], part:"back", level:1, equip:"无器械", pattern:"superman", img:"superman",
+      primary:["erector","glutes"], secondary:["trapezius","hamstrings"], sets:"3 组 × 10–15 次（或保持 20–30 秒）",
+      steps:["俯卧，手臂向前伸直，额头朝下。","同时抬起手臂、胸口与双腿，臀部收紧。","顶端停 1–2 秒，缓慢落下。"],
+      dynamics:"脊柱伸展 + 髋伸展等长/向心混合；练竖脊肌耐力，幅度小而稳。",
+      breath:"抬起呼气，落下吸气，不憋气。", mistakes:"抬头过高挤压颈椎、猛然弹起。",
+      easier:"只抬上半身或只抬腿（交替）。", harder:"手脚交替游泳式、负重小哑铃。" },
+
+    /* —— 肩 —— */
+    { id:"db-press", name:"哑铃推举", en:"Dumbbell Shoulder Press", scenes:["gym","home"], part:"shoulder", level:2, equip:"哑铃", pattern:"press", img:"dumbbell-shoulder-press",
+      primary:["deltoid"], secondary:["triceps","trapezius"], sets:"4 组 × 8–12 次",
+      steps:["站姿或坐姿，哑铃在耳侧高度，掌心向前，核心收紧。","向上推起至手臂伸直但不锁死，哑铃在头顶上方。","控制下放到耳侧，肘略在身体前方。"],
+      dynamics:"肩屈曲/外展 + 肘伸展；站姿还要核心抗伸展，臀腹收紧防腰过伸。",
+      breath:"推起呼气，下放吸气。", mistakes:"腰大幅后仰借力、耸肩、哑铃相撞。",
+      easier:"坐姿靠背、单臂推举。", harder:"站姿杠铃推举、推举+深蹲复合。" },
+    { id:"lateral-raise", name:"哑铃侧平举", en:"Lateral Raise", scenes:["gym","home","dorm"], part:"shoulder", level:1, equip:"轻哑铃/水瓶", pattern:"raise", img:"lateral-raises",
+      primary:["deltoid"], secondary:["trapezius"], sets:"3–4 组 × 12–18 次",
+      steps:["双手持轻哑铃垂于体侧，肘微弯，躯干微前倾。","像倒水一样向两侧抬起至与肩同高，小指略朝上。","缓慢下放，不让哑铃在底部完全卸力。"],
+      dynamics:"肩外展，中束在 30°–90° 区间主导；力臂长，重量必须轻，晃动即失效。",
+      breath:"抬起呼气，下放吸气。", mistakes:"重量太大致耸肩摆动、抬过肩高。",
+      easier:"弹力带侧平举、单臂扶墙。", harder:"慢速离心、顶端停顿。" },
+    { id:"rear-fly", name:"俯身飞鸟", en:"Bent-Over Rear Delt Fly", scenes:["gym","home"], part:"shoulder", level:2, equip:"轻哑铃/弹力带", pattern:"fly", img:"rear-delt-fly",
+      primary:["deltoid"], secondary:["trapezius"], sets:"3 组 × 12–16 次",
+      steps:["髋铰链俯身约 45°，背平直，双臂下垂掌心相对。","肘微弯向两侧打开，像翅膀展开，肩胛骨微夹。","缓慢合拢回位。"],
+      dynamics:"肩水平外展，后束与斜方肌中束协同；是平衡推类训练、改善圆肩的关键。",
+      breath:"打开呼气，合拢吸气。", mistakes:"用腰弹起借力、重量太大致变成划船。",
+      easier:"胸靠斜凳俯身飞鸟。", harder:"面拉（绳索/弹力带）加外旋。" },
+    { id:"pike-pushup", name:"派克俯卧撑", en:"Pike Push-Up", scenes:["home","dorm","travel","outdoor"], part:"shoulder", level:2, equip:"无器械", pattern:"pike", img:"pike-push-up",
+      primary:["deltoid"], secondary:["triceps","trapezius"], sets:"3–4 组 × 6–12 次",
+      steps:["下犬式姿势：臀部高抬，身体成倒 V，手脚撑地。","屈肘让头顶向地面方向下降，肘向后收。","推起回到倒 V，臀部始终高抬。"],
+      dynamics:"把俯卧撑的负荷从胸转移到三角肌前/中束，是倒立撑的进阶台阶。",
+      breath:"下降吸气，推起呼气。", mistakes:"臀部掉下来变回普通俯卧撑、头撞地。",
+      easier:"减小臀部抬高幅度。", harder:"脚踩椅子抬高、靠墙倒立撑离心。" },
+    { id:"face-pull", name:"弹力带面拉", en:"Band Face Pull", scenes:["home","gym","travel","office"], part:"shoulder", level:1, equip:"弹力带", pattern:"row", img:"face-pulls",
+      primary:["deltoid","trapezius"], secondary:["forearm"], sets:"3 组 × 14–20 次",
+      steps:["弹力带固定在脸部高度，双手握住后退拉紧。","肘向两侧打开，把带子拉向额头两侧。","顶端肩胛后缩+手臂外旋，停 1 秒回放。"],
+      dynamics:"肩水平外展 + 外旋，专练后束与肩袖肌群，长期伏案者的肩部保险。",
+      breath:"后拉呼气，回放吸气。", mistakes:"拉向胸口变成划船、耸肩、腰后仰。",
+      easier:"站近减小张力。", harder:"绳索面拉、单臂面拉。" },
+
+    /* —— 手臂 —— */
+    { id:"db-curl", name:"哑铃弯举", en:"Dumbbell Curl", scenes:["gym","home","dorm"], part:"arms", level:1, equip:"哑铃/水瓶", pattern:"curl", img:"biceps-curl",
+      primary:["biceps"], secondary:["forearm"], sets:"3–4 组 × 10–14 次",
+      steps:["站立双手垂握哑铃，掌心向前，肘贴身体两侧。","屈肘举起哑铃至肩前，肘位置不动。","缓慢下放至手臂伸直，控制离心。"],
+      dynamics:"肘屈曲 + 前臂旋后；下放阶段离心负荷决定肌纤维微损伤与生长信号。",
+      breath:"举起呼气，下放吸气。", mistakes:"身体摆动借力、肘前移变成前平举。",
+      easier:"弹力带弯举、坐姿弯举。", harder:"上斜凳弯举（拉长位）、21 响礼炮。" },
+    { id:"hammer-curl", name:"锤式弯举", en:"Hammer Curl", scenes:["gym","home"], part:"arms", level:1, equip:"哑铃", pattern:"curl", img:"hammer-curls",
+      primary:["biceps","forearm"], secondary:[], sets:"3 组 × 10–14 次",
+      steps:["双手对握（掌心相对）垂于体侧。","保持对握屈肘举起，像抡锤子。","缓慢下放，肘贴身不晃。"],
+      dynamics:"中立握把负荷分给肱肌与肱桡肌，让手臂侧面更厚、握力更强。",
+      breath:"举起呼气，下放吸气。", mistakes:"手腕弯折、借力摆动。",
+      easier:"交替单臂做。", harder:"绳索锤式、跨身体弯举。" },
+    { id:"chair-dip", name:"椅子臂屈伸", en:"Chair Dip", scenes:["home","office","dorm","travel"], part:"arms", level:1, equip:"椅子/床沿", pattern:"dip", img:"bench-dip",
+      primary:["triceps"], secondary:["deltoid","pectoralis"], sets:"3 组 × 10–16 次",
+      steps:["双手撑椅沿，手指朝前，臀部悬空贴近椅子，腿伸直或屈膝。","屈肘下放至上臂约平行地面，背贴椅子滑下。","推起锁定，肩保持下沉。"],
+      dynamics:"肘伸展主导；腿越伸直负荷越大，肩下沉幅度控制在舒适区保护肩前侧。",
+      breath:"下放吸气，推起呼气。", mistakes:"臀部远离椅子、耸肩、下放过深。",
+      easier:"屈膝脚踩近、减小幅度。", harder:"脚抬高、大腿上负重。" },
+    { id:"diamond-pushup", name:"窄距俯卧撑", en:"Diamond Push-Up", scenes:["home","dorm","outdoor","travel"], part:"arms", level:2, equip:"无器械", pattern:"pushup", img:"diamond-push-up",
+      primary:["triceps"], secondary:["pectoralis","deltoid"], sets:"3 组 × 8–14 次",
+      steps:["双手在胸下靠拢，拇指食指围成菱形。","身体成直线屈肘下放，肘贴身体向后。","推起锁定，感受上臂后侧发力。"],
+      dynamics:"手位变窄把负荷从胸转移到肱三头肌，肘屈曲幅度更大。",
+      breath:"下放吸气，推起呼气。", mistakes:"手腕不适还硬撑（可改拳撑）、塌腰。",
+      easier:"跪姿窄距、手距稍放宽。", harder:"脚抬高、慢速离心。" },
+    { id:"overhead-ext", name:"颈后哑铃臂屈伸", en:"Overhead Extension", scenes:["gym","home"], part:"arms", level:2, equip:"哑铃", pattern:"press", img:"overhead-triceps-extension",
+      primary:["triceps"], secondary:["deltoid"], sets:"3 组 × 10–14 次",
+      steps:["双手托一只哑铃举过头顶，肘贴近耳朵。","屈肘把哑铃下放到颈后，肘尖朝前不外翻。","伸肘推回头顶，核心收紧防腰过伸。"],
+      dynamics:"手臂过头让三头肌长头充分拉长，补齐下压类动作练不到的角度。",
+      breath:"下放吸气，推起呼气。", mistakes:"肘外翻、腰后仰、重量太大致肩不适。",
+      easier:"弹力带颈后伸展、单臂做。", harder:"绳索过头伸展保持张力。" },
+
+    /* —— 腿臀 —— */
+    { id:"squat", name:"徒手深蹲", en:"Bodyweight Squat", scenes:["home","dorm","outdoor","travel","office"], part:"legs", level:1, equip:"无器械", pattern:"squat", img:"bodyweight-squat",
+      primary:["quads","glutes"], secondary:["hamstrings","erector","calves"], sets:"3–4 组 × 12–20 次",
+      steps:["双脚与肩同宽，脚尖微外八，手臂前伸平衡。","臀部向后向下坐，膝盖朝脚尖方向打开，胸口挺起。","脚跟发力站起，顶端臀部夹紧。"],
+      dynamics:"髋屈曲+膝屈曲下蹲（股四头与臀肌离心刹车），站起时伸髋伸膝向心发力；深度以脚跟不离地、腰不卷为准。",
+      breath:"下蹲吸气，站起呼气。", mistakes:"膝盖内扣、脚跟离地、弓腰下蹲。",
+      easier:"坐椅子深蹲、减小深度。", harder:"高脚杯深蹲负重、跳跃深蹲、单腿深蹲。" },
+    { id:"lunge", name:"弓步蹲", en:"Lunge", scenes:["home","outdoor","dorm","travel"], part:"legs", level:1, equip:"无器械/哑铃", pattern:"lunge", img:"dumbbell-lunge",
+      primary:["quads","glutes"], secondary:["hamstrings","calves"], sets:"3 组 × 每侧 8–12 次",
+      steps:["向前迈一大步，前脚掌踩实，后脚跟抬起。","垂直下蹲，前膝朝脚尖，后膝接近地面。","前脚发力蹬回起始位，换侧或交替。"],
+      dynamics:"单侧主导的伸髋伸膝，臀中肌负责骨盆稳定；步幅大偏臀、步幅小偏股四头。",
+      breath:"下蹲吸气，站起呼气。", mistakes:"前膝内扣、躯干前扑、步幅太小站不稳。",
+      easier:"扶墙原地分腿蹲。", harder:"哑铃弓步行走、后脚抬高保加利亚蹲。" },
+    { id:"glute-bridge", name:"臀桥", en:"Glute Bridge", scenes:["home","dorm","travel"], part:"legs", level:1, equip:"无器械", pattern:"bridge", img:"glute-bridge",
+      primary:["glutes"], secondary:["hamstrings","erector"], sets:"3–4 组 × 12–18 次",
+      steps:["仰卧屈膝，双脚踩地与髋同宽，手臂放体侧。","脚跟发力抬臀至肩-髋-膝成直线，顶端夹臀 1 秒。","缓慢落下，臀部轻触地面再起。"],
+      dynamics:"伸髋主导，膝屈曲让腘绳肌缩短、臀大肌成为主角；久坐唤醒臀肌的第一课。",
+      breath:"抬起呼气，落下吸气。", mistakes:"腰过伸凑高度、膝盖外翻/内扣。",
+      easier:"减小幅度、双脚踩近。", harder:"单腿臀桥、肩靠沙发髋推负重。" },
+    { id:"rdl", name:"哑铃罗马尼亚硬拉", en:"Romanian Deadlift", scenes:["gym","home"], part:"legs", level:2, equip:"哑铃", pattern:"hinge", img:"dumbbell-romanian-deadlift",
+      primary:["hamstrings","glutes"], secondary:["erector","forearm"], sets:"4 组 × 8–12 次",
+      steps:["双手持哑铃垂于大腿前，膝微弯，肩胛后缩。","臀部向后推，哑铃贴腿滑下，背保持平直。","大腿后侧拉伸感明显时，夹臀站起。"],
+      dynamics:"髋铰链：腘绳肌与臀肌在拉长位离心再向心，竖脊肌等长锁住脊柱中立。",
+      breath:"下放吸气并绷紧核心，站起呼气。", mistakes:"弯腰够地、膝盖弯成深蹲、哑铃离腿太远。",
+      easier:"徒手髋铰链贴墙练习。", harder:"杠铃硬拉、单腿罗马尼亚硬拉。" },
+    { id:"bulgarian", name:"保加利亚分腿蹲", en:"Bulgarian Split Squat", scenes:["gym","home","dorm"], part:"legs", level:3, equip:"椅子/凳 + 哑铃", pattern:"lunge", img:"bulgarian-split-squat",
+      primary:["quads","glutes"], secondary:["hamstrings","calves"], sets:"3 组 × 每侧 6–10 次",
+      steps:["后脚背搭椅子，前脚向前迈到下蹲时小腿近垂直。","垂直下蹲至前大腿约平行地面，躯干微前倾。","前脚全掌发力站起。"],
+      dynamics:"单腿负荷接近深蹲两倍，臀中肌与核心抗旋转全程在线，左右失衡无处藏。",
+      breath:"下蹲吸气，站起呼气。", mistakes:"前脚太近膝压过大、身体左右晃。",
+      easier:"扶墙徒手、减小深度。", harder:"双手哑铃、顶端暂停。" },
+    { id:"calf-raise", name:"站姿提踵", en:"Calf Raise", scenes:["home","office","dorm","travel","gym"], part:"legs", level:1, equip:"台阶/平地", pattern:"calf", img:"calf-raises",
+      primary:["calves"], secondary:[], sets:"4 组 × 12–20 次",
+      steps:["前脚掌踩台阶边缘，脚跟悬空，手扶墙平衡。","踮到最高点停 1 秒，感受小腿收紧。","缓慢下放到脚跟低于台阶面，拉伸小腿。"],
+      dynamics:"踝跖屈；直膝偏腓肠肌，屈膝偏比目鱼肌，全幅度+停顿比快速弹跳有效得多。",
+      breath:"踮起呼气，下放吸气。", mistakes:"快速弹跳借跟腱弹性、幅度太小。",
+      easier:"平地双脚提踵。", harder:"单腿提踵、手持哑铃。" },
+    { id:"wall-sit", name:"靠墙静蹲", en:"Wall Sit", scenes:["office","home","dorm"], part:"legs", level:1, equip:"一面墙", pattern:"squat", img:"wall-sit",
+      primary:["quads"], secondary:["glutes","calves"], sets:"3 组 × 30–60 秒",
+      steps:["背靠墙，双脚向前迈出与肩同宽。","沿墙下滑至大腿约平行地面，膝盖朝脚尖。","保持呼吸，时间到沿墙滑起。"],
+      dynamics:"股四头肌等长收缩，关节不动但代谢压力拉满；办公室低调练腿的经典。",
+      breath:"全程均匀呼吸，不憋气。", mistakes:"膝盖内扣、手撑大腿卸力。",
+      easier:"蹲得浅一点。", harder:"单腿靠墙、抱重物。" },
+    { id:"chair-squat", name:"椅子深蹲（办公室）", en:"Chair Squat", scenes:["office","home"], part:"legs", level:1, equip:"椅子", pattern:"squat", img:"box-squat",
+      primary:["quads","glutes"], secondary:["hamstrings"], sets:"3 组 × 12–15 次",
+      steps:["站在椅子前，双脚与肩同宽。","臀部后坐轻触椅面（不坐实卸力）。","脚跟发力立刻站起，顶端夹臀。"],
+      dynamics:"深蹲的受控版本，椅面给深度参照，适合久坐间隙激活下肢循环。",
+      breath:"下坐吸气，站起呼气。", mistakes:"坐实休息、膝盖内扣。",
+      easier:"手扶桌沿辅助。", harder:"单腿椅子深蹲、抱水瓶负重。" },
+
+    /* —— 核心 —— */
+    { id:"plank", name:"平板支撑", en:"Plank", scenes:["home","dorm","travel","office"], part:"core", level:1, equip:"无器械", pattern:"plank", img:"plank",
+      primary:["rectus","obliques"], secondary:["serratus","glutes","deltoid"], sets:"3 组 × 30–60 秒",
+      steps:["前臂撑地，肘在肩正下方，身体成一条直线。","臀腹收紧，骨盆微后倾，像把肚脐拉向脊柱。","保持呼吸，塌腰或撅臀就结束这一组。"],
+      dynamics:"抗伸展等长收缩：腹肌对抗重力把腰拉弯的力矩，练的是“稳”而非“弯”。",
+      breath:"均匀呼吸，每次呼气再收紧一点。", mistakes:"塌腰、撅臀、憋气、耸肩。",
+      easier:"跪姿平板、手撑高处。", harder:"交替抬手/抬脚、负重平板。" },
+    { id:"dead-bug", name:"死虫式", en:"Dead Bug", scenes:["home","dorm","travel"], part:"core", level:1, equip:"无器械", pattern:"deadbug", img:"dead-bug",
+      primary:["rectus"], secondary:["obliques","hipflexors"], sets:"3 组 × 每侧 8–10 次",
+      steps:["仰卧，手臂上举，髋膝各屈 90°，腰贴地。","呼气同时伸出对侧手脚，腰始终不离地。","吸气收回，换另一侧，动作放慢。"],
+      dynamics:"抗伸展+抗旋转，教核心在四肢活动时锁住骨盆，腰痛人群的友好入门。",
+      breath:"伸出呼气，收回吸气。", mistakes:"腰拱起离地、动作太快靠惯性。",
+      easier:"只伸腿或只伸手。", harder:"手持小哑铃、弹力带抗阻。" },
+    { id:"crunch", name:"卷腹", en:"Crunch", scenes:["home","dorm","gym"], part:"core", level:1, equip:"无器械", pattern:"crunch", img:"crunches",
+      primary:["rectus"], secondary:["obliques"], sets:"3 组 × 12–18 次",
+      steps:["仰卧屈膝，双手轻扶耳侧或交叉胸前。","呼气卷起肩胛骨离地，想象肋骨靠向骨盆。","缓慢落下，头不完全放松触地。"],
+      dynamics:"脊柱屈曲，腹直肌向心缩短；幅度小但专注，髋屈肌参与少于仰卧起坐。",
+      breath:"卷起呼气，落下吸气。", mistakes:"抱头拉脖子、用惯性弹起。",
+      easier:"减小幅度、双手前伸。", harder:"负重卷腹、绳索卷腹。" },
+    { id:"russian-twist", name:"俄罗斯转体", en:"Russian Twist", scenes:["home","gym","dorm"], part:"core", level:2, equip:"哑铃/水瓶（可选）", pattern:"twist", img:"russian-twists",
+      primary:["obliques"], secondary:["rectus","hipflexors"], sets:"3 组 × 每侧 10–14 次",
+      steps:["坐姿屈膝，躯干后倾约 45°，双手合握于胸前。","转动躯干把手带向身体一侧，眼睛跟随手走。","控制转到另一侧，骨盆保持稳定。"],
+      dynamics:"躯干旋转由腹斜肌驱动，转动来自胸椎而非腰椎硬拧。",
+      breath:"转动时呼气，节奏均匀。", mistakes:"只摆手臂不转躯干、弓背塌腰。",
+      easier:"脚踩地、徒手。", harder:"双脚离地、抱哑铃。" },
+    { id:"bird-dog", name:"鸟狗式", en:"Bird Dog", scenes:["home","office","travel","dorm"], part:"core", level:1, equip:"无器械", pattern:"plank", img:"bird-dog",
+      primary:["erector","glutes"], secondary:["rectus","obliques"], sets:"3 组 × 每侧 8–10 次",
+      steps:["四点跪姿，手在肩下、膝在髋下，背平直。","同时伸出对侧手脚至与身体同高，骨盆不翻。","停 2 秒收回，换侧。"],
+      dynamics:"抗旋转+抗伸展，竖脊肌与臀肌协同稳脊柱，康复与日常保养都常用。",
+      breath:"伸出呼气，收回吸气。", mistakes:"塌腰抬腿过高、身体左右摇晃。",
+      easier:"只伸手或只伸腿。", harder:"手脚画小圈、负重腕带。" },
+    { id:"mountain-climber", name:"登山跑", en:"Mountain Climber", scenes:["home","outdoor","dorm"], part:"core", level:2, equip:"无器械", pattern:"climber", img:"mountain-climbers",
+      primary:["rectus","hipflexors"], secondary:["deltoid","quads"], sets:"3 组 × 30–45 秒",
+      steps:["俯卧撑姿势，身体成直线，手在肩正下方。","交替快速提膝向胸口，像原地爬山。","臀部不上下弹跳，节奏可控。"],
+      dynamics:"核心抗伸展的同时髋屈肌快速交替，心肺与核心一起练。",
+      breath:"保持节奏呼吸，不憋气。", mistakes:"撅臀、塌腰、手腕压力过大。",
+      easier:"放慢速度、手撑高处。", harder:"交叉提膝（练腹斜肌）、加速冲刺。" },
+
+    /* —— 全身 · 心肺 —— */
+    { id:"jumping-jack", name:"开合跳", en:"Jumping Jack", scenes:["home","outdoor","dorm"], part:"full", level:1, equip:"无器械", pattern:"jack", img:"jumping-jacks",
+      primary:["calves","deltoid"], secondary:["quads","glutes"], sets:"3 组 × 40–60 秒",
+      steps:["站立双脚并拢，手臂垂于体侧。","跳起双脚打开、手臂上举过头相击。","跳回起始位，落地轻盈前脚掌先着地。"],
+      dynamics:"全身协调+心肺热身经典；落地时小腿与股四头离心缓冲，膝盖朝脚尖。",
+      breath:"保持节奏呼吸。", mistakes:"落地脚跟重砸、膝盖内扣。",
+      easier:"踏步开合（不跳）。", harder:"深蹲开合跳、负重腕带。" },
+    { id:"burpee", name:"波比跳", en:"Burpee", scenes:["home","outdoor","gym"], part:"full", level:3, equip:"无器械", pattern:"burpee", img:"burpees",
+      primary:["quads","pectoralis"], secondary:["glutes","rectus","calves"], sets:"4 组 × 8–12 次",
+      steps:["站立下蹲双手撑地，双脚后跳成俯卧撑姿势。","做一次俯卧撑（可省略），双脚跳回手边。","爆发跳起双手过头，落地缓冲接下一次。"],
+      dynamics:"深蹲+平板+俯卧撑+跳跃的全身复合，心肺负荷极高，动作质量优先于速度。",
+      breath:"跳起呼气，落地吸气。", mistakes:"塌腰做俯卧撑、落地膝内扣、硬撑到动作变形。",
+      easier:"去掉俯卧撑与跳跃，分步走。", harder:"跳箱波比、负重背心。" },
+    { id:"high-knees", name:"高抬腿跑", en:"High Knees", scenes:["home","outdoor","dorm"], part:"full", level:2, equip:"无器械", pattern:"climber", img:"high-knees",
+      primary:["hipflexors","quads"], secondary:["calves","rectus"], sets:"3 组 × 30–45 秒",
+      steps:["原地快速交替抬膝至髋高，手臂配合摆动。","前脚掌落地，躯干挺直不后仰。","节奏稳定，落地轻快。"],
+      dynamics:"髋屈肌爆发+小腿弹性，心肺与跑步专项力量兼备。",
+      breath:"两步一呼、两步一吸。", mistakes:"身体后仰、脚跟砸地、抬膝高度越来越低还硬撑。",
+      easier:"原地踏步抬膝。", harder:"冲刺节奏、弹力带抗阻。" },
+    { id:"bear-crawl", name:"熊爬", en:"Bear Crawl", scenes:["home","outdoor","gym"], part:"full", level:2, equip:"无器械", pattern:"climber", img:"bear-crawl",
+      primary:["rectus","deltoid"], secondary:["quads","serratus"], sets:"3 组 × 20–30 秒",
+      steps:["四点支撑，膝盖离地约 5 厘米，背平直。","对侧手脚同时小步前进，骨盆不左右晃。","前进数步再后退，全程核心收紧。"],
+      dynamics:"抗旋转核心+肩胛稳定+髋屈肌耐力，看似简单实则全身在线。",
+      breath:"均匀呼吸，不憋气。", mistakes:"撅臀、膝盖落地休息、步子太大晃动。",
+      easier:"原地熊式支撑保持。", harder:"负重背心、侧向熊爬。" },
+    { id:"kettlebell-swing", name:"壶铃摇摆", en:"Kettlebell Swing", scenes:["gym","home"], part:"full", level:3, equip:"壶铃", pattern:"hinge", img:"kettlebell-swing",
+      primary:["glutes","hamstrings"], secondary:["erector","forearm","rectus"], sets:"5 组 × 12–20 次",
+      steps:["双脚略宽于肩，壶铃在身前地面，髋铰链握柄。","把壶铃向后摆入胯下，臀部爆发前推站直。","壶铃靠惯性摆到胸高，手臂只是绳子，落下顺势再摆。"],
+      dynamics:"髋铰链爆发力：臀肌向心蹬伸产生力量，手臂不发力抬铃；先学会罗马尼亚硬拉再练它。",
+      breath:"站直呼气（短促有力），回摆吸气。", mistakes:"用手臂抬铃、深蹲式摇摆、腰过伸。",
+      easier:"哑铃摇摆、死停摇摆。", harder:"单臂摇摆、加重。" },
+    { id:"farmer-walk", name:"农夫行走", en:"Farmer's Walk", scenes:["gym","home","outdoor"], part:"full", level:1, equip:"哑铃/购物袋", pattern:"walk", img:"farmers-walk",
+      primary:["forearm","trapezius"], secondary:["obliques","glutes","calves"], sets:"4 组 × 30–45 秒行走",
+      steps:["双手各提重物垂于体侧，沉肩挺胸。","小步稳定行走，躯干不左右倾斜。","到点放下，甩甩手再来一组。"],
+      dynamics:"握力等长+核心抗侧屈+步态稳定，最接近生活的力量训练，拎菜上楼就是它。",
+      breath:"均匀呼吸，核心保持张力。", mistakes:"耸肩、身体歪向一侧、步子过大晃动。",
+      easier:"减轻重量、缩短距离。", harder:"单侧提重（手提箱行走）、加重。" }
+  ],
+
+  /* 一周参考安排（按场景生成计划时也会用到） */
+  weeklySplit: [
+    { day:"周一", focus:"推：胸 + 肩 + 三头", note:"俯卧撑/卧推、推举、窄距俯卧撑" },
+    { day:"周二", focus:"拉：背 + 二头", note:"划船、下拉/引体、弯举" },
+    { day:"周三", focus:"腿臀 + 核心", note:"深蹲、臀桥、罗马尼亚硬拉、死虫" },
+    { day:"周四", focus:"休息 / 散步拉伸", note:"让肌肉在休息中生长" },
+    { day:"周五", focus:"全身循环", note:"每个部位选一个动作做循环" },
+    { day:"周六", focus:"心肺 + 核心", note:"开合跳、高抬腿、登山跑间歇" },
+    { day:"周日", focus:"休息", note:"睡眠与蛋白质同样重要" }
+  ]
+};
+
+</script>
+<script>
+/* 动起来 · 健身图鉴 — 交互与动画引擎（纯静态，无依赖） */
+(function () {
+  "use strict";
+  const D = window.FITNESS_DATA;
+  const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+  const muscleById = Object.fromEntries(D.muscles.map(m => [m.id, m]));
+  const sceneName = id => (D.scenes.find(s => s.id === id) || {}).name || id;
+  const partName = id => (D.parts.find(p => p.id === id) || {}).name || id;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ---------- 主题 ---------- */
+  const savedTheme = localStorage.getItem("fa-theme");
+  if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+  else if (window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+  $("#themeBtn").addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("fa-theme", next);
+  });
+
+/* ---------- 真人形体双帧动图 ----------
+     动作图来自 Open Exercise Illustrations（CC0 公共领域）：
+     每个动作有起始/结束两帧真实形体图，交叉淡入形成动图效果。 */
+  const IMG_BASE = "https://cdn.jsdelivr.net/gh/hitmanrepo/open-exercise-illustrations@2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/";
+  const IMG_FALLBACK = "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/";
+  function framesFor(ex) {
+    if (ex.img === "plank" || ex.img === "wall-sit") return ["hold"];
+    if (ex.img === "burpees") return ["start", "mid", "end"];
+    return ["start", "end"];
+  }
+  function frameStackHTML(ex, cls, eager) {
+    const frames = framesFor(ex);
+    const imgs = frames.map((f, i) =>
+      `<img class="frame f${i}" src="${IMG_BASE}${ex.img}/${f}.webp" data-fb="${IMG_FALLBACK}${ex.img}/${f}.webp" alt="${esc(ex.name)}${frames.length > 1 ? (i === 0 ? "起始姿势" : "结束姿势") : ""}" ${eager ? "" : 'loading="lazy"'} decoding="async" onerror="if(this.dataset.fb){this.src=this.dataset.fb;delete this.dataset.fb}else{this.remove()}">`
+    ).join("");
+    return `<div class="frame-stack frames-${frames.length} ${cls || ""}">${imgs}</div>`;
+  }
+
+  /* ---------- 状态 ---------- */
+  const state = { scene: "all", part: "all", level: 0, query: "", favOnly: false, musclePart: "all" };
+  const favorites = new Set(JSON.parse(localStorage.getItem("fa-favs") || "[]"));
+  let plan = JSON.parse(localStorage.getItem("fa-plan") || "[]"); // [{id, done}]
+  const saveFavs = () => localStorage.setItem("fa-favs", JSON.stringify([...favorites]));
+  const savePlan = () => localStorage.setItem("fa-plan", JSON.stringify(plan));
+
+  /* ---------- Hero ---------- */
+  $("#heroStats").innerHTML = [
+    [D.exercises.length, "个动作 · 真人动图"],
+    [D.muscles.length, "块肌肉详解"],
+    [D.scenes.length - 1, "种训练场景"],
+    [D.parts.length - 1, "大训练部位"]
+  ].map(([n, label]) => `<div class="stat"><b>${n}</b><span>${label}</span></div>`).join("");
+
+  /* ---------- 筛选 chips ---------- */
+  function renderChips(el, items, current, onPick, withDesc) {
+    el.innerHTML = items.map(it =>
+      `<button type="button" class="chip ${it.id === current ? "active" : ""}" data-id="${it.id}">${it.icon ? it.icon + " " : ""}${esc(it.name)}${withDesc && it.desc ? `<span class="chip-desc">${esc(it.desc)}</span>` : ""}</button>`
+    ).join("");
+    $$(".chip", el).forEach(ch => ch.addEventListener("click", () => onPick(ch.dataset.id)));
+  }
+  function renderFilters() {
+    renderChips($("#sceneChips"), D.scenes, state.scene, id => { state.scene = id; renderFilters(); renderExercises(); }, true);
+    renderChips($("#partChips"), D.parts, state.part, id => { state.part = id; renderFilters(); renderExercises(); });
+    renderChips($("#musclePartChips"), D.parts, state.musclePart, id => { state.musclePart = id; renderFilters(); renderMuscles(); });
+  }
+  $("#searchInput").addEventListener("input", e => { state.query = e.target.value.trim(); renderExercises(); });
+  $("#levelSelect").addEventListener("change", e => { state.level = +e.target.value; renderExercises(); });
+  $("#favOnly").addEventListener("change", e => { state.favOnly = e.target.checked; renderExercises(); });
+
+  /* ---------- 动作库 ---------- */
+  function filteredExercises() {
+    const q = state.query.toLowerCase();
+    return D.exercises.filter(ex => {
+      if (state.scene !== "all" && !ex.scenes.includes(state.scene)) return false;
+      if (state.part !== "all" && ex.part !== state.part) return false;
+      if (state.level && ex.level !== state.level) return false;
+      if (state.favOnly && !favorites.has(ex.id)) return false;
+      if (q) {
+        const hay = [ex.name, ex.en, ex.equip, partName(ex.part),
+          ...ex.scenes.map(sceneName),
+          ...ex.primary.concat(ex.secondary).map(id => muscleById[id] ? muscleById[id].name : "")
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+  function renderExercises() {
+    const list = filteredExercises();
+    $("#resultCount").textContent = `共 ${list.length} 个动作`;
+    $("#emptyTip").hidden = list.length > 0;
+    const grid = $("#exerciseGrid");
+    grid.innerHTML = list.map(ex => `
+      <article class="ex-card">
+        <div class="ex-anim" data-open="${ex.id}" title="点击看详情">
+          ${frameStackHTML(ex)}
+          <span class="level-badge">${D.levels[ex.level]}</span>
+          <button type="button" class="fav-btn ${favorites.has(ex.id) ? "on" : ""}" data-fav="${ex.id}" aria-label="收藏">${favorites.has(ex.id) ? "★" : "☆"}</button>
+        </div>
+        <div class="ex-body">
+          <div class="ex-title" data-open="${ex.id}">${esc(ex.name)}</div>
+          <div class="ex-en">${esc(ex.en)}</div>
+          <div class="tag-row">
+            <span class="tag part">${partName(ex.part)}</span>
+            ${ex.scenes.map(s => `<span class="tag">${sceneName(s)}</span>`).join("")}
+          </div>
+          <div class="tag-row">
+            ${ex.primary.map(id => `<span class="tag muscle">${muscleById[id].name}</span>`).join("")}
+          </div>
+          <div class="ex-meta">${esc(ex.equip)} · ${esc(ex.sets)}</div>
+          <div class="ex-actions">
+            <button type="button" class="btn" data-open="${ex.id}">看讲解</button>
+            <button type="button" class="btn" data-add="${ex.id}">＋ 计划</button>
+          </div>
+        </div>
+      </article>`).join("");
+    $$("[data-open]", grid).forEach(el => el.addEventListener("click", ev => {
+      if (ev.target.closest("[data-fav]")) return;
+      openExercise(el.dataset.open);
+    }));
+    $$("[data-fav]", grid).forEach(el => el.addEventListener("click", ev => {
+      ev.stopPropagation();
+      const id = el.dataset.fav;
+      favorites.has(id) ? favorites.delete(id) : favorites.add(id);
+      saveFavs(); renderExercises();
+    }));
+    $$("[data-add]", grid).forEach(el => el.addEventListener("click", () => addToPlan(el.dataset.add)));
+  }
+
+  /* ---------- 动作详情弹窗 ---------- */
+  const backdrop = $("#modalBackdrop");
+  function openExercise(id) {
+    const ex = D.exercises.find(e => e.id === id); if (!ex) return;
+    const muscleTags = ids => ids.map(m =>
+      `<button type="button" class="chip" data-muscle="${m}">${muscleById[m].name}</button>`).join(" ");
+    $("#modalContent").innerHTML = `
+      <div class="modal-head">
+        <div class="modal-anim">
+          ${frameStackHTML(ex, "modal-frames", true)}
+          <p class="hero-anim-cap">真人形体双帧动图：起始 ⇄ 结束姿势</p>
+        </div>
+        <div>
+          <h3 id="modalTitle">${esc(ex.name)}</h3>
+          <p class="ex-en">${esc(ex.en)} · ${D.levels[ex.level]} · ${esc(ex.equip)}</p>
+          <div class="tag-row">
+            <span class="tag part">${partName(ex.part)}</span>
+            ${ex.scenes.map(s => `<span class="tag">${sceneName(s)}</span>`).join("")}
+          </div>
+          <dl class="kv">
+            <dt>建议量</dt><dd>${esc(ex.sets)}（组间休息 60–90 秒）</dd>
+            <dt>呼吸</dt><dd>${esc(ex.breath)}</dd>
+            <dt>身体动态</dt><dd>${esc(ex.dynamics)}</dd>
+          </dl>
+          <div class="ex-actions">
+            <button type="button" class="btn primary" id="modalAdd">＋ 加入今日计划</button>
+            <button type="button" class="btn" id="modalFav">${favorites.has(ex.id) ? "★ 已收藏" : "☆ 收藏"}</button>
+          </div>
+        </div>
+      </div>
+      <div class="detail-block"><h4>动作步骤</h4>
+        <ol>${ex.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>
+      <div class="detail-block"><h4>主要肌肉（点击看详解）</h4><div class="chip-row">${muscleTags(ex.primary)}</div></div>
+      ${ex.secondary.length ? `<div class="detail-block"><h4>协同肌肉</h4><div class="chip-row">${muscleTags(ex.secondary)}</div></div>` : ""}
+      <div class="detail-block"><h4>常见错误</h4><p>${esc(ex.mistakes)}</p></div>
+      <div class="detail-grid">
+        <div><dt>太难了？退阶</dt><dd>${esc(ex.easier)}</dd></div>
+        <div><dt>太轻松？进阶</dt><dd>${esc(ex.harder)}</dd></div>
+      </div>`;
+    backdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+    $("#modalAdd").addEventListener("click", () => addToPlan(ex.id));
+    $("#modalFav").addEventListener("click", ev => {
+      favorites.has(ex.id) ? favorites.delete(ex.id) : favorites.add(ex.id);
+      saveFavs(); ev.target.textContent = favorites.has(ex.id) ? "★ 已收藏" : "☆ 收藏";
+      renderExercises();
+    });
+    $$("[data-muscle]", $("#modalContent")).forEach(el => el.addEventListener("click", () => {
+      closeModal(); selectMuscle(el.dataset.muscle, true);
+    }));
+  }
+  function closeModal() {
+    backdrop.hidden = true;
+    document.body.style.overflow = "";
+  }
+  $("#modalClose").addEventListener("click", closeModal);
+  backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !backdrop.hidden) closeModal(); });
+
+  /* ---------- 人体肌肉图 ---------- */
+  const PART_COLORS = { chest: "#ff5a3c", back: "#7c5cff", shoulder: "#ff9f2e", arms: "#e5488c", legs: "#0e9f8a", core: "#2e9bff", full: "#888" };
+  // 肌肉形状路径（左半身，右半身镜像）：按真实肌肉轮廓绘制，非几何椭圆
+  const MUSCLE_SHAPES = {
+    front: {
+      center: [
+        ["rectus", "M132 162 L168 162 L166 248 Q150 257 134 248 Z"]
+      ],
+      left: [
+        ["deltoid", "M104 90 Q76 94 70 124 Q68 150 88 158 Q106 162 113 144 L115 110 Q113 94 104 90 Z"],
+        ["pectoralis", "M148 106 L114 102 Q95 107 94 127 Q95 150 119 158 Q141 162 148 149 Z"],
+        ["serratus", "M98 162 Q91 186 98 210 L111 205 Q104 183 109 165 Z"],
+        ["biceps", "M75 160 Q62 188 67 215 Q71 230 84 227 Q95 222 95 195 Q95 169 88 157 Z"],
+        ["forearm", "M67 233 Q59 265 57 297 Q59 310 70 307 Q81 301 85 268 Q87 244 84 231 Z"],
+        ["obliques", "M111 169 Q102 205 111 241 L130 247 Q123 206 127 171 Z"],
+        ["hipflexors", "M117 255 L146 255 L140 280 Q125 275 117 265 Z"],
+        ["quads", "M103 283 Q94 342 105 399 Q111 422 130 419 Q147 415 146 379 L144 301 Q137 282 121 280 Q107 280 103 283 Z"],
+        ["calves", "M111 429 Q107 473 113 515 Q119 526 132 521 Q141 514 139 470 Q137 440 130 427 Z"]
+      ],
+      detail: '<path d="M150 164 L150 250 M134 184 L166 184 M134 205 L166 205 M135 226 L165 226" stroke="rgba(90,40,20,.35)" stroke-width="2" fill="none" pointer-events="none"/>'
+    },
+    back: {
+      center: [
+        ["trapezius", "M150 82 L110 104 Q101 129 121 148 L150 161 L179 148 Q199 129 190 104 Z"]
+      ],
+      left: [
+        ["deltoid", "M104 90 Q76 94 70 124 Q68 150 88 158 Q106 162 113 144 L115 110 Q113 94 104 90 Z"],
+        ["triceps", "M75 160 Q61 189 67 216 Q73 231 86 227 Q97 221 95 194 Q93 168 88 157 Z"],
+        ["forearm", "M67 233 Q59 265 57 297 Q59 310 70 307 Q81 301 85 268 Q87 244 84 231 Z"],
+        ["latissimus", "M146 152 Q114 158 101 188 Q94 224 115 245 Q136 255 146 241 Z"],
+        ["erector", "M137 198 L148 198 L148 263 Q139 267 135 256 Z"],
+        ["glutes", "M103 269 Q94 300 111 316 Q134 326 146 307 L146 273 Q125 260 103 269 Z"],
+        ["hamstrings", "M103 321 Q97 369 107 407 Q115 423 132 419 Q147 413 145 377 L144 331 Q127 317 103 321 Z"],
+        ["calves", "M107 429 Q99 467 111 501 Q121 522 136 513 Q147 501 141 462 Q135 434 124 427 Z"]
+      ],
+      detail: '<path d="M150 164 L150 264" stroke="rgba(40,30,90,.35)" stroke-width="2" fill="none" pointer-events="none"/>'
+    }
+  };
+  let bodySide = "front", selectedMuscle = "pectoralis";
+  function renderBody() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    const skin = dark ? "#453a30" : "#ecd9c3", line = dark ? "#6a5a48" : "#c9ae8d";
+    const grads = Object.entries(PART_COLORS).map(([part, color]) =>
+      `<linearGradient id="mg-${part}" x1="0" y1="0" x2="0" y2="1">
+         <stop offset="0" stop-color="${color}" stop-opacity=".95"/>
+         <stop offset="1" stop-color="${color}" stop-opacity=".62"/>
+       </linearGradient>`).join("");
+    const shape = ([id, d]) => {
+      const m = muscleById[id];
+      return `<path class="region ${id === selectedMuscle ? "selected" : ""}" data-muscle="${id}"
+        d="${d}" fill="url(#mg-${m.part})" stroke="rgba(70,35,15,.45)" stroke-width="1.2">
+        <title>${m.name}（${m.en}）</title></path>`;
+    };
+    const side = MUSCLE_SHAPES[bodySide];
+    $("#bodySvg").innerHTML = `
+      <defs>${grads}</defs>
+      <circle cx="150" cy="40" r="27" fill="${skin}" stroke="${line}"/>
+      <path d="M136 62 L164 62 L166 84 L134 84 Z" fill="${skin}" stroke="${line}"/>
+      <path d="M108 82 Q150 70 192 82 L200 238 Q197 276 176 287 L124 287 Q103 276 100 238 Z" fill="${skin}" stroke="${line}"/>
+      <path d="M100 284 L146 284 L144 400 L148 524 L114 524 L102 400 Z" fill="${skin}" stroke="${line}"/>
+      <path d="M154 284 L200 284 L198 400 L186 524 L152 524 L156 400 Z" fill="${skin}" stroke="${line}"/>
+      <path d="M102 92 Q66 108 56 196 L44 302 Q43 318 57 319 Q69 320 73 305 L90 206 L102 148 Z" fill="${skin}" stroke="${line}"/>
+      <path d="M198 92 Q234 108 244 196 L256 302 Q257 318 243 319 Q231 320 227 305 L210 206 L198 148 Z" fill="${skin}" stroke="${line}"/>
+      ${side.center.map(shape).join("")}
+      ${side.left.map(shape).join("")}
+      <g transform="translate(300,0) scale(-1,1)">${side.left.map(shape).join("")}</g>
+      ${side.detail}`;
+    $$("#bodySvg .region").forEach(el =>
+      el.addEventListener("click", () => selectMuscle(el.dataset.muscle, false)));
+  }
+  $$(".bodymap-tabs .tab").forEach(tab => tab.addEventListener("click", () => {
+    bodySide = tab.dataset.side;
+    $$(".bodymap-tabs .tab").forEach(t => t.classList.toggle("active", t === tab));
+    renderBody();
+  }));
+
+  function muscleDetailHTML(m) {
+    const related = D.exercises.filter(e => e.primary.includes(m.id));
+    return `
+      <h3>${m.name} <span class="en">${m.en}</span></h3>
+      <div class="tag-row" style="margin:8px 0">
+        <span class="tag part">${partName(m.part)}</span>
+        <span class="tag">${m.side === "front" ? "正面可见" : "背面可见"}</span>
+      </div>
+      <p>${esc(m.where)}</p>
+      <dl class="detail-grid">
+        <div><dt>起点（Origin）</dt><dd>${esc(m.origin)}</dd></div>
+        <div><dt>止点（Insertion）</dt><dd>${esc(m.insertion)}</dd></div>
+        <div><dt>功能</dt><dd>${esc(m.func)}</dd></div>
+        <div><dt>怎么练</dt><dd>${esc(m.train)}</dd></div>
+      </dl>
+      <div class="detail-block"><h4>运动中的动态</h4><p>${esc(m.dynamics)}</p></div>
+      <div class="detail-block"><h4>正确发力感</h4><p>${esc(m.feel)}</p></div>
+      <div class="detail-block"><h4>注意事项</h4><p>${esc(m.care)}</p></div>
+      <div class="detail-block"><h4>主练它的动作（${related.length}）</h4>
+        <div class="chip-row">${related.map(e =>
+          `<button type="button" class="chip" data-open-ex="${e.id}">${esc(e.name)}</button>`).join("") || "暂无"}</div>
+      </div>
+      <button type="button" class="btn primary" data-filter-muscle="${m.id}">在动作库中筛选练${m.name}的动作</button>`;
+  }
+  function selectMuscle(id, scroll) {
+    selectedMuscle = id;
+    const m = muscleById[id];
+    if (m && m.side !== bodySide) {
+      bodySide = m.side;
+      $$(".bodymap-tabs .tab").forEach(t => t.classList.toggle("active", t.dataset.side === bodySide));
+    }
+    renderBody();
+    const box = $("#muscleDetail");
+    box.innerHTML = muscleDetailHTML(m);
+    $$("[data-open-ex]", box).forEach(el => el.addEventListener("click", () => openExercise(el.dataset.openEx)));
+    const fb = $("[data-filter-muscle]", box);
+    if (fb) fb.addEventListener("click", () => {
+      state.scene = "all"; state.part = m.part; state.query = m.name;
+      $("#searchInput").value = m.name;
+      renderFilters(); renderExercises();
+      $("#exercises").scrollIntoView({ behavior: "smooth" });
+    });
+    if (scroll) $("#bodymap").scrollIntoView({ behavior: "smooth" });
+  }
+
+  /* ---------- 肌肉详解列表 ---------- */
+  function renderMuscles() {
+    const list = D.muscles.filter(m => state.musclePart === "all" || m.part === state.musclePart);
+    $("#muscleGrid").innerHTML = list.map(m => `
+      <article class="card muscle-card" data-muscle-card="${m.id}">
+        <h3>${m.name} <span class="en" style="color:var(--muted);font-size:14px">${m.en}</span></h3>
+        <div class="tag-row" style="margin:8px 0"><span class="tag part">${partName(m.part)}</span></div>
+        <p style="margin:0">${esc(m.where)}</p>
+        <p style="margin:10px 0 0;color:var(--muted)"><strong style="color:var(--accent2)">功能：</strong>${esc(m.func)}</p>
+      </article>`).join("");
+    $$("[data-muscle-card]").forEach(el =>
+      el.addEventListener("click", () => selectMuscle(el.dataset.muscleCard, true)));
+  }
+
+  /* ---------- 今日计划 ---------- */
+  function addToPlan(id) {
+    if (!plan.some(p => p.id === id)) { plan.push({ id, done: false }); savePlan(); renderPlan(); }
+    const ex = D.exercises.find(e => e.id === id);
+    const btn = $("#planCount");
+    btn.textContent = `（${plan.length} 个动作）`;
+    if (ex) flashPlan(ex.name);
+  }
+  let flashTimer;
+  function flashPlan(name) {
+    const el = $("#planEmpty");
+    if (plan.length) {
+      el.hidden = false;
+      el.textContent = `已加入「${name}」，到下方「今日计划」查看。`;
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(renderPlan, 2200);
+    }
+  }
+  function renderPlan() {
+    const list = $("#planList");
+    $("#planCount").textContent = plan.length ? `（${plan.length} 个动作）` : "";
+    $("#planEmpty").hidden = plan.length > 0;
+    if (!plan.length) $("#planEmpty").textContent = "还没有计划。点「生成计划」，或在动作卡片上点「＋计划」。";
+    list.innerHTML = plan.map((p, i) => {
+      const ex = D.exercises.find(e => e.id === p.id); if (!ex) return "";
+      return `<li><div class="plan-item-row">
+        <input type="checkbox" data-done="${i}" ${p.done ? "checked" : ""} aria-label="完成">
+        <a href="#" data-open-ex="${ex.id}" class="${p.done ? "done-name" : ""}"><strong>${esc(ex.name)}</strong></a>
+        <span class="tag part">${partName(ex.part)}</span>
+        <span class="sets">${esc(ex.sets)}</span>
+        <button type="button" class="remove" data-remove="${i}" aria-label="移除">✕</button>
+      </div></li>`;
+    }).join("");
+    $$("[data-done]", list).forEach(el => el.addEventListener("change", () => {
+      plan[+el.dataset.done].done = el.checked; savePlan(); renderPlan();
+    }));
+    $$("[data-remove]", list).forEach(el => el.addEventListener("click", () => {
+      plan.splice(+el.dataset.remove, 1); savePlan(); renderPlan();
+    }));
+    $$("[data-open-ex]", list).forEach(el => el.addEventListener("click", e => {
+      e.preventDefault(); openExercise(el.dataset.openEx);
+    }));
+  }
+  $("#clearPlanBtn").addEventListener("click", () => { plan = []; savePlan(); renderPlan(); });
+
+  const planScene = $("#planScene"), planPart = $("#planPart");
+  planScene.innerHTML = D.scenes.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+  planPart.innerHTML = D.parts.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
+  planScene.value = "home";
+  $("#genPlanBtn").addEventListener("click", () => {
+    const scene = planScene.value, part = planPart.value, mins = +$("#planMinutes").value;
+    const count = mins <= 10 ? 4 : mins <= 20 ? 6 : mins <= 35 ? 8 : 10;
+    let pool = D.exercises.filter(e =>
+      (scene === "all" || e.scenes.includes(scene)) && (part === "all" || e.part === part));
+    if (pool.length < count) pool = D.exercises.filter(e => scene === "all" || e.scenes.includes(scene));
+    // 优先入门/进阶，随机打散，并尽量覆盖不同主要肌肉
+    pool = pool.slice().sort(() => Math.random() - .5)
+      .sort((a, b) => a.level - b.level);
+    const picked = [], usedMuscles = new Set();
+    for (const ex of pool) {
+      if (picked.length >= count) break;
+      if (ex.primary.some(m => usedMuscles.has(m)) && pool.length > count) continue;
+      picked.push(ex); ex.primary.forEach(m => usedMuscles.add(m));
+    }
+    for (const ex of pool) { if (picked.length >= count) break; if (!picked.includes(ex)) picked.push(ex); }
+    plan = picked.map(e => ({ id: e.id, done: false }));
+    savePlan(); renderPlan();
+    $("#planner").scrollIntoView({ behavior: "smooth" });
+  });
+
+  /* ---------- 休息计时器 ---------- */
+  let timerId = null;
+  function beep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [0, .25, .5].forEach(off => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+        g.gain.setValueAtTime(.18, ctx.currentTime + off);
+        g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + off + .2);
+        o.start(ctx.currentTime + off); o.stop(ctx.currentTime + off + .22);
+      });
+    } catch (e) { /* 无音频权限时静默 */ }
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  }
+  function startTimer(sec) {
+    clearInterval(timerId);
+    let left = sec;
+    const disp = $("#timerDisplay");
+    const show = () => disp.textContent =
+      String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0");
+    show();
+    timerId = setInterval(() => {
+      left--; show();
+      if (left <= 0) { clearInterval(timerId); disp.textContent = "开始！"; beep(); }
+    }, 1000);
+  }
+  $$("[data-timer]").forEach(b => b.addEventListener("click", () => startTimer(+b.dataset.timer)));
+  $("#timerStop").addEventListener("click", () => {
+    clearInterval(timerId); $("#timerDisplay").textContent = "01:00";
+  });
+
+  /* ---------- 一周安排 ---------- */
+  $("#weeklyGrid").innerHTML = D.weeklySplit.map(d => `
+    <div class="day-card"><div class="day">${d.day}</div>
+    <div class="focus">${esc(d.focus)}</div><div class="note">${esc(d.note)}</div></div>`).join("");
+
+  /* ---------- 初始化 ---------- */
+  renderFilters();
+  renderExercises();
+  renderMuscles();
+  selectMuscle("pectoralis", false);
+  renderPlan();
+  // 主题切换后重绘人体图配色
+  $("#themeBtn").addEventListener("click", renderBody);
+})();
+
+</script>
+</body>
+</html>
